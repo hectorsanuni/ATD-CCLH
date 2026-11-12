@@ -1,0 +1,2297 @@
+[
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-09-13T20:00",
+    "artista": "Jam Session Hot Jazz",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "5€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-12T21:00",
+    "artista": "St. Paul and The Broken Bones",
+    "estilo": null,
+    "sala": "Roig Arena",
+    "precio_raw": "31.30€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-12T21:00",
+    "artista": "Los Enemigos",
+    "estilo": null,
+    "sala": "Sala Moon",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-12T21:00",
+    "artista": "Camellos",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "20.13€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-12T21:00",
+    "artista": "St. Paul & The Broken Bones",
+    "estilo": null,
+    "sala": "Roig Arena Sala Auditorio",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-13T18:00",
+    "artista": "Tributo a Hombres G",
+    "estilo": null,
+    "sala": "Palau Alameda",
+    "precio_raw": "15€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-13T19:30",
+    "artista": "Maria Faubel",
+    "estilo": null,
+    "sala": "Centre del Carme Cultura Contemporània (CCCC)",
+    "precio_raw": "0€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-13T20:30",
+    "artista": "Rata",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "15€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-13T20:30",
+    "artista": "El Gavira",
+    "estilo": null,
+    "sala": "Ca Revolta",
+    "precio_raw": "14.50€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-13T21:00",
+    "artista": "Abhir",
+    "estilo": null,
+    "sala": "Roig Arena",
+    "precio_raw": "27.60€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-13T21:00",
+    "artista": "El Imitador",
+    "estilo": null,
+    "sala": "La Rambleta",
+    "precio_raw": "20€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-13T21:30",
+    "artista": "Raphael",
+    "estilo": null,
+    "sala": "Roig Arena",
+    "precio_raw": "60.50€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-13T22:00",
+    "artista": "Holistiks + Low Kost",
+    "estilo": null,
+    "sala": "Radio City",
+    "precio_raw": "12.40€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-13T23:00",
+    "artista": "Green Covers",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "15€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-13T23:30",
+    "artista": "Monstruo Laberinto",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "15€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-13T23:30",
+    "artista": "SONIC BEAT EXPLOSION",
+    "estilo": null,
+    "sala": "Dublín",
+    "precio_raw": "8€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T12:00",
+    "artista": "Nacho Vegas",
+    "estilo": null,
+    "sala": "La Pérgola de La Marina",
+    "precio_raw": "19.80€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T17:00",
+    "artista": "Festival a banda: Los Puñales de Martín + El Parón + Amarillo Fiesta + Robert Grayd + Autoestop",
+    "estilo": null,
+    "sala": "La Pérgola de La Marina",
+    "precio_raw": "13.50€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T18:00",
+    "artista": "Dancing Abba",
+    "estilo": null,
+    "sala": "La Rambleta",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T18:30",
+    "artista": "JESÚS LORENZO",
+    "estilo": null,
+    "sala": "El Volander",
+    "precio_raw": "12€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T19:00",
+    "artista": "Candlelight",
+    "estilo": null,
+    "sala": "Ateneo Mercantil",
+    "precio_raw": "18€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T19:00",
+    "artista": "The Buzz Lovers. Tributo a Nirvana",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "15€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T19:00",
+    "artista": "Tributo a Fito y Fitipaldis",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "15€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T19:00",
+    "artista": "Tarta Relena",
+    "estilo": null,
+    "sala": "IVAM",
+    "precio_raw": "0€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T19:30",
+    "artista": "Bauer",
+    "estilo": null,
+    "sala": "Matisse Club",
+    "precio_raw": "13.99€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T19:39",
+    "artista": "Sagrat",
+    "estilo": null,
+    "sala": "El Sofá Pub",
+    "precio_raw": "8€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T20:00",
+    "artista": "Los Glosters",
+    "estilo": null,
+    "sala": "Dublín",
+    "precio_raw": "0€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T20:00",
+    "artista": "Hija de la Luna. Tributo a Mecano",
+    "estilo": null,
+    "sala": "Palacio de Congresos",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T20:15",
+    "artista": "Anadie",
+    "estilo": null,
+    "sala": "Electropura",
+    "precio_raw": "13€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T20:15",
+    "artista": "Diversos + Turno de Noche",
+    "estilo": null,
+    "sala": "Sala Jerusalem",
+    "precio_raw": "13.20€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T21:00",
+    "artista": "Hombres G",
+    "estilo": null,
+    "sala": "Roig Arena",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T21:00",
+    "artista": "Candlelight",
+    "estilo": null,
+    "sala": "Ateneo Mercantil",
+    "precio_raw": "18€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T21:00",
+    "artista": "The Del Fuegos",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "25€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T21:00",
+    "artista": "Shinova",
+    "estilo": null,
+    "sala": "Roig Arena",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T21:00",
+    "artista": "Elio Toffana",
+    "estilo": null,
+    "sala": "La 3 Club",
+    "precio_raw": "21€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T21:00",
+    "artista": "Rafa Pons",
+    "estilo": null,
+    "sala": "El Volander",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T21:00",
+    "artista": "Julio Bustamante",
+    "estilo": null,
+    "sala": "Teatre Del Raval",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T21:00",
+    "artista": "Vincen García",
+    "estilo": null,
+    "sala": "Roig Arena Sala Auditorio",
+    "precio_raw": "22€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T21:00",
+    "artista": "L0rna",
+    "estilo": null,
+    "sala": "Joy Valencia",
+    "precio_raw": "24€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T21:00",
+    "artista": "El Drogas",
+    "estilo": null,
+    "sala": "Sala Repvblicca",
+    "precio_raw": "27€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T22:30",
+    "artista": "Marya",
+    "estilo": null,
+    "sala": "Radio City",
+    "precio_raw": "8.27€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T23:00",
+    "artista": "No me toques los 90",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "15€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-14T23:30",
+    "artista": "Aviador Dro",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "15€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-15T13:30",
+    "artista": "PAYBACK",
+    "estilo": null,
+    "sala": "Dublín",
+    "precio_raw": "0€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-15T19:00",
+    "artista": "Tributo al Pop Español",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "13€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-15T19:30",
+    "artista": "CONCURSO SdMA",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "7€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-15T20:00",
+    "artista": "Jesse & Joy",
+    "estilo": null,
+    "sala": "Roig Arena",
+    "precio_raw": "38.50€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-15T20:00",
+    "artista": "Tiwayo",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "15€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-15T20:00",
+    "artista": "Jesse & Joy",
+    "estilo": null,
+    "sala": "Roig Arena Sala Auditorio",
+    "precio_raw": "38.50€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-16T21:30",
+    "artista": "DeRobert & The Half-Truths",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "18€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-17T20:00",
+    "artista": "GEORDIE GREEP",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "23€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-17T20:30",
+    "artista": "Henri Herbert",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "10€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-18T19:30",
+    "artista": "DÍAS MARTES",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "9€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-18T20:30",
+    "artista": "Joel Sarakula",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "10€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-18T21:30",
+    "artista": "The Upsessions",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "13.20€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-09-13T23:00",
+    "artista": "Jam Black",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "5€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-19T20:00",
+    "artista": "Santiago Cruz",
+    "estilo": null,
+    "sala": "La Rambleta",
+    "precio_raw": "42€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-19T20:00",
+    "artista": "Las bajas pasiones",
+    "estilo": null,
+    "sala": "La Casa De La Mar",
+    "precio_raw": "12€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-09-13T20:00",
+    "artista": "Jam Session Hot Jazz",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "5€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-19T20:45",
+    "artista": "Cloud Nothings",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "22€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-19T21:00",
+    "artista": "Zeballos",
+    "estilo": null,
+    "sala": "Sala Jerusalem",
+    "precio_raw": "22€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-19T21:30",
+    "artista": "JOSELUIS",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "15€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-19T22:00",
+    "artista": "Orquesta Mondragón",
+    "estilo": null,
+    "sala": "Roig Arena",
+    "precio_raw": "33€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-20T19:00",
+    "artista": "Tributo a Creedence Clearwater Revival",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "12€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-20T20:00",
+    "artista": "Lifelover",
+    "estilo": null,
+    "sala": "Zulú Klub",
+    "precio_raw": "30€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-20T21:00",
+    "artista": "Macaco",
+    "estilo": null,
+    "sala": "Sala Moon",
+    "precio_raw": "25€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-20T21:00",
+    "artista": "NEPAL NEPAL + SAPIENS",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "15€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-20T21:00",
+    "artista": "Lagos",
+    "estilo": null,
+    "sala": "Roig Arena Sala Auditorio",
+    "precio_raw": "43.68€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-20T21:00",
+    "artista": "Dirty Porko",
+    "estilo": null,
+    "sala": "Peter Rock Club",
+    "precio_raw": "19€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-20T21:00",
+    "artista": "Alba Cantos",
+    "estilo": null,
+    "sala": "Burning House",
+    "precio_raw": "12.37€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-20T21:30",
+    "artista": "Tardor",
+    "estilo": null,
+    "sala": "Sala Repvblicca",
+    "precio_raw": "18€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-20T22:00",
+    "artista": "MT JONES",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "23€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-20T22:00",
+    "artista": "Denisdenis",
+    "estilo": null,
+    "sala": "Radio City",
+    "precio_raw": "12€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-20T23:00",
+    "artista": "SOOL FUNKY MODE",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "12€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-20T23:30",
+    "artista": "Stereozone",
+    "estilo": null,
+    "sala": "Dublín",
+    "precio_raw": "0€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-21T12:00",
+    "artista": "Sex Museum",
+    "estilo": null,
+    "sala": "La Pérgola de La Marina",
+    "precio_raw": "16.50€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-21T19:00",
+    "artista": "NO HAY QUINTO MALO",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "10€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-21T19:30",
+    "artista": "Yosh",
+    "estilo": null,
+    "sala": "The Hops",
+    "precio_raw": "19.60€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-21T20:00",
+    "artista": "Laura Gallego",
+    "estilo": null,
+    "sala": "La Rambleta",
+    "precio_raw": "38€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-21T21:00",
+    "artista": "Santero y Los Muchachos",
+    "estilo": null,
+    "sala": "Roig Arena",
+    "precio_raw": "39.60€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-21T21:00",
+    "artista": "Christina Rosenvinge",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "22€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-21T21:00",
+    "artista": "Sôber",
+    "estilo": null,
+    "sala": "Sala Repvblicca",
+    "precio_raw": "33€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-21T21:00",
+    "artista": "Clan of Xymox",
+    "estilo": null,
+    "sala": "Sala Jerusalem",
+    "precio_raw": "35.20€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-21T21:00",
+    "artista": "Atlantic",
+    "estilo": null,
+    "sala": "El Volander",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-21T21:00",
+    "artista": "Motosierras",
+    "estilo": null,
+    "sala": "Dublín",
+    "precio_raw": "0€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-21T22:00",
+    "artista": "Pölvora",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "15€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-21T23:00",
+    "artista": "DEMENOS",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "10€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-21T23:00",
+    "artista": "Triple Trouble",
+    "estilo": null,
+    "sala": "Peter Rock Club",
+    "precio_raw": "10€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-22T13:00",
+    "artista": "The Bond Band",
+    "estilo": null,
+    "sala": "La Rambleta",
+    "precio_raw": "12€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-22T16:00",
+    "artista": "Candlelight",
+    "estilo": null,
+    "sala": "Teatro La PlaZeta",
+    "precio_raw": "21€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-22T18:00",
+    "artista": "Candlelight",
+    "estilo": null,
+    "sala": "Teatro La PlaZeta",
+    "precio_raw": "21€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-22T19:00",
+    "artista": "Canapé Chucrut",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "17.60€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-22T20:00",
+    "artista": "Sara Dowling",
+    "estilo": null,
+    "sala": "Burning House",
+    "precio_raw": "15.47€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-22T20:30",
+    "artista": "BANDA AL9",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "15€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-22T21:00",
+    "artista": "Lagartija Nick",
+    "estilo": null,
+    "sala": "Roig Arena",
+    "precio_raw": "39.60€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-23T20:30",
+    "artista": "Michel Cloup",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "18€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-24T20:00",
+    "artista": "Steve Wynn",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "25€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-25T20:30",
+    "artista": "BASURA POST PUNK: Los Darwin",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-25T21:00",
+    "artista": "Alana Sinkey",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "19.80€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-09-13T23:00",
+    "artista": "Jam Black",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "5€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-26T10:00",
+    "artista": "DINOSAUR PILE-UP",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "20€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-09-13T20:00",
+    "artista": "Jam Session Hot Jazz",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "5€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-26T20:00",
+    "artista": "Levi.SCT",
+    "estilo": null,
+    "sala": "La Rambleta",
+    "precio_raw": "38€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-26T20:00",
+    "artista": "Anna Andreu",
+    "estilo": null,
+    "sala": "Sala Russafa",
+    "precio_raw": "18.56€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-26T20:00",
+    "artista": "Eva Slongo & Les Ducs du Swing",
+    "estilo": null,
+    "sala": "Casa de Cultura Marqués de González de Quirós",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-26T21:00",
+    "artista": "Carolina Durante",
+    "estilo": null,
+    "sala": "Roig Arena",
+    "precio_raw": "40€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-26T21:00",
+    "artista": "Soca",
+    "estilo": null,
+    "sala": "Sala Jerusalem",
+    "precio_raw": "16.50€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-26T21:00",
+    "artista": "Los Fabulosos Cadillacs",
+    "estilo": null,
+    "sala": "Roig Arena",
+    "precio_raw": "49.50€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-26T21:30",
+    "artista": "María Escarmiento",
+    "estilo": null,
+    "sala": "Palau Alameda",
+    "precio_raw": "22€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-26T21:30",
+    "artista": "Arenque",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "12.50€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-27T19:00",
+    "artista": "Accept",
+    "estilo": null,
+    "sala": "Roig Arena",
+    "precio_raw": "53€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-27T19:00",
+    "artista": "Candlelight",
+    "estilo": null,
+    "sala": "Ateneo Mercantil",
+    "precio_raw": "19€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-27T19:00",
+    "artista": "Tributo a El Canto del Loco",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "12€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-27T20:00",
+    "artista": "DIB",
+    "estilo": null,
+    "sala": "La 3 Club",
+    "precio_raw": "14.30€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-27T20:00",
+    "artista": "Tributo a Creedence Clearwater Revival",
+    "estilo": null,
+    "sala": "Peter Rock Club",
+    "precio_raw": "25€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-27T20:45",
+    "artista": "Mujeres",
+    "estilo": null,
+    "sala": "Sala Moon",
+    "precio_raw": "22€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-27T21:00",
+    "artista": "Candlelight",
+    "estilo": null,
+    "sala": "Ateneo Mercantil",
+    "precio_raw": "18€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-27T21:00",
+    "artista": "Sho-Hai",
+    "estilo": null,
+    "sala": "Sala Repvblicca",
+    "precio_raw": "27.50€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-27T21:00",
+    "artista": "Chica Sobresalto",
+    "estilo": null,
+    "sala": "El Volander",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-27T21:00",
+    "artista": "Continental Lovers",
+    "estilo": null,
+    "sala": "Dublín",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-27T21:30",
+    "artista": "Los Ganglios",
+    "estilo": null,
+    "sala": "Sala Jerusalem",
+    "precio_raw": "17€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-27T22:00",
+    "artista": "The Rampers",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "12€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-27T23:00",
+    "artista": "SECOND COMING + THE CHALMERS",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "12€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-27T23:30",
+    "artista": "INTERFRONT + ÚLTIMO DESTINO",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "22€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-27T23:30",
+    "artista": "CONTINENTAL LOVERS",
+    "estilo": null,
+    "sala": "Dublín",
+    "precio_raw": "8€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-27T23:59",
+    "artista": "Sara Hebe",
+    "estilo": null,
+    "sala": "Peter Rock Club",
+    "precio_raw": "15€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-28T12:00",
+    "artista": "Quique González",
+    "estilo": null,
+    "sala": "La Pérgola de La Marina",
+    "precio_raw": "19.80€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-28T19:00",
+    "artista": "FOREVER YOUNG",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "13€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-28T19:30",
+    "artista": "EMILIO SANTORO AS ELVIS. THE ULTIMATE TRIBUTE EXPERIENCE",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "24€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-28T20:00",
+    "artista": "The GTO's",
+    "estilo": null,
+    "sala": "Dublín",
+    "precio_raw": "0€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-28T20:00",
+    "artista": "José Mercé",
+    "estilo": null,
+    "sala": "Palacio de Congresos",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-28T20:30",
+    "artista": "Nadie Patín",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "15€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-28T21:00",
+    "artista": "Gonzalo Hermida",
+    "estilo": null,
+    "sala": "Teatro Flumen",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-28T21:00",
+    "artista": "Mind Enterprises",
+    "estilo": null,
+    "sala": "Roig Arena",
+    "precio_raw": "24.20€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-28T21:00",
+    "artista": "Joder Juan",
+    "estilo": null,
+    "sala": "Sala Jerusalem",
+    "precio_raw": "13.20€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-28T21:00",
+    "artista": "Rumores",
+    "estilo": null,
+    "sala": "Teatre Del Raval",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-28T21:00",
+    "artista": "Cyril Kamer",
+    "estilo": null,
+    "sala": "Joy Valencia",
+    "precio_raw": "27.50€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-28T21:00",
+    "artista": "Repartiendo Estopa. Tributo a Estopa",
+    "estilo": null,
+    "sala": "Sala Moon",
+    "precio_raw": "15€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-28T21:00",
+    "artista": "Toc",
+    "estilo": null,
+    "sala": "Ca Revolta",
+    "precio_raw": "12€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-28T21:00",
+    "artista": "Continental Lovers",
+    "estilo": null,
+    "sala": "Lobo López",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-28T21:15",
+    "artista": "Estopa",
+    "estilo": null,
+    "sala": "Roig Arena",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-28T23:00",
+    "artista": "El Último Tributo. Tributo a El Último de la Fila",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "15€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-28T23:00",
+    "artista": "WATUSI DANCE PARTY: THE CHICKEN WHITFIELD EXPERIENCE + THE MEOWS + XKULLS",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "24.20€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-29T13:00",
+    "artista": "Hipersuerte",
+    "estilo": null,
+    "sala": "La Rambleta",
+    "precio_raw": "10€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-29T19:00",
+    "artista": "ESBARZER + NIGHT HEARTH",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "11€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-29T20:00",
+    "artista": "Carlos Álvarez",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "12.50€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-11-29T21:00",
+    "artista": "Bèrnia",
+    "estilo": null,
+    "sala": "La Casa De La Mar",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-02T21:00",
+    "artista": "The Sadies",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-09-13T23:00",
+    "artista": "Jam Black",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "5€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-03T20:00",
+    "artista": "Blanco Palamera",
+    "estilo": null,
+    "sala": "Sala Jerusalem",
+    "precio_raw": "19.84€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-09-13T20:00",
+    "artista": "Jam Session Hot Jazz",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "5€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-03T20:30",
+    "artista": "GROSSAL + LOS SNAILS",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "5€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-03T21:00",
+    "artista": "Arde Bogotá",
+    "estilo": null,
+    "sala": "Palau Alameda",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-03T21:00",
+    "artista": "Remei de Ca la Fresca",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "16.50€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-04T21:00",
+    "artista": "El diablo de Shangai",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "16.50€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-04T23:00",
+    "artista": "La Banda del Pop",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "15€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-04T23:30",
+    "artista": "CABALLO TRIPODE",
+    "estilo": null,
+    "sala": "Dublín",
+    "precio_raw": "0€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-05T19:00",
+    "artista": "Candlelight",
+    "estilo": null,
+    "sala": "Oceanogràfic",
+    "precio_raw": "21€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-05T19:00",
+    "artista": "Tributo a Queen",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "15€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-05T20:00",
+    "artista": "Avulsed",
+    "estilo": null,
+    "sala": "Zulú Klub",
+    "precio_raw": "30€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-05T20:00",
+    "artista": "The Pickin’ Boppers",
+    "estilo": null,
+    "sala": "Dublín",
+    "precio_raw": "6€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-05T21:00",
+    "artista": "Salistre",
+    "estilo": null,
+    "sala": "Sala Moon",
+    "precio_raw": "22€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-05T21:00",
+    "artista": "Gazella",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "20€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-05T21:00",
+    "artista": "Candlelight",
+    "estilo": null,
+    "sala": "Oceanogràfic",
+    "precio_raw": "21€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-05T21:00",
+    "artista": "Raimundo Amador",
+    "estilo": null,
+    "sala": "Roig Arena Sala Auditorio",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-05T21:00",
+    "artista": "Airbag",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "22€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-05T23:00",
+    "artista": "Los Guapos",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "15€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-06T12:30",
+    "artista": "Graham Foster Band",
+    "estilo": null,
+    "sala": "Dublín",
+    "precio_raw": "0€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-06T20:00",
+    "artista": "Niña Pastori",
+    "estilo": null,
+    "sala": "Roig Arena Sala Auditorio",
+    "precio_raw": "55€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-06T21:00",
+    "artista": "Niña Pastori",
+    "estilo": null,
+    "sala": "Roig Arena Sala Auditorio",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-07T21:00",
+    "artista": "Bunbury",
+    "estilo": null,
+    "sala": "Roig Arena",
+    "precio_raw": "60€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-08T21:00",
+    "artista": "LITTLE BARRIE",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "17.60€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-08T21:00",
+    "artista": "Jay Wheeler",
+    "estilo": null,
+    "sala": "Roig Arena",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-09T20:30",
+    "artista": "NICK MITCHELL MAIATO",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "20€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-09T21:30",
+    "artista": "Mamas Gun",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "23€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-09-13T23:00",
+    "artista": "Jam Black",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "5€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-09-13T20:00",
+    "artista": "Jam Session Hot Jazz",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "5€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-10T20:30",
+    "artista": "Claim",
+    "estilo": null,
+    "sala": "Peter Rock Club",
+    "precio_raw": "20€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-10T20:30",
+    "artista": "Claim",
+    "estilo": null,
+    "sala": "Peter Rock Club",
+    "precio_raw": "20€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-10T21:00",
+    "artista": "Alex Ubago",
+    "estilo": null,
+    "sala": "Roig Arena",
+    "precio_raw": "35.20€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-10T21:00",
+    "artista": "Kitai",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-11T21:00",
+    "artista": "Hens",
+    "estilo": null,
+    "sala": "Roig Arena",
+    "precio_raw": "27€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-11T21:00",
+    "artista": "Andrés Koi",
+    "estilo": null,
+    "sala": "Sala Jerusalem",
+    "precio_raw": "25€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-11T21:00",
+    "artista": "BIG DUCKTAIL'S PARTY WEEKEND",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "57.50€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-11T21:00",
+    "artista": "Love of lesbian",
+    "estilo": null,
+    "sala": "Roig Arena",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-11T22:30",
+    "artista": "LOS TENSOS",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "10€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-11T23:30",
+    "artista": "Llobarros",
+    "estilo": null,
+    "sala": "Dublín",
+    "precio_raw": "6€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-12T12:00",
+    "artista": "La Habitación Roja",
+    "estilo": null,
+    "sala": "La Pérgola de La Marina",
+    "precio_raw": "19.80€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-12T20:00",
+    "artista": "FURIOSA PAT",
+    "estilo": null,
+    "sala": "Dublín",
+    "precio_raw": "0€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-12T20:30",
+    "artista": "Melendi",
+    "estilo": null,
+    "sala": "Roig Arena",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-12T21:00",
+    "artista": "Melendi",
+    "estilo": null,
+    "sala": "Roig Arena",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-12T21:00",
+    "artista": "31 Fam",
+    "estilo": null,
+    "sala": "Sala Repvblicca",
+    "precio_raw": "19.80€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-11T21:00",
+    "artista": "BIG DUCKTAIL'S PARTY WEEKEND",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "57.50€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-12T21:00",
+    "artista": "Sofía Ellar",
+    "estilo": null,
+    "sala": "Roig Arena Sala Auditorio",
+    "precio_raw": "31€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-12T21:00",
+    "artista": "Cariño",
+    "estilo": null,
+    "sala": "Sala Moon Valencia",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-12T21:30",
+    "artista": "La Corredera",
+    "estilo": null,
+    "sala": "Sala Jerusalem",
+    "precio_raw": "19.95€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-12T22:30",
+    "artista": "MUJER FATAL",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "12€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-12T23:00",
+    "artista": "SOOL FUNKY MODE",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "12€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-13T12:30",
+    "artista": "LOS PUTAS",
+    "estilo": null,
+    "sala": "Dublín",
+    "precio_raw": "0€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-13T19:00",
+    "artista": "Candlelight",
+    "estilo": null,
+    "sala": "Ateneo Mercantil",
+    "precio_raw": "17€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-13T19:00",
+    "artista": "Jordi Ganchitos",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "12€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-13T20:30",
+    "artista": "Melendi",
+    "estilo": null,
+    "sala": "Roig Arena",
+    "precio_raw": "44€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-12T21:00",
+    "artista": "Melendi",
+    "estilo": null,
+    "sala": "Roig Arena",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-13T21:00",
+    "artista": "Candlelight",
+    "estilo": null,
+    "sala": "Ateneo Mercantil",
+    "precio_raw": "18€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-15T20:15",
+    "artista": "Macy Gray",
+    "estilo": null,
+    "sala": "Roig Arena Sala Auditorio",
+    "precio_raw": "44€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-16T20:30",
+    "artista": "Sanisidro",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "16.53€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-16T21:00",
+    "artista": "Raya Real",
+    "estilo": null,
+    "sala": "Roig Arena",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-09-13T23:00",
+    "artista": "Jam Black",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "5€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-09-13T20:00",
+    "artista": "Jam Session Hot Jazz",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "5€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-17T21:00",
+    "artista": "Miss Caffeina",
+    "estilo": null,
+    "sala": "Sala Moon",
+    "precio_raw": "29.70€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-17T21:00",
+    "artista": "Mishima",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "20€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-18T18:00",
+    "artista": "Japan Sound Quest",
+    "estilo": null,
+    "sala": "Roig Arena",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-18T19:00",
+    "artista": "Nofre Morell",
+    "estilo": null,
+    "sala": "El Volander",
+    "precio_raw": "8€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-18T21:00",
+    "artista": "Carmen 113",
+    "estilo": null,
+    "sala": "Sala Jerusalem",
+    "precio_raw": "20.20€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-18T23:00",
+    "artista": "Apartamentos Acapulco",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "15€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-18T23:00",
+    "artista": "C3PO",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "15€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-18T23:30",
+    "artista": "Indispuestas",
+    "estilo": null,
+    "sala": "Dublín",
+    "precio_raw": "0€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-19T12:00",
+    "artista": "Joe Crepúsculo",
+    "estilo": null,
+    "sala": "La Pérgola de La Marina",
+    "precio_raw": "16.50€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-19T17:00",
+    "artista": "M-Clan",
+    "estilo": null,
+    "sala": "Roig Arena",
+    "precio_raw": "46.20€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-19T20:00",
+    "artista": "Old Cody. Tributo a Creedence Clearwater Revival",
+    "estilo": null,
+    "sala": "Dublín",
+    "precio_raw": "6€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-19T21:00",
+    "artista": "Tributo a La Polla Records, Eskorbuto y Kortatu",
+    "estilo": null,
+    "sala": "Sala Moon",
+    "precio_raw": "17.80€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-19T22:30",
+    "artista": "Def Con Dos",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "22€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-19T23:00",
+    "artista": "Radio Kaos",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "12€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-20T12:30",
+    "artista": "TODO SUCEDIO UN MARTES",
+    "estilo": null,
+    "sala": "Dublín",
+    "precio_raw": "0€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-20T19:00",
+    "artista": "Candlelight",
+    "estilo": null,
+    "sala": "Ateneo Mercantil",
+    "precio_raw": "17€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-20T19:00",
+    "artista": "Def Con Dos",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "27.50€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-20T21:00",
+    "artista": "Candlelight",
+    "estilo": null,
+    "sala": "Ateneo Mercantil",
+    "precio_raw": "18€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-23T19:30",
+    "artista": "Bublé Christmas Tribute",
+    "estilo": null,
+    "sala": "Les Arts Reina Sofía",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-23T21:15",
+    "artista": "A VERY, VERY, VERY BADLANDS CHRISTMAS",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "12€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-09-13T23:00",
+    "artista": "Jam Black",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "5€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-09-13T20:00",
+    "artista": "Jam Session Hot Jazz",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "5€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-25T23:00",
+    "artista": "SIMPLY 80’s",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "10€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-26T12:00",
+    "artista": "Mala Gestión",
+    "estilo": null,
+    "sala": "La Pérgola de La Marina",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-26T17:30",
+    "artista": "Los Roper",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "25€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-26T19:00",
+    "artista": "Candlelight",
+    "estilo": null,
+    "sala": "Ateneo Mercantil",
+    "precio_raw": "18€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-26T19:00",
+    "artista": "LA NAO DE NOA",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "15€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-26T19:00",
+    "artista": "Introglicerina + Doctor Divago + Los Radiadores + Los Dalton",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "22€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-26T20:00",
+    "artista": "PLANET 8. Tributo a REM",
+    "estilo": null,
+    "sala": "Dublín",
+    "precio_raw": "10€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-26T20:00",
+    "artista": "Jeanette",
+    "estilo": null,
+    "sala": "Palacio de Congresos",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-26T22:30",
+    "artista": "Los Roper",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "25€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-27T12:30",
+    "artista": "PERVERSÍO",
+    "estilo": null,
+    "sala": "Dublín",
+    "precio_raw": "0€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-27T12:30",
+    "artista": "LANUCA + TRISTE Y GORDA",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "13.20€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-27T17:00",
+    "artista": "The Jazz Room",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "20€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-27T19:00",
+    "artista": "The Jazz Room",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "20€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-27T19:30",
+    "artista": "Surfin' Bichos",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "29.70€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-27T20:00",
+    "artista": "Ara Malikian",
+    "estilo": null,
+    "sala": "Palacio de Congresos",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-28T20:00",
+    "artista": "Royal Film Concert Orchestra",
+    "estilo": null,
+    "sala": "Palacio de Congresos",
+    "precio_raw": "35€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-28T21:30",
+    "artista": "Guadalupe Plata",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "17.60€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-29T20:00",
+    "artista": "Great Straits. Tributo a Dire Straits",
+    "estilo": null,
+    "sala": "Palacio de Congresos",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-30T20:00",
+    "artista": "Revólver",
+    "estilo": null,
+    "sala": "Palacio de Congresos",
+    "precio_raw": null
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-12-30T21:30",
+    "artista": "Soulful Christmas",
+    "estilo": null,
+    "sala": "16 Toneladas",
+    "precio_raw": "22€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2026-09-13T23:00",
+    "artista": "Jam Black",
+    "estilo": null,
+    "sala": "Black Note Club",
+    "precio_raw": "5€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2027-01-02T17:30",
+    "artista": "Royal Film Concert Orchestra",
+    "estilo": null,
+    "sala": "Palacio de Congresos",
+    "precio_raw": "35€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2027-01-02T20:00",
+    "artista": "THE ULTIMATE STONE ROSES",
+    "estilo": null,
+    "sala": "Loco Club",
+    "precio_raw": "22€"
+  },
+  {
+    "fuente": "conciertos.club",
+    "ciudad": "Valencia",
+    "fecha_inicio": "2027-01-02T20:30",
+    "artista": "Royal Film Concert Orchestra",
+    "estilo": null,
+    "sala": "Palacio de Congresos",
+    "precio_raw": "35€"
+  }
+]
