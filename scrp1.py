@@ -2,7 +2,7 @@ import requests
 from bs4 import BeautifulSoup
 
 # 1. Dirección web (URL) de la página de conciertos
-url = "https://realpython.github.io/fake-jobs/"  # Ejemplo con estructura de eventos/conciertos
+url = "https://conciertos.club/valencia"  # Ejemplo con estructura de eventos/conciertos
 
 headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
