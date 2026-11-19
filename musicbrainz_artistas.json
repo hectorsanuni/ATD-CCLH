@@ -1,0 +1,41 @@
+{
+    "fuente": "MusicBrainz",
+    "fecha_descarga": "2026-11-19T16:32:07.091673+00:00",
+    "artistas": [
+        {
+            "artista_original": "The Vintage Caravan",
+            "mbid": "295f594b-b87a-4ba1-947c-dd02d372f67c",
+            "nombre_canonico": "The Vintage Caravan",
+            "score": 100,
+            "estado": "encontrado"
+        },
+        {
+            "artista_original": "Coldplay",
+            "mbid": "cc197bad-dc9c-440d-a5b5-d52ba2e14234",
+            "nombre_canonico": "Coldplay",
+            "score": 100,
+            "estado": "encontrado"
+        },
+        {
+            "artista_original": "Muse",
+            "mbid": "9c9f1380-2516-4fc9-a3e6-f9f61941d090",
+            "nombre_canonico": "Muse",
+            "score": 100,
+            "estado": "encontrado"
+        },
+        {
+            "artista_original": "Metallica",
+            "mbid": "65f4f0c5-ef9e-490c-aee3-909e7ae6b2ab",
+            "nombre_canonico": "Metallica",
+            "score": 100,
+            "estado": "encontrado"
+        },
+        {
+            "artista_original": "Rosalia",
+            "mbid": "3e666715-f92a-4b68-8314-cceb5cd98861",
+            "nombre_canonico": "ROSALIA",
+            "score": 83,
+            "estado": "encontrado"
+        }
+    ]
+}
