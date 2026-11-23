@@ -55,7 +55,7 @@ Decisiones: fecha de Conciertos.club sacada del número POSIX de la url cuando l
 pip install -r requirements.txt      # requests, beautifulsoup4, pandas
 cp .env.example .env                  # rellenar TICKETMASTER_API_KEY y LASTFM_API_KEY
 python main.py                        # desde la carpeta del proyecto; pregunta la ciudad (Enter = Valencia)
-echo "" | python main.py              # sin interacción (para pruebas)
+printf '\n\n\n\n\n\n' | python main.py   # sin interacción: Enter a la ciudad y a los 5 filtros
 python adquisicion/conciertosclub.py  # probar un módulo solo (los de API necesitan el .env cargado)
 ```
 
