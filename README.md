@@ -15,21 +15,20 @@ cp .env.example .env      # y rellenar TICKETMASTER_API_KEY y LASTFM_API_KEY
 ## Ejecución
 
 ```bash
-python main.py                    # fase 1 (adquisición) + fase 2 (limpieza)
-python main.py --ciudad Madrid    # otra ciudad
-python main.py --sin-descarga     # repite solo la limpieza con la última descarga
+python main.py                    # desde la carpeta del proyecto; pregunta la ciudad (Enter = Valencia)
 ```
+
+La primera vez tarda unos minutos (MusicBrainz solo permite 1 petición por segundo); los datos de los artistas se guardan en una caché y las siguientes ejecuciones tardan alrededor de un minuto.
 
 El resultado queda en `data/processed/eventos_limpios.csv`.
 
 ## Estructura
 
 ```
-main.py            punto de entrada único
-config.py          ciudad, rutas, claves (.env) y pausas entre peticiones
-adquisicion/       fase 1: Conciertos.club, Ticketmaster, Last.fm + MusicBrainz
-limpieza/          fase 2: normalización, géneros, duplicados, pipeline pandas
-data/              raw/ e intermedio/ (no se suben), processed/ (resultado)
+main.py            punto de entrada único: lee el .env, pide la ciudad y encadena las fases
+adquisicion/       fase 1: Conciertos.club (scraping), Ticketmaster, Last.fm + MusicBrainz
+limpieza/          fase 2: limpieza y normalización (en desarrollo)
+data/              raw/ (descargas y caché, no se suben), processed/ (resultado)
 docs/              entregables, plan interno, plan y rúbrica de cada entrega
 prototipos/        primeras pruebas del grupo (fuera del flujo principal)
 material_clase/    prácticas y teoría de la asignatura (solo en local)

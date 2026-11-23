@@ -82,11 +82,11 @@ Opciones útiles: `python main.py --sin-descarga` (reutiliza el último crudo, p
 
 ## 3. Fase 1 — Adquisición
 
-- [ ] **1.1** Crear la rama `entrega3` y la estructura de carpetas; `requirements.txt`, `.env.example`, `.gitignore` (`.env`, `__pycache__`)
-- [ ] **1.2** Conciertos.club: pasar `adq_conciertosclub.py` a una función `obtener()` que devuelva lista de dicts y guarde el HTML crudo. Pausa entre peticiones, User-Agent, control de errores HTTP
-- [ ] **1.3** Ticketmaster: pasar `adq_ticketmaster.py` a `obtener()`. **Paginación** (`size`, `page` hasta `totalPages`), filtros `countryCode=ES`, `city=Valencia`, `classificationName=music`; gestión de 429/5xx con reintento; guardar cada página cruda. Necesita la clave (`TICKETMASTER_API_KEY`)
-- [ ] **1.4** Enriquecimiento: recibe los artistas **de las dos fuentes** (esto es lo que conecta el scraping con las APIs). Caché en `data/raw/cache_artistas.json` para no repetir consultas; MusicBrainz a 1 petición/s con User-Agent identificativo. Guardar oyentes, top tags y MBID
-- [ ] **1.5** `main.py` que encadene 1.2 → 1.3 → 1.4 y muestre un resumen
+- [x] **1.1** Crear la rama `entrega3` y la estructura de carpetas; `requirements.txt`, `.env.example`, `.gitignore` (`.env`, `__pycache__`)
+- [x] **1.2** Conciertos.club: pasar `adq_conciertosclub.py` a una función `obtener()` que devuelva lista de dicts y guarde el HTML crudo. Pausa entre peticiones, User-Agent, control de errores HTTP
+- [x] **1.3** Ticketmaster: pasar `adq_ticketmaster.py` a `obtener()`. **Paginación** (`size`, `page` hasta `totalPages`), filtros `countryCode=ES`, `city=Valencia`, `classificationName=music`; gestión de 429/5xx con reintento; guardar cada página cruda. Necesita la clave (`TICKETMASTER_API_KEY`)
+- [x] **1.4** Enriquecimiento: recibe los artistas **de las dos fuentes** (esto es lo que conecta el scraping con las APIs). Caché en `data/raw/cache_artistas.json` para no repetir consultas; MusicBrainz a 1 petición/s con User-Agent identificativo. Guardar oyentes, top tags y MBID
+- [x] **1.5** `main.py` que encadene 1.2 → 1.3 → 1.4 y muestre un resumen
 - [ ] **1.6** Ejecutar todo una vez y guardar la salida de consola (`salida_main.txt`) para las capturas
 
 **Hecho cuando:** `python main.py` termina sin errores desde un clon limpio y deja los crudos en `data/raw/`.

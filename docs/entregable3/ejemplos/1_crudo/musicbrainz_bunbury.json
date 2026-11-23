@@ -1,0 +1,99 @@
+{
+  "created": "2026-11-23T17:01:17.476Z",
+  "count": 3,
+  "offset": 0,
+  "artists": [
+    {
+      "id": "9047fd95-770f-4a8a-a6e3-3b071a882e4d",
+      "type": "Person",
+      "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+      "score": 100,
+      "gender-id": "36d3d30a-839d-3eda-8cb3-29be4384e4a9",
+      "name": "Bunbury",
+      "sort-name": "Bunbury",
+      "gender": "male",
+      "country": "ES",
+      "area": {
+        "id": "471c46a7-afc5-31c4-923c-d0444f5053a4",
+        "type": "Country",
+        "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de",
+        "name": "Spain",
+        "sort-name": "Spain",
+        "life-span": {
+          "ended": null
+        }
+      },
+      "begin-area": {
+        "id": "e9ccdb59-01e3-4016-abb5-43af8e13ac34",
+        "type": "City",
+        "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+        "name": "Zaragoza",
+        "sort-name": "Zaragoza",
+        "life-span": {
+          "ended": null
+        }
+      },
+      "isnis": [
+        "0000000059390040"
+      ],
+      "life-span": {
+        "begin": "1967-08-11",
+        "ended": null
+      },
+      "aliases": [
+        {
+          "sort-name": "Enrique Bumburi",
+          "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e",
+          "name": "Enrique Bumburi",
+          "locale": null,
+          "type": "Search hint",
+          "primary": null,
+          "begin-date": null,
+          "end-date": null
+        },
+        {
+          "sort-name": "Bunbury, Enrique",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+          "name": "Enrique Bunbury",
+          "locale": null,
+          "type": "Artist name",
+          "primary": null,
+          "begin-date": null,
+          "end-date": null
+        },
+        {
+          "sort-name": "Ortiz de Landázuri Izardui, Enrique",
+          "type-id": "d4dcd0c0-b341-3612-a332-c0ce797b25cf",
+          "name": "Enrique Ortiz de Landázuri Izardui",
+          "locale": null,
+          "type": "Legal name",
+          "primary": null,
+          "begin-date": null,
+          "end-date": null
+        }
+      ],
+      "tags": [
+        {
+          "count": 0,
+          "name": "spanish"
+        },
+        {
+          "count": 4,
+          "name": "rock"
+        },
+        {
+          "count": 2,
+          "name": "pop"
+        },
+        {
+          "count": 1,
+          "name": "latin rock"
+        },
+        {
+          "count": 1,
+          "name": "latin"
+        }
+      ]
+    }
+  ]
+}

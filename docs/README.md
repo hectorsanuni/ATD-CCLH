@@ -6,6 +6,7 @@ Los `.docx` tienen al lado una versión `.md` generada con pandoc, para poder le
 |---|---|
 | `entregable3/PLAN.md` | **Plan de la Entrega 3**: estructura del código, fases 1 y 2, documento y calendario. Empezar por aquí |
 | `entregable3/RUBRICA.md` | Rúbrica oficial del Entregable 3 (texto literal de PoliformaT) y qué implica para nosotros |
+| `entregable3/ejemplos/` | Ejemplo real de la fase 1: crudo de cada fuente → salida de cada extractor → resultado que recibe la limpieza |
 | `Plan_interno_Proyecto_ATD.docx` / `.md` | Plan interno del proyecto completo (fases 1–5, roles) |
 | `entregable1/` | Entregable 1: propuesta inicial |
 | `entregable2/Entregable2_ATD*.docx` / `.md` | Entregable 2 (versión completa y simple): fuentes y modelo común de datos (tabla 5) |

@@ -1,0 +1,54 @@
+{
+  "ciudad": "Valencia",
+  "eventos_cc": [
+    {
+      "fuente": "conciertos_club",
+      "artista": "Steve Wynn",
+      "fecha": "2026-11-24T20:00",
+      "sala": "Loco Club",
+      "ciudad": "Valencia, Valencia",
+      "estilo": "/ Rock/Rock Alternativo",
+      "precio": "25€",
+      "url": "https://conciertos.club/valencia/conciertos/122235-steve-wynn"
+    }
+  ],
+  "eventos_tm": [
+    {
+      "fuente": "ticketmaster",
+      "artista": "Bunbury",
+      "titulo": "Bunbury - Nuevas Mutaciones Tour 2026",
+      "fecha": "2026-12-07",
+      "hora": "20:30:00",
+      "sala": "Roig Arena",
+      "ciudad": "Valencia",
+      "genero": "Rock",
+      "precio_min": null,
+      "precio_max": null,
+      "url": "https://www.ticketmaster.es/event/bunbury-nuevas-mutaciones-tour-2026-entradas/332382668"
+    }
+  ],
+  "info_artistas": {
+    "Bunbury": {
+      "oyentes": 149999,
+      "tags": [
+        "rock",
+        "Rock en Espanol",
+        "spanish",
+        "singer-songwriter",
+        "Spanish Rock"
+      ],
+      "mbid": "9047fd95-770f-4a8a-a6e3-3b071a882e4d"
+    },
+    "Steve Wynn": {
+      "oyentes": 29686,
+      "tags": [
+        "singer-songwriter",
+        "rock",
+        "alternative rock",
+        "Paisley Underground",
+        "alternative"
+      ],
+      "mbid": "5eb64fa9-5231-4a9b-8742-e72c2d185519"
+    }
+  }
+}
