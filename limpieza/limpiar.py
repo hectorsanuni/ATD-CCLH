@@ -119,7 +119,7 @@ def quitar_otras_ciudades(df, ciudad):
 
 def quitar_vip(df, ciudad):
     # En Ticketmaster las entradas VIP salen como eventos aparte ('TINI - Paquetes VIP')
-    return df[~df["titulo"].str.contains("VIP|paquete", case=False)]
+    return df[~df["titulo"].str.contains("VIP", case=False)]
 
 
 def quitar_repetidos(df, ciudad):

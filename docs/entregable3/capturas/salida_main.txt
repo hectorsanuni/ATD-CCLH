@@ -1,0 +1,24 @@
+¿De qué ciudad quieres los conciertos? (Enter = Valencia): 
+
+===== FASE 1: ADQUISICIÓN (Valencia) =====
+Conciertos.club: 195 eventos
+Ticketmaster: 30 eventos
+Last.fm + MusicBrainz: 179 artistas (0 consultados ahora, 0 fallos, el resto ya estaban en la caché)
+
+===== FASE 2: LIMPIEZA =====
+Tabla unida: 225 conciertos
+¿Quitar conciertos ya pasados? (s/n, Enter = s): s
+¿Quitar conciertos de otros municipios? (s/n, Enter = s): s
+¿Quitar entradas VIP de Ticketmaster? (s/n, Enter = s): s
+¿Quitar repetidos dentro de cada fuente? (s/n, Enter = s): s
+¿Quitar los de Ticketmaster que ya están en Conciertos.club? (s/n, Enter = s): s
+
+Filtros aplicados (filas antes -> después):
+  Quitar conciertos ya pasados                                  225 ->  225
+  Quitar conciertos de otros municipios                         225 ->  202
+  Quitar entradas VIP de Ticketmaster                           202 ->  199
+  Quitar repetidos dentro de cada fuente                        199 ->  198
+  Quitar los de Ticketmaster que ya están en Conciertos.club    198 ->  195
+
+Resultado: 195 conciertos · con precio: 144 · con tags de Last.fm: 112
+Guardado en data/processed/eventos_limpios.csv y data/processed/informe_filtros.csv

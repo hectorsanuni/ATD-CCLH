@@ -87,7 +87,7 @@ Opciones útiles: `python main.py --sin-descarga` (reutiliza el último crudo, p
 - [x] **1.3** Ticketmaster: pasar `adq_ticketmaster.py` a `obtener()`. **Paginación** (`size`, `page` hasta `totalPages`), filtros `countryCode=ES`, `city=Valencia`, `classificationName=music`; gestión de 429/5xx con reintento; guardar cada página cruda. Necesita la clave (`TICKETMASTER_API_KEY`)
 - [x] **1.4** Enriquecimiento: recibe los artistas **de las dos fuentes** (esto es lo que conecta el scraping con las APIs). Caché en `data/raw/cache_artistas.json` para no repetir consultas; MusicBrainz a 1 petición/s con User-Agent identificativo. Guardar oyentes, top tags y MBID
 - [x] **1.5** `main.py` que encadene 1.2 → 1.3 → 1.4 y muestre un resumen
-- [ ] **1.6** Ejecutar todo una vez y guardar la salida de consola (`salida_main.txt`) para las capturas
+- [x] **1.6** Ejecutar todo una vez y guardar la salida de consola (`salida_main.txt`) para las capturas
 
 **Hecho cuando:** `python main.py` termina sin errores desde un clon limpio y deja los crudos en `data/raw/`.
 
