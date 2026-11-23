@@ -7,7 +7,7 @@ ConcertFinder agrega conciertos de una ciudad (por defecto Valencia) desde varia
 
 - **Entrega 3** ("Entregable Proyecto III"): lunes **23/11/2026 23:55** en PoliformaT, en PDF. Alcance: fase 1 (adquisición) + fase 2 (limpieza/normalización). SQLite, servidor y panel son del Proyecto IV: no adelantarlos.
 - Rama de trabajo: `entrega3`. Las primeras pruebas del grupo están en `prototipos/` y **no forman parte** del flujo de `main.py`.
-- **Fase 1 (adquisición) hecha y probada:** `main.py` + `adquisicion/` (reescritos de forma sencilla el 23/11). **Fase 2 (`limpieza/`) pendiente:** solo existe `__init__.py`.
+- **Fase 1 (adquisición) hecha y probada:** `main.py` + `adquisicion/` (reescritos de forma sencilla el 23/11). **Fase 2 hecha y probada:** `limpieza/limpiar.py` (un solo fichero, sin taxonomía de géneros: se usan los tags de Last.fm).
 - **Forma de trabajar:** el grupo tiene que poder entender y defender cada línea. Código al nivel de las prácticas L1–L4 (funciones cortas, sin helpers genéricos ni abstracciones), un fichero cada vez, explicado bloque a bloque antes de pasar al siguiente. Ante la duda, la versión más simple.
 - Ejemplo real de la fase 1 (crudo → extractores → resultado) en `docs/entregable3/ejemplos/`.
 - El plan detallado, con checklist y calendario, está en `docs/entregable3/PLAN.md`, y la rúbrica oficial literal en `docs/entregable3/RUBRICA.md`. **Leer los dos antes de trabajar.**
@@ -32,9 +32,9 @@ adquisicion/             cada módulo es independiente (sus URLs y cabeceras) y 
   conciertosclub.py      obtener(ciudad) -> list[dict]   (requests + BeautifulSoup, microdatos schema.org)
   ticketmaster.py        obtener(ciudad) -> list[dict]   (Discovery API, paginación, locale=*)
   enriquecimiento.py     obtener(artistas) -> {artista: {oyentes, tags, mbid}}  (Last.fm + MusicBrainz, caché)
-limpieza/                PENDIENTE de diseñar juntos (el plan proponía normalizar / generos / deduplicar / limpiar)
+limpieza/limpiar.py      unir() -> DataFrame común; 5 filtros opcionales (FILTROS, el usuario elige en main); guardar()
 data/raw/                respuestas sin tocar con fecha en el nombre + cache_artistas.json (en .gitignore)
-data/processed/          resultado de la fase 2
+data/processed/          eventos_limpios.csv + informe_filtros.csv (filas antes/después de cada filtro)
 docs/                    entregables, plan interno, plan + rúbrica de la entrega (y el documento PDF)
 prototipos/              primeras pruebas del grupo, fuera del flujo
 material_clase/          prácticas y teoría (solo en local)
@@ -46,7 +46,8 @@ Salida de la fase 1 (lo que recibirá la limpieza; los datos llegan SIN limpiar)
 - Ticketmaster: `fuente, artista, titulo, fecha ('2026-12-07'), hora ('20:30:00'), sala, ciudad, genero, precio_min, precio_max, url`
 - `info_artistas`: `{artista: {"oyentes": int|None, "tags": [str], "mbid": str|None}}`
 
-Modelo común propuesto para la fase 2: `id_evento, fuente, artista, artista_norm, mbid, fecha_hora, ciudad, recinto, genero, precio_min, precio_max, oyentes_lastfm, url`.
+Tabla de la fase 2 (`unir`): `fuente, artista, titulo, fecha (AAAA-MM-DD), hora (HH:MM), sala, ciudad (municipio), precio_min, precio_max, url, tags_lastfm, oyentes, mbid`.
+Decisiones: fecha de Conciertos.club sacada del número POSIX de la url cuando lo hay (la web repite startDate en conciertos con varias fechas); repetidos por fuente+artista+fecha+hora+sala (con hora para no juntar los 'Candlelight'); entre fuentes por artista normalizado + fecha, se queda el de Conciertos.club.
 
 ## Comandos
 
