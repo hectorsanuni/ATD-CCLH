@@ -1,0 +1,27 @@
+[ 1/25] Eli Paperboy Reed                  Last.fm:       41,248 oyentes | MusicBrainz: 91e617ef-bf31-479c-abc5-0df20cf5365f
+[ 2/25] Fruit Tones                        Last.fm:        2,256 oyentes | MusicBrainz: no encontrado
+[ 3/25] BLISS. TRIBUTO A MUSE              Last.fm:        no encontrado | MusicBrainz: no encontrado
+[ 4/25] DEEP FOREST                        Last.fm:      497,517 oyentes | MusicBrainz: 67468e38-0c90-4318-b2d2-0c18b7b1e144
+[ 5/25] JAT JAZZ Concierto + Jam           Last.fm:        no encontrado | MusicBrainz: no encontrado
+[ 6/25] THE VINTAGE CARAVAN                Last.fm:       48,560 oyentes | MusicBrainz: 295f594b-b87a-4ba1-947c-dd02d372f67c
+[ 7/25] Jam Black                          Last.fm:        no encontrado | MusicBrainz: no encontrado
+[ 8/25] Jam Session Hot Jazz               Last.fm:        no encontrado | MusicBrainz: no encontrado
+[ 9/25] Alejandro y María Laura            Last.fm:          528 oyentes | MusicBrainz: no encontrado
+[10/25] This is Michael. Tributo a Michael Last.fm:        no encontrado | MusicBrainz: no encontrado
+[11/25] Dirty Sound Magnet                 Last.fm:       23,488 oyentes | MusicBrainz: no encontrado
+[12/25] The Chameleons                     Last.fm:      513,132 oyentes | MusicBrainz: no encontrado
+[13/25] MALAESTRELLA + THE ROCKIN’ PATROL  Last.fm:        no encontrado | MusicBrainz: no encontrado
+[14/25] Íñigo Quintero                     Last.fm:       46,937 oyentes | MusicBrainz: 62a91677-5dbe-4779-a37f-0ae2bdf169b2
+[15/25] Pagafantas + Teen Dwayne           Last.fm:        no encontrado | MusicBrainz: no encontrado
+[16/25] Perfecto Miserable                 Last.fm:       25,992 oyentes | MusicBrainz: b3cb736d-c18f-42e8-b582-89f6a80f3560
+[17/25] GUILLE TOLEDANO                    Last.fm:        7,035 oyentes | MusicBrainz: de186439-007e-421c-b983-fcc1f6858d13
+[18/25] Hard Gz                            Last.fm:       29,273 oyentes | MusicBrainz: a466063b-24a6-4235-bc95-352c93d8ce47
+[19/25] Calero LDN                         Last.fm:        9,518 oyentes | MusicBrainz: 64cf72ce-b137-44bd-a98e-f716d8bf0a0d
+[20/25] Las Nietas del Charli              Last.fm:          970 oyentes | MusicBrainz: f75e66cc-d889-4567-82b6-3b185d2c982a
+[21/25] El Chojín                          Last.fm:          927 oyentes | MusicBrainz: 18be228f-d532-40ea-b15b-40d300911ffc
+[22/25] Los Caños                          Last.fm:        6,462 oyentes | MusicBrainz: 9405d0e9-31c4-48ac-abc5-74f1040b0569
+[23/25] La Banda del Pop                   Last.fm:          814 oyentes | MusicBrainz: no encontrado
+[24/25] Antihéroe                          Last.fm:          192 oyentes | MusicBrainz: a9b8c801-4bd9-4eb5-83ff-79d3277641ce
+[25/25] House Arena                        Last.fm:            2 oyentes | MusicBrainz: no encontrado
+
+Resumen (25 artistas): Last.fm encontró 18, MusicBrainz encontró 12

@@ -1,0 +1,10 @@
+GET página 0 -> HTTP 200
+Eventos: 32 · con precio: 0
+  2026-11-11T20:00:00Z | Frazey Ford | Sala Jerusalem | Other | None
+  2026-11-12T20:00:00Z | St. Paul and the Broken Bones | Auditorio Roig Arena | R&B | None
+  2026-11-13T20:00:00Z | ABHIR | Auditorio Roig Arena | Rock | None
+  2026-11-14T20:00:00Z | Hombres G - Los Mejores Años de nuestra vida | VIP Packages | Roig Arena | Rock | None
+  2026-11-14T20:00:00Z | Hombres G - Los Mejores Años de nuestra vida | Roig Arena | Rock | None
+  2026-11-17T20:00:00Z | Razorlight | Sala Moon | Alternative | None
+  2026-11-21 | Clan of Xymox + Psyche | Sala Jerusalem | Alternative | None
+  2026-11-28T20:15:00Z | IBERDROLA MUSIC FESTIVAL VALENCIA - CONCIERTO ESTOPA | Roig Arena | Rock | None
