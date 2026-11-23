@@ -1,0 +1,229 @@
+{
+  "artist": {
+    "name": "Steve Wynn",
+    "mbid": "5eb64fa9-5231-4a9b-8742-e72c2d185519",
+    "url": "https://www.last.fm/music/Steve+Wynn",
+    "image": [
+      {
+        "#text": "https://lastfm-img.freetls.fastly.net/i/u/34s/2a96cbd8b46e442fc41c2b86b821562f.png",
+        "size": "small"
+      },
+      {
+        "#text": "https://lastfm-img.freetls.fastly.net/i/u/64s/2a96cbd8b46e442fc41c2b86b821562f.png",
+        "size": "medium"
+      },
+      {
+        "#text": "https://lastfm-img.freetls.fastly.net/i/u/174s/2a96cbd8b46e442fc41c2b86b821562f.png",
+        "size": "large"
+      },
+      {
+        "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+        "size": "extralarge"
+      },
+      {
+        "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+        "size": "mega"
+      },
+      {
+        "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+        "size": ""
+      }
+    ],
+    "streamable": "0",
+    "ontour": "1",
+    "stats": {
+      "listeners": "29686",
+      "playcount": "293340"
+    },
+    "similar": {
+      "artist": [
+        {
+          "name": "The Dream Syndicate",
+          "url": "https://www.last.fm/music/The+Dream+Syndicate",
+          "image": [
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/34s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "small"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/64s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "medium"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/174s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "large"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "extralarge"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "mega"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": ""
+            }
+          ]
+        },
+        {
+          "name": "Green on Red",
+          "url": "https://www.last.fm/music/Green+on+Red",
+          "image": [
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/34s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "small"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/64s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "medium"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/174s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "large"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "extralarge"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "mega"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": ""
+            }
+          ]
+        },
+        {
+          "name": "Steve Wynn & The Miracle 3",
+          "url": "https://www.last.fm/music/Steve+Wynn+&+The+Miracle+3",
+          "image": [
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/34s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "small"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/64s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "medium"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/174s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "large"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "extralarge"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "mega"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": ""
+            }
+          ]
+        },
+        {
+          "name": "Thin White Rope",
+          "url": "https://www.last.fm/music/Thin+White+Rope",
+          "image": [
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/34s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "small"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/64s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "medium"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/174s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "large"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "extralarge"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "mega"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": ""
+            }
+          ]
+        },
+        {
+          "name": "Graham Parker",
+          "url": "https://www.last.fm/music/Graham+Parker",
+          "image": [
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/34s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "small"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/64s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "medium"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/174s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "large"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "extralarge"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "mega"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": ""
+            }
+          ]
+        }
+      ]
+    },
+    "tags": {
+      "tag": [
+        {
+          "name": "singer-songwriter",
+          "url": "https://www.last.fm/tag/singer-songwriter"
+        },
+        {
+          "name": "rock",
+          "url": "https://www.last.fm/tag/rock"
+        },
+        {
+          "name": "alternative rock",
+          "url": "https://www.last.fm/tag/alternative+rock"
+        },
+        {
+          "name": "Paisley Underground",
+          "url": "https://www.last.fm/tag/Paisley+Underground"
+        },
+        {
+          "name": "alternative",
+          "url": "https://www.last.fm/tag/alternative"
+        }
+      ]
+    },
+    "bio": {
+      "links": {
+        "link": {
+          "#text": "",
+          "rel": "original",
+          "href": "https://last.fm/music/Steve+Wynn/+wiki"
+        }
+      },
+      "published": "31 Jul 2006, 14:48",
+      "summary": "Steve Wynn (born February 21, 1960) is a songwriter based in New York (born in California). He led the influential band the Dream Syndicate from 1981 to 1989 and afterward began a solo career.\n\nBefore forming the Dream Syndicate, Wynn played guitar in the Davis, California-based band The Suspects, whose members included vocalist Kendra Smith (who later played bass in the Dream Syndicate) and Russ Tolman and Gavin Blair (who would form True West (band)); in 1979 they released a single, \"It's Up to You\" b/w \"Talking Loud. <a href=\"https://www.last.fm/music/Steve+Wynn\">Read more on Last.fm</a>",
+      "content": "Steve Wynn (born February 21, 1960) is a songwriter based in New York (born in California). He led the influential band the Dream Syndicate from 1981 to 1989 and afterward began a solo career.\n\nBefore forming the Dream Syndicate, Wynn played guitar in the Davis, California-based band The Suspects, whose members included vocalist Kendra Smith (who later played bass in the Dream Syndicate) and Russ Tolman and Gavin Blair (who would form True West (band)); in 1979 they released a single, \"It's Up to You\" b/w \"Talking Loud.\" Two years later, under the name 15 Minutes, he self-released another single, \"Last Chance for You\" b/w \"That's What You Always Say\" (later performed by the Dream Syndicate), which owed much to Joy Division.\n\nThough they were popular with critics, an influence on other musicians, and signed briefly to a major label, The Dream Syndicate were never really commercially successful. They did establish, however, the fan base on which Wynn built his solo career.\n\nSince 1990, Wynn has released a number of albums exploring various musical styles. His first solo album, Kerosene Man, included backing work by bassist Fernando Saunders (a frequent sideman of Lou Reed, to whom Wynn was often compared early in his career), drummer D.J. Bonebrake from the L.A. punk band X, Howe Gelb of Giant Sand and saxophonist Steve Berlin from Los Lobos. Peter Buck, from R.E.M., played on its follow-up, Dazzling Display, and co-wrote the title song. Backing on Melting in the Dark (1996) was provided by the Boston band Come.\n\nHere Come the Miracles (2001) was his best-selling solo album to date, and the best-reviewed, appearing at year's end on numerous critical Top Ten lists.\n\nIn 1985, Wynn wrote a collection of songs with Dan Stuart of Green on Red, and recorded and released them as Danny and Dusty. This collaboration was revisited in 2007 for a second Danny & Dusty album. In the '90s he was a part of the indie supergroup Gutterball along with Stephen McCarthy of The Long Ryders and Brian Harvey and Johnny Hott of House of Freaks. In 2008 Wynn and his wife Linda Pitmon collaborated with Scott McCaughey (The Minus 5) and Peter Buck (R.E.M., The Minus 5) for a record with songs about legendary baseball players - this collaboration is known as The Baseball Project.\n\nThe double CD From a Man of Mysteries: A Steve Wynn Tribute was released by the German label Blue Rose in 2004 and features Wynn's songs performed by the likes of Concrete Blonde, the Silos, Chuck Prophet, The Minus 5 and others.\n\nWynn also records as Steve Wynn & The Miracle 3.\n\nWynn is at present more popular in Europe than in the United States. While domestic tours are rare, he continues to perform regularly overseas.\n\nhttp://en.wikipedia.org/wiki/Steve_Wynn_%28songwriter%29 <a href=\"https://www.last.fm/music/Steve+Wynn\">Read more on Last.fm</a>. User-contributed text is available under the Creative Commons By-SA License; additional terms may apply."
+    }
+  }
+}

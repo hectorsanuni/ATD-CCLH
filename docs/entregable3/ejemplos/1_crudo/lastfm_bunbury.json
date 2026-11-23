@@ -1,0 +1,228 @@
+{
+  "artist": {
+    "name": "Enrique Bunbury",
+    "url": "https://www.last.fm/music/Enrique+Bunbury",
+    "image": [
+      {
+        "#text": "https://lastfm-img.freetls.fastly.net/i/u/34s/2a96cbd8b46e442fc41c2b86b821562f.png",
+        "size": "small"
+      },
+      {
+        "#text": "https://lastfm-img.freetls.fastly.net/i/u/64s/2a96cbd8b46e442fc41c2b86b821562f.png",
+        "size": "medium"
+      },
+      {
+        "#text": "https://lastfm-img.freetls.fastly.net/i/u/174s/2a96cbd8b46e442fc41c2b86b821562f.png",
+        "size": "large"
+      },
+      {
+        "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+        "size": "extralarge"
+      },
+      {
+        "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+        "size": "mega"
+      },
+      {
+        "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+        "size": ""
+      }
+    ],
+    "streamable": "0",
+    "ontour": "1",
+    "stats": {
+      "listeners": "149999",
+      "playcount": "4893348"
+    },
+    "similar": {
+      "artist": [
+        {
+          "name": "Héroes del Silencio",
+          "url": "https://www.last.fm/music/H%C3%A9roes+del+Silencio",
+          "image": [
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/34s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "small"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/64s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "medium"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/174s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "large"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "extralarge"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "mega"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": ""
+            }
+          ]
+        },
+        {
+          "name": "Jaguares",
+          "url": "https://www.last.fm/music/Jaguares",
+          "image": [
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/34s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "small"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/64s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "medium"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/174s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "large"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "extralarge"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "mega"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": ""
+            }
+          ]
+        },
+        {
+          "name": "Fobia",
+          "url": "https://www.last.fm/music/Fobia",
+          "image": [
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/34s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "small"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/64s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "medium"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/174s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "large"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "extralarge"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "mega"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": ""
+            }
+          ]
+        },
+        {
+          "name": "Nacho Vegas",
+          "url": "https://www.last.fm/music/Nacho+Vegas",
+          "image": [
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/34s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "small"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/64s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "medium"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/174s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "large"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "extralarge"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "mega"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": ""
+            }
+          ]
+        },
+        {
+          "name": "Elefante",
+          "url": "https://www.last.fm/music/Elefante",
+          "image": [
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/34s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "small"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/64s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "medium"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/174s/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "large"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "extralarge"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": "mega"
+            },
+            {
+              "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+              "size": ""
+            }
+          ]
+        }
+      ]
+    },
+    "tags": {
+      "tag": [
+        {
+          "name": "rock",
+          "url": "https://www.last.fm/tag/rock"
+        },
+        {
+          "name": "Rock en Espanol",
+          "url": "https://www.last.fm/tag/Rock+en+Espanol"
+        },
+        {
+          "name": "spanish",
+          "url": "https://www.last.fm/tag/spanish"
+        },
+        {
+          "name": "singer-songwriter",
+          "url": "https://www.last.fm/tag/singer-songwriter"
+        },
+        {
+          "name": "Spanish Rock",
+          "url": "https://www.last.fm/tag/Spanish+Rock"
+        }
+      ]
+    },
+    "bio": {
+      "links": {
+        "link": {
+          "#text": "",
+          "rel": "original",
+          "href": "https://last.fm/music/Enrique+Bunbury/+wiki"
+        }
+      },
+      "published": "11 Mar 2006, 21:49",
+      "summary": "Enrique Ortiz de Landázuri Izarduy, better known as Enrique Bunbury, was born August 11, 1967 in Zaragoza, Spain. He got involved in music in the early 1980s, making his debut in a high school band called Apocalipsis, and later played along with Proceso Entrópico. In 1984 Bunbury joined a group called Zumo de Vidrio, debuting as a lead vocalist. After adopting the nickname of Bunbury, taken from an Oscar Wilde novel, the musician teamed up with Héroes del Silencio, becoming a major number in the Spanish rock scene. <a href=\"https://www.last.fm/music/Enrique+Bunbury\">Read more on Last.fm</a>",
+      "content": "Enrique Ortiz de Landázuri Izarduy, better known as Enrique Bunbury, was born August 11, 1967 in Zaragoza, Spain. He got involved in music in the early 1980s, making his debut in a high school band called Apocalipsis, and later played along with Proceso Entrópico. In 1984 Bunbury joined a group called Zumo de Vidrio, debuting as a lead vocalist. After adopting the nickname of Bunbury, taken from an Oscar Wilde novel, the musician teamed up with Héroes del Silencio, becoming a major number in the Spanish rock scene.\n\nThe band eventually broke up in 1996 and Bunbury started his solo career in 1997 with a techno album, Radical Sonora with his new band: Copi (piano), del Moran (bass), Ramón Gacias (drums) and former Héroes del Silencio guitarrist Alan Boguslavsky.\n\nRecognized by his wish to always reinvent himself, Bunbury released in 1999 the album Pequeño, which sounded much different than anything he did before. His band also suffered changes, Boguslavsky was replaced by Rafa Domínguez, and the new faces, Ana Belén Estaje (violin), Luis Miguel Romero (percussion), Javier Iñigo, Javier García Vega & Antonio Ríos in the metal instruments.\n\nThis band was known as the \"Huracán Ambulante\" (\"Rambling Hurricane\") and recorded with Bunbury the rest of his solo discography, (except Antonio Ríos).\n\nIn 2005, after 8 years together, Bunbury dissolved the band and declared that will record a new album in 2006 only with his voice and a piano. Nevertheless, in early 2006 he recorded an album with spanish artist Nacho Vegas by the name of El tiempo de las cerezas. \n\nHis old band, Héroes del Silencio, reunited in 2007 for a short tour which visited Latin America, United States and Spain. <a href=\"https://www.last.fm/music/Enrique+Bunbury\">Read more on Last.fm</a>. User-contributed text is available under the Creative Commons By-SA License; additional terms may apply."
+    }
+  }
+}

@@ -1,0 +1,384 @@
+{
+  "name": "Bunbury - Nuevas Mutaciones Tour 2026",
+  "type": "event",
+  "id": "Z698xZ2qZ1kGwCe_I",
+  "test": false,
+  "url": "https://www.ticketmaster.es/event/bunbury-nuevas-mutaciones-tour-2026-entradas/332382668",
+  "locale": "es-es",
+  "images": [
+    {
+      "ratio": "3_2",
+      "url": "https://s1.ticketm.net/dam/a/cc3/a12ee10d-2710-4584-8cd4-e5852cf5bcc3_ARTIST_PAGE_3_2.jpg",
+      "width": 305,
+      "height": 203,
+      "fallback": false
+    },
+    {
+      "ratio": "3_2",
+      "url": "https://s1.ticketm.net/dam/a/cc3/a12ee10d-2710-4584-8cd4-e5852cf5bcc3_RETINA_PORTRAIT_3_2.jpg",
+      "width": 640,
+      "height": 427,
+      "fallback": false
+    },
+    {
+      "ratio": "16_9",
+      "url": "https://s1.ticketm.net/dam/a/cc3/a12ee10d-2710-4584-8cd4-e5852cf5bcc3_RETINA_PORTRAIT_16_9.jpg",
+      "width": 640,
+      "height": 360,
+      "fallback": false
+    },
+    {
+      "ratio": "16_9",
+      "url": "https://s1.ticketm.net/dam/a/cc3/a12ee10d-2710-4584-8cd4-e5852cf5bcc3_SOURCE",
+      "width": 2426,
+      "height": 1365,
+      "fallback": false
+    },
+    {
+      "ratio": "16_9",
+      "url": "https://s1.ticketm.net/dam/a/cc3/a12ee10d-2710-4584-8cd4-e5852cf5bcc3_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+      "width": 2048,
+      "height": 1152,
+      "fallback": false
+    },
+    {
+      "ratio": "16_9",
+      "url": "https://s1.ticketm.net/dam/a/cc3/a12ee10d-2710-4584-8cd4-e5852cf5bcc3_RECOMENDATION_16_9.jpg",
+      "width": 100,
+      "height": 56,
+      "fallback": false
+    },
+    {
+      "ratio": "16_9",
+      "url": "https://s1.ticketm.net/dam/a/cc3/a12ee10d-2710-4584-8cd4-e5852cf5bcc3_EVENT_DETAIL_PAGE_16_9.jpg",
+      "width": 205,
+      "height": 115,
+      "fallback": false
+    },
+    {
+      "ratio": "4_3",
+      "url": "https://s1.ticketm.net/dam/a/cc3/a12ee10d-2710-4584-8cd4-e5852cf5bcc3_CUSTOM.jpg",
+      "width": 305,
+      "height": 225,
+      "fallback": false
+    },
+    {
+      "ratio": "16_9",
+      "url": "https://s1.ticketm.net/dam/a/cc3/a12ee10d-2710-4584-8cd4-e5852cf5bcc3_RETINA_LANDSCAPE_16_9.jpg",
+      "width": 1136,
+      "height": 639,
+      "fallback": false
+    },
+    {
+      "ratio": "16_9",
+      "url": "https://s1.ticketm.net/dam/a/cc3/a12ee10d-2710-4584-8cd4-e5852cf5bcc3_TABLET_LANDSCAPE_16_9.jpg",
+      "width": 1024,
+      "height": 576,
+      "fallback": false
+    },
+    {
+      "ratio": "3_2",
+      "url": "https://s1.ticketm.net/dam/a/cc3/a12ee10d-2710-4584-8cd4-e5852cf5bcc3_TABLET_LANDSCAPE_3_2.jpg",
+      "width": 1024,
+      "height": 683,
+      "fallback": false
+    }
+  ],
+  "sales": {
+    "public": {
+      "startDateTime": "2026-02-06T09:00:00Z",
+      "startTBD": false,
+      "startTBA": false,
+      "endDateTime": "2026-12-07T19:30:00Z"
+    }
+  },
+  "dates": {
+    "start": {
+      "localDate": "2026-12-07",
+      "localTime": "20:30:00",
+      "dateTime": "2026-12-07T19:30:00Z",
+      "dateTBD": false,
+      "dateTBA": false,
+      "timeTBA": false,
+      "noSpecificTime": false
+    },
+    "timezone": "Europe/Madrid",
+    "status": {
+      "code": "onsale"
+    },
+    "spanMultipleDays": false
+  },
+  "classifications": [
+    {
+      "primary": true,
+      "segment": {
+        "id": "KZFzniwnSyZfZ7v7nJ",
+        "name": "Music"
+      },
+      "genre": {
+        "id": "KnvZfZ7vAeA",
+        "name": "Rock"
+      },
+      "subGenre": {
+        "id": "KZazBEonSMnZfZ7v6F1",
+        "name": "Pop"
+      },
+      "type": {
+        "id": "KZAyXgnZfZ7v7lt",
+        "name": "Event Style"
+      },
+      "subType": {
+        "id": "KZFzBErXgnZfZ7vA6J",
+        "name": "Concert"
+      },
+      "family": false
+    }
+  ],
+  "promoter": {
+    "id": "3427",
+    "name": "Rock & Chicken, S.L."
+  },
+  "promoters": [
+    {
+      "id": "3427",
+      "name": "Rock & Chicken, S.L."
+    }
+  ],
+  "info": "El cantante, productor y compositor, anuncia las fechas del Nuevas Mutaciones Tour 2026, en América y España. Con un nuevo espectáculo, Enrique Bunbury revisará su cancionero con una magnífica banda de diez músicos que promete muchas sorpresas Edades: Los menores de 14 años sólo podrán acceder acompañados de padre, madre, tutor/a legal o adulto responsable autorizado. Será requerida autorización de acceso a menores de 16 años. Rellena la autorización Formulario acceso menores Generación en diferido: Las entradas no estarán disponibles en su cuenta de Ticketmaster hasta 10 días antes del evento.",
+  "ticketing": {
+    "safeTix": {
+      "enabled": false
+    }
+  },
+  "nameOrigin": "custom",
+  "_links": {
+    "self": {
+      "href": "/discovery/v2/events/Z698xZ2qZ1kGwCe_I?locale=es-es"
+    },
+    "attractions": [
+      {
+        "href": "/discovery/v2/attractions/K8vZ9171BQ0?locale=en-us"
+      }
+    ],
+    "venues": [
+      {
+        "href": "/discovery/v2/venues/Z598xZ2qZFk67?locale=en-us"
+      }
+    ]
+  },
+  "_embedded": {
+    "venues": [
+      {
+        "name": "Roig Arena",
+        "type": "venue",
+        "id": "Z598xZ2qZFk67",
+        "test": false,
+        "url": "https://www.ticketmaster.es/venue/roig-arena-valencia-entradas/roigareval/112",
+        "locale": "en-us",
+        "postalCode": "46013",
+        "timezone": "Europe/Madrid",
+        "city": {
+          "name": "Valencia"
+        },
+        "state": {
+          "name": "Valencia"
+        },
+        "country": {
+          "name": "Spain",
+          "countryCode": "ES"
+        },
+        "address": {
+          "line1": "C/ del Bomber Ramon Duart, 12"
+        },
+        "location": {
+          "longitude": "-0.3661",
+          "latitude": "39.44949"
+        },
+        "upcomingEvents": {
+          "mfx-es": 16,
+          "_total": 16,
+          "_filtered": 0
+        },
+        "_links": {
+          "self": {
+            "href": "/discovery/v2/venues/Z598xZ2qZFk67?locale=en-us"
+          }
+        }
+      }
+    ],
+    "attractions": [
+      {
+        "name": "Bunbury",
+        "type": "attraction",
+        "id": "K8vZ9171BQ0",
+        "test": false,
+        "url": "https://www.ticketmaster.com/bunbury-tickets/artist/796533",
+        "locale": "en-us",
+        "externalLinks": {
+          "youtube": [
+            {
+              "url": "https://www.youtube.com/channel/UChGCSvYMfOOnTvwWYBJWENA"
+            }
+          ],
+          "itunes": [
+            {
+              "url": "https://music.apple.com/us/artist/bunbury/2307216"
+            }
+          ],
+          "lastfm": [
+            {
+              "url": "https://www.last.fm/music/Enrique+Bunbury"
+            }
+          ],
+          "spotify": [
+            {
+              "url": "https://open.spotify.com/artist/4uqzzJg3ww5eH7IgGV7DMT"
+            }
+          ],
+          "facebook": [
+            {
+              "url": "https://www.facebook.com/bunburyoficial"
+            }
+          ],
+          "wiki": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Enrique_Bunbury"
+            }
+          ],
+          "instagram": [
+            {
+              "url": "https://www.instagram.com/bunburyoficial/"
+            }
+          ],
+          "musicbrainz": [
+            {
+              "id": "9047fd95-770f-4a8a-a6e3-3b071a882e4d",
+              "url": "https://musicbrainz.org/artist/9047fd95-770f-4a8a-a6e3-3b071a882e4d"
+            }
+          ],
+          "homepage": [
+            {
+              "url": "http://www.enriquebunbury.com/"
+            }
+          ]
+        },
+        "images": [
+          {
+            "ratio": "3_2",
+            "url": "https://s1.ticketm.net/dam/a/cc3/a12ee10d-2710-4584-8cd4-e5852cf5bcc3_ARTIST_PAGE_3_2.jpg",
+            "width": 305,
+            "height": 203,
+            "fallback": false
+          },
+          {
+            "ratio": "3_2",
+            "url": "https://s1.ticketm.net/dam/a/cc3/a12ee10d-2710-4584-8cd4-e5852cf5bcc3_RETINA_PORTRAIT_3_2.jpg",
+            "width": 640,
+            "height": 427,
+            "fallback": false
+          },
+          {
+            "ratio": "16_9",
+            "url": "https://s1.ticketm.net/dam/a/cc3/a12ee10d-2710-4584-8cd4-e5852cf5bcc3_RETINA_PORTRAIT_16_9.jpg",
+            "width": 640,
+            "height": 360,
+            "fallback": false
+          },
+          {
+            "ratio": "16_9",
+            "url": "https://s1.ticketm.net/dam/a/cc3/a12ee10d-2710-4584-8cd4-e5852cf5bcc3_SOURCE",
+            "width": 2426,
+            "height": 1365,
+            "fallback": false
+          },
+          {
+            "ratio": "16_9",
+            "url": "https://s1.ticketm.net/dam/a/cc3/a12ee10d-2710-4584-8cd4-e5852cf5bcc3_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+            "width": 2048,
+            "height": 1152,
+            "fallback": false
+          },
+          {
+            "ratio": "16_9",
+            "url": "https://s1.ticketm.net/dam/a/cc3/a12ee10d-2710-4584-8cd4-e5852cf5bcc3_RECOMENDATION_16_9.jpg",
+            "width": 100,
+            "height": 56,
+            "fallback": false
+          },
+          {
+            "ratio": "16_9",
+            "url": "https://s1.ticketm.net/dam/a/cc3/a12ee10d-2710-4584-8cd4-e5852cf5bcc3_EVENT_DETAIL_PAGE_16_9.jpg",
+            "width": 205,
+            "height": 115,
+            "fallback": false
+          },
+          {
+            "ratio": "4_3",
+            "url": "https://s1.ticketm.net/dam/a/cc3/a12ee10d-2710-4584-8cd4-e5852cf5bcc3_CUSTOM.jpg",
+            "width": 305,
+            "height": 225,
+            "fallback": false
+          },
+          {
+            "ratio": "16_9",
+            "url": "https://s1.ticketm.net/dam/a/cc3/a12ee10d-2710-4584-8cd4-e5852cf5bcc3_RETINA_LANDSCAPE_16_9.jpg",
+            "width": 1136,
+            "height": 639,
+            "fallback": false
+          },
+          {
+            "ratio": "16_9",
+            "url": "https://s1.ticketm.net/dam/a/cc3/a12ee10d-2710-4584-8cd4-e5852cf5bcc3_TABLET_LANDSCAPE_16_9.jpg",
+            "width": 1024,
+            "height": 576,
+            "fallback": false
+          },
+          {
+            "ratio": "3_2",
+            "url": "https://s1.ticketm.net/dam/a/cc3/a12ee10d-2710-4584-8cd4-e5852cf5bcc3_TABLET_LANDSCAPE_3_2.jpg",
+            "width": 1024,
+            "height": 683,
+            "fallback": false
+          }
+        ],
+        "classifications": [
+          {
+            "primary": true,
+            "segment": {
+              "id": "KZFzniwnSyZfZ7v7nJ",
+              "name": "Music"
+            },
+            "genre": {
+              "id": "KnvZfZ7vAeF",
+              "name": "World"
+            },
+            "subGenre": {
+              "id": "KZazBEonSMnZfZ7vFdJ",
+              "name": "Latin"
+            },
+            "type": {
+              "id": "KZAyXgnZfZ7v7nI",
+              "name": "Undefined"
+            },
+            "subType": {
+              "id": "KZFzBErXgnZfZ7v7lJ",
+              "name": "Undefined"
+            },
+            "family": false
+          }
+        ],
+        "upcomingEvents": {
+          "mfx-es": 4,
+          "ticketmaster": 1,
+          "_total": 5,
+          "_filtered": 0
+        },
+        "_links": {
+          "self": {
+            "href": "/discovery/v2/attractions/K8vZ9171BQ0?locale=en-us"
+          }
+        }
+      }
+    ]
+  }
+}

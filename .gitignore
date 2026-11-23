@@ -1,0 +1,15 @@
+# Claves
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Datos descargados (se regeneran con python main.py)
+data/raw/
+data/intermedio/
+
+# Material de la asignatura (PDFs del profesorado): solo en local, no se publica
+material_clase/*
+!material_clase/README.md
