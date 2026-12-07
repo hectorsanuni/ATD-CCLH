@@ -17,3 +17,4 @@
 ## 2026-12-07 · Transparencias y documento de la entrega 4
 - Dos rediseños de transparencias en PowerPoint no gustaron: para presentaciones, el usuario prefiere HTML con una skill de diseño (frontend-slides) y elegir estilo viendo 3 portadas antes de hacer el deck entero.
 - El documento debe ser corto y parecido a la entrega anterior (~8 págs.), sin citar las prácticas (L1–L8), sin justificar lo que no se ha hecho (SQLite/Flask) y con la sección de IA breve y general (modelo concreto, sin detallar tareas).
+- Un HTML que se va a enviar (transparencias) tiene que ser autocontenido: imágenes y fuentes incrustadas en base64, sin rutas locales ni enlaces a Google Fonts. Comprobarlo copiando el HTML solo a otra carpeta y abriéndolo.
