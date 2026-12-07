@@ -216,20 +216,8 @@ codigo('{"ciudad": "Valencia", "filtros": ["pasados", "municipios", "vip", "repe
 P("Si algo va mal, el servidor contesta {\"estado\": \"ERROR\", \"mensaje\": \"...\"} y el cliente enseña el mensaje.")
 
 H2("3.2. Servidor y cliente")
-P("El servidor crea el socket, lo enlaza al puerto 10000, escucha y "
-  "atiende las peticiones en un bucle. Este es su bucle principal, algo simplificado:")
-codigo('''socket_servidor = socket(AF_INET, SOCK_STREAM)
-socket_servidor.bind(('', PUERTO))          # PUERTO = 10000
-socket_servidor.listen()
-while True:
-    (socket_conexion, direccion) = socket_servidor.accept()
-    socket_conexion.settimeout(10)          # si el cliente no manda nada, se le corta
-    try:
-        respuesta = responder(json.loads(socket_conexion.recv(4096).decode("utf-8")))
-    except Exception as error:
-        respuesta = {"estado": "ERROR", "mensaje": f"... ({type(error).__name__})"}
-    socket_conexion.sendall(json.dumps(respuesta, ensure_ascii=False).encode("utf-8"))
-    socket_conexion.close()''')
+P("El servidor crea el socket, lo enlaza al puerto 10000, escucha y atiende las peticiones en un bucle: acepta la "
+  "conexión, lee la petición, la responde y cierra la conexión.")
 P("La función responder() es la que une los sockets con el resto del proyecto: llama a main.ejecutar(ciudad, filtros), "
   "que es el flujo de las entregas anteriores, y después buscar() se queda con los conciertos que cumplen la búsqueda. "
   "Si una petición falla, el servidor contesta con un error y sigue funcionando; solo manda el tipo de error, porque el "
