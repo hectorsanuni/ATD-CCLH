@@ -17,7 +17,6 @@ Respuesta (servidor -> cliente):
 """
 # INICIO BLOQUE GENERADO CON IA (Claude Opus 5.5, Anthropic) — revisado por el grupo
 import json
-import re
 import sys
 from socket import *
 
@@ -47,8 +46,8 @@ def responder(peticion):
     """Ejecuta el flujo con los parámetros de la petición y prepara la respuesta."""
     ciudad = peticion.get("ciudad") or "Valencia"
     # La ciudad acaba en una url y en el nombre de los ficheros de data/raw: solo letras, espacios y guiones
-    # (así nadie puede mandar algo como '../../fichero')
-    if not re.fullmatch(r"[A-Za-zÀ-ÿ' -]{1,40}", ciudad):
+    # (así nadie puede mandar algo como '../../fichero'). isalpha() acepta las tildes: 'València' vale.
+    if not ciudad.replace(" ", "").replace("-", "").isalpha():
         return {"estado": "ERROR", "mensaje": "Ciudad no válida: solo letras, espacios y guiones"}
     filtros = peticion.get("filtros", list(limpiar.FILTROS))   # si no se dicen, se aplican todos
 
