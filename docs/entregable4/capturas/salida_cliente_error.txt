@@ -1,15 +1,13 @@
 === ConcertFinder: búsqueda de conciertos ===
 Servidor (Enter = localhost, o la IP del ordenador del servidor): 
-Ciudad (Enter = Valencia): 
+Ciudad (Enter = Valencia): ../../x
 
-Filtros de limpieza (por defecto se aplican todos):
-  pasados        Quitar conciertos ya pasados
-  municipios     Quitar conciertos de otros municipios
-  vip            Quitar entradas VIP de Ticketmaster
-  repetidos      Quitar repetidos dentro de cada fuente
-  entre_fuentes  Quitar los de Ticketmaster que ya están en Conciertos.club
-¿Cuáles aplicar? (Enter = todos, 'ninguno' o nombres separados por comas): pasados, festivos
-Se aplicarán: pasados, festivos
+Filtros de limpieza:
+  ¿Quitar conciertos ya pasados? (s/n, Enter = s): 
+  ¿Quitar conciertos de otros municipios? (s/n, Enter = s): 
+  ¿Quitar entradas VIP de Ticketmaster? (s/n, Enter = s): 
+  ¿Quitar repetidos dentro de cada fuente? (s/n, Enter = s): 
+  ¿Quitar los de Ticketmaster que ya están en Conciertos.club? (s/n, Enter = s): 
 
 Búsqueda (Enter para no filtrar por ese campo):
   Género, en los tags de Last.fm (ej. rock, indie, jazz): 
@@ -17,8 +15,8 @@ Búsqueda (Enter para no filtrar por ese campo):
   Día o mes (ej. 2026-12-12 o 2026-12): 
   Artista (ej. melendi): 
 
-Enviando a localhost:10000 -> {"ciudad": "Valencia", "filtros": ["pasados", "festivos"]}
+Enviando a localhost:10000 -> {"ciudad": "../../x", "filtros": ["pasados", "municipios", "vip", "repetidos", "entre_fuentes"]}
 Esperando la respuesta (el servidor descarga y limpia los datos: puede tardar un par de minutos)...
-El servidor ha respondido con un error: Filtros desconocidos: ['festivos']. Los posibles son: ['pasados', 'municipios', 'vip', 'repetidos', 'entre_fuentes']
+El servidor ha respondido con un error: Ciudad no válida: solo letras, espacios y guiones
 
 Respuesta completa guardada en data/processed/respuesta_cliente.json

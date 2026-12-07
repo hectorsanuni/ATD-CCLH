@@ -27,20 +27,13 @@ FILTROS = [
 
 
 def pedir_filtros():
-    """Enseña los filtros que hay, pregunta cuáles aplicar y escribe los que se van a pedir."""
-    print("\nFiltros de limpieza (por defecto se aplican todos):")
+    """Pregunta uno a uno si se aplica cada filtro (Enter = sí) y devuelve los nombres de los elegidos."""
+    print("\nFiltros de limpieza:")
+    filtros = []
     for nombre, descripcion in FILTROS:
-        print(f"  {nombre:14s} {descripcion}")
-    respuesta = input("¿Cuáles aplicar? (Enter = todos, 'ninguno' o nombres separados por comas): ").strip().lower()
-
-    if respuesta == "":
-        filtros = [nombre for nombre, descripcion in FILTROS]
-    elif respuesta == "ninguno":
-        filtros = []
-    else:
-        filtros = [f.strip() for f in respuesta.split(",")]
-
-    print("Se aplicarán:", ", ".join(filtros) if filtros else "ninguno")
+        respuesta = input(f"  ¿{descripcion}? (s/n, Enter = s): ").strip().lower()
+        if respuesta in ("", "s"):
+            filtros.append(nombre)
     return filtros
 
 

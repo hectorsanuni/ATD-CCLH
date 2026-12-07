@@ -41,7 +41,7 @@ def figura_flujo(ruta):
     ax.set_xlim(0, 120); ax.set_ylim(0, 66); ax.axis("off")
 
     # Cliente y red
-    caja(ax, 1, 34, 22, 26, "cliente.py", "python cliente.py\npregunta con input():\nciudad, filtros,\ngénero=rock,\nprecio máximo=20…\n\nVe los conciertos\ny se guardan en\nrespuesta_cliente.json",
+    caja(ax, 1, 34, 22, 26, "cliente.py", "python cliente.py\npregunta con input():\nciudad, filtros (s/n),\ngénero: rock,\nprecio máximo: 20…\n\nVe los conciertos\ny se guardan en\nrespuesta_cliente.json",
          "#EAF5EC", VERDE)
     ax.add_patch(FancyBboxPatch((26, 34), 14, 26, boxstyle="round,pad=0.3,rounding_size=1.5", fc="#FFF6EE", ec=NARANJA, lw=1, ls="--"))
     ax.text(33, 58.5, "Red (TCP)", ha="center", va="top", fontsize=9.5, weight="bold", color=NARANJA)
@@ -181,7 +181,7 @@ if __name__ == "__main__":
     error = leer("salida_cliente_error.txt")
     sin_servidor = leer("salida_cliente_sinservidor.txt")
     errores = (["PS C:\\...\\ATD-CCLH> python cliente.py"]
-               + [l for l in error if l.startswith("¿Cuáles") or l.startswith("Se aplicarán") or "ha respondido" in l]
+               + [l for l in error if l.startswith("Ciudad") or "ha respondido" in l]
                + ["", "PS C:\\...\\ATD-CCLH> python cliente.py        (con el servidor apagado)"]
                + [l for l in sin_servidor if l.startswith("  Género") or l.startswith("No hay ningún")])
     figura_consola(CAP / "cliente_errores.png", errores, "Terminal 2 · cliente: errores controlados")

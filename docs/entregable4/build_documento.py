@@ -268,27 +268,24 @@ H2("3.4. El cliente")
 P("En las entregas anteriores main.py preguntaba la ciudad y, después, cinco veces «¿aplicar este filtro? (s/n)», y "
   "usaba las respuestas en el mismo programa. Ahora las preguntas las hace el cliente, igual que el cliente de la L7 lee "
   "el número con input() y lo manda al servidor. Las respuestas no se usan en el cliente: se meten en la petición y "
-  "viajan al servidor. Con Enter se salta cada pregunta. Los filtros se preguntan en una sola línea, pero antes se "
-  "enseñan todos con lo que hace cada uno, para que el usuario vea qué se va a aplicar aunque deje los de por defecto:")
+  "viajan al servidor. Con Enter se acepta el valor por defecto. Cada filtro se pregunta con s/n, así el usuario ve "
+  "todos los filtros aunque los deje como están (Enter = sí):")
 codigo('''Servidor (Enter = localhost, o la IP del ordenador del servidor):
 Ciudad (Enter = Valencia):
 
-Filtros de limpieza (por defecto se aplican todos):
-  pasados        Quitar conciertos ya pasados
-  municipios     Quitar conciertos de otros municipios
-  vip            Quitar entradas VIP de Ticketmaster
-  repetidos      Quitar repetidos dentro de cada fuente
-  entre_fuentes  Quitar los de Ticketmaster que ya están en Conciertos.club
-¿Cuáles aplicar? (Enter = todos, 'ninguno' o nombres separados por comas):
-Se aplicarán: pasados, municipios, vip, repetidos, entre_fuentes
+Filtros de limpieza:
+  ¿Quitar conciertos ya pasados? (s/n, Enter = s):
+  ¿Quitar conciertos de otros municipios? (s/n, Enter = s):
+  ¿Quitar entradas VIP de Ticketmaster? (s/n, Enter = s):
+  ¿Quitar repetidos dentro de cada fuente? (s/n, Enter = s):
+  ¿Quitar los de Ticketmaster que ya están en Conciertos.club? (s/n, Enter = s):
 
 Búsqueda (Enter para no filtrar por ese campo):
   Género, en los tags de Last.fm (ej. rock, indie, jazz): rock
   Precio máximo en € (ej. 20): 20
   Día o mes (ej. 2026-12-12 o 2026-12):
   Artista (ej. melendi):''')
-P("Si el precio no es un número, el cliente avisa y no lo manda (try/except ValueError). La comprobación de los "
-  "nombres de los filtros la hace el servidor, que es quien los conoce (ver 4.4).")
+P("Si el precio no es un número, el cliente avisa y no lo manda (try/except ValueError).")
 P("La parte de comunicación del cliente es la de las transparencias de UD5, con una diferencia importante: la "
   "respuesta no cabe en un solo recv(4096), así que se lee en un bucle hasta que el servidor cierra la conexión:")
 codigo('''socket_cliente = socket(AF_INET, SOCK_STREAM)
@@ -345,7 +342,7 @@ tabla(["Respuestas en el cliente", "Conciertos limpios", "Encontrados", "Qué se
       [["Enter a todo", N_FINAL, encontrados("salida_cliente_defecto.txt"), "Valores por defecto: Valencia y todos los filtros"],
        ["género: rock · precio: 20", N_FINAL, encontrados("salida_cliente_rock.txt"), "Búsqueda por tags de Last.fm y precio"],
        ["fecha: 2026-12-12", N_FINAL, encontrados("salida_cliente_fecha.txt"), "Búsqueda por día"],
-       ["filtros: ninguno · fecha: 2026-12-12", N_UNIDA, encontrados("salida_cliente_sinfiltros.txt"),
+       ["filtros: n a los 5 · fecha: 2026-12-12", N_UNIDA, encontrados("salida_cliente_sinfiltros.txt"),
         "Sin limpiar salen 2 conciertos más ese día (FURIOSA PAT y 31 Fam) que la limpieza quita"]],
       [5, 2.6, 2.2, 6.2], "Peticiones de prueba y número de conciertos devueltos", letra=8.5)
 
@@ -354,11 +351,11 @@ P("También probamos qué pasa cuando algo va mal. En todos los casos el servido
   "peticiones; la figura 5 muestra dos de ellos desde el cliente.")
 tabla(["Situación", "Qué pasa"],
       [["El cliente se lanza con el servidor apagado", "connect() lanza ConnectionRefusedError y el cliente avisa de que hay que lanzar el servidor"],
-       ["Filtro que no existe (se contesta «pasados, festivos»)", "El servidor responde con los nombres de filtro posibles"],
+       ["Ciudad con caracteres raros (se contesta «../../x»)", "ERROR: ciudad no válida; el servidor sigue funcionando"],
+       ["Filtro que no existe (probado con un socket a mano)", "El servidor responde con los nombres de filtro posibles"],
        ["Precio que no es un número («veinte»)", "El cliente avisa y manda la petición sin precio máximo"],
        ["Mensaje que no es JSON (probado con un socket a mano)", "ERROR (JSONDecodeError); el servidor sigue funcionando"],
        ["Bytes que no son UTF-8", "ERROR (UnicodeDecodeError); el servidor sigue funcionando"],
-       ["Ciudad con caracteres raros ('../../etc')", "ERROR: ciudad no válida"],
        ["Un cliente se conecta y no manda nada", "A los 10 s se corta esa conexión (TimeoutError) y el servidor vuelve a accept()"]],
       [6.5, 9.5], "Pruebas de errores", letra=8.5)
 figura(CAP / "cliente_errores.png", 16, "Errores controlados vistos desde el cliente")

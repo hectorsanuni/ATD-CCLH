@@ -25,7 +25,7 @@ El cliente pregunta con `input()` (como el cliente de la práctica L7); con Ente
 
 - **Servidor:** Enter = `localhost`, o la IP del ordenador donde está el servidor.
 - **Ciudad:** Enter = Valencia.
-- **Filtros de limpieza:** se enseñan todos con lo que hace cada uno. Enter = todos, `ninguno`, o nombres separados por comas (`pasados`, `municipios`, `vip`, `repetidos`, `entre_fuentes`). Después escribe cuáles se van a aplicar.
+- **Filtros de limpieza:** una pregunta s/n por filtro (Enter = s): pasados, otros municipios, VIP, repetidos en cada fuente y repetidos entre fuentes.
 - **Búsqueda:** género (texto en los tags de Last.fm), precio máximo en €, día o mes (`2026-12-12` o `2026-12`) y artista.
 
 Las respuestas viajan al servidor en un mensaje JSON. Con cada petición el servidor ejecuta el flujo completo (scraping + APIs + limpieza) y responde con los conciertos que cumplen la búsqueda.

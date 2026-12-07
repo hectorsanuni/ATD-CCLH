@@ -8,3 +8,8 @@
 ## Herramientas fuera de lo visto en clase (ATD)
 - **Error:** mantuve la comprobación de robots.txt (`urllib.robotparser`) del Entregable 2 sin avisar de que no sale en prácticas ni teoría; el grupo la quitó.
 - **Regla:** al reutilizar código antiguo, revisar cada herramienta contra `material_clase/` (grep en los `.txt`). Si algo no se ha visto en clase, señalarlo antes de incluirlo en lugar de arrastrarlo por defecto.
+
+## Interpretar peticiones con el material de clase delante (ATD, 07/12/2026)
+- **Error:** "quitar las preguntas y mandarlas como parámetros al servidor" lo entendí como "que nadie pregunte" y metí `sys.argv` (no sale en clase). Lo que se quería era el patrón de la L7/UD5: el cliente pregunta con `input()` y manda las respuestas al servidor.
+- **Error 2:** después hice la elección de filtros con una línea de nombres separados por comas; el grupo lo vio "muy complejo". Lo simple era lo que ya conocían: una pregunta s/n por filtro (Enter = s), como el `main.py` de la entrega 3.
+- **Regla:** ante una petición ambigua, buscar primero el patrón equivalente en las prácticas y elegir esa lectura. Para la interfaz, reutilizar la forma que el grupo ya usa antes de inventar una nueva.

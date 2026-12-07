@@ -267,7 +267,7 @@ texto(s, 0.85, 2.9, 5.2, 1.8, ["¿Ciudad? Valencia",
 flecha(s, 6.35, 2.95, 0.6, 0.55, color=AZUL)
 caja(s, 7.1, 1.7, 5.6, 3.1, relleno=FONDO_VERDE)
 texto(s, 7.35, 1.85, 5.1, 0.45, "Ahora (Proyecto IV)", size=20, color=VERDE, bold=True)
-texto(s, 7.35, 2.4, 5.2, 0.8, "python cliente.py\nCiudad · filtros (se ven todos) · género…", size=14, fuente=MONO)
+texto(s, 7.35, 2.4, 5.2, 0.8, "python cliente.py\nCiudad · filtros (s/n) · género…", size=14, fuente=MONO)
 texto(s, 7.35, 3.3, 5.2, 1.5, ["Como el cliente de la L7: input() y enviar",
                                "Las respuestas viajan en una petición JSON por TCP (puerto 10000)",
                                "Responde solo lo que se ha pedido"], size=16, espacio=4)
@@ -373,7 +373,7 @@ texto(s, 0.6, 4.05, 12, 0.4, "BÚSQUEDAS DE EJEMPLO DESDE EL CLIENTE", size=13, 
 filas = [("Enter a todo", "178", "valores por defecto: todos los conciertos limpios"),
          ("género: rock · precio: 20", "8", "rock en los tags de Last.fm y desde 20 € o menos"),
          ("fecha: 2026-12-12", "10", "solo ese día"),
-         ("filtros: ninguno · fecha: 2026-12-12", "12", "sin limpiar: 2 más que la limpieza quita")]
+         ("filtros: n · fecha: 2026-12-12", "12", "sin limpiar: 2 más que la limpieza quita")]
 tabla = s.shapes.add_table(len(filas) + 1, 3, Inches(0.6), Inches(4.5), Inches(12.1), Inches(2.3)).table
 tabla.columns[0].width = Inches(5.0)
 tabla.columns[1].width = Inches(1.6)
