@@ -7,7 +7,8 @@ ConcertFinder agrega conciertos de una ciudad (por defecto Valencia) desde varia
 
 - **Entrega 4** ("Entregable Proyecto IV", cliente/servidor con sockets): lunes **07/12/2026 23:55** en PoliformaT, en PDF, más las transparencias para la exposición. Hecha en la rama `entrega4`: documento y transparencias en `docs/entregable4/` (se regeneran con `figuras.py`, `build_documento.py` + `exportar_pdf.ps1` y `build_transparencias.py` + `exportar_transparencias.ps1`).
 - **Cambio de plan:** SQLite descartado (no sale en clase); el servidor trabaja con el DataFrame/CSV de la limpieza. Flask tampoco: la entrega pide sockets.
-- **Fases 1, 2 y cliente/servidor hechas y probadas.** El servidor (`servidor.py`, estructura de la L8) ejecuta `main.ejecutar(ciudad, filtros)` en cada petición. `main.py` ya no pregunta nada: la ciudad y los filtros llegan desde el cliente.
+- **Fases 1, 2 y cliente/servidor hechas y probadas.** El servidor (`servidor.py`, estructura de la L8) ejecuta `main.ejecutar(ciudad, filtros)` en cada petición. `main.py` ya no pregunta nada: las preguntas las hace `cliente.py` con `input()` y llegan al servidor como parámetros de la petición (los filtros se enseñan todos aunque se dejen los de por defecto).
+- **Last.fm inutilizable (07/12/2026):** la API responde error 33 «Pro Required» a nuestra clave. Se trabaja con la caché (`data/raw/cache_artistas.json`); los artistas nuevos quedan sin datos. No hay que tocar código por esto, y **no quitar la clave del `.env`** (sin clave, `enriquecimiento.obtener()` devuelve `{}` e ignora la caché).
 - Las primeras pruebas del grupo están en `prototipos/` y **no forman parte** del flujo. La versión de cliente/servidor de Candela está en la rama `candela-cliente-servidor` (se subió a main sin PR y se revirtió).
 - **Forma de trabajar:** el grupo tiene que poder entender y defender cada línea. Código al nivel de las prácticas L1–L8 (funciones cortas, sin helpers genéricos ni abstracciones), un fichero cada vez, explicado bloque a bloque antes de pasar al siguiente. Ante la duda, la versión más simple. Nada se sube a `main` sin PR.
 - Rúbrica de la entrega 4 (10 pt): descripción + flujo de datos + cómo se implementa la comunicación por sockets (5), funcionamiento como un único flujo con todos los módulos interconectados (4), transparencias (1). Restan −10 cada uno: no ser PDF, faltar integrantes, faltar índices (secciones y tablas/figuras), faltar la sección de IA con modelos concretos, no usar sockets, **código no en repositorio público**.
@@ -28,7 +29,7 @@ ConcertFinder agrega conciertos de una ciudad (por defecto Valencia) desde varia
 
 ```
 servidor.py              servidor TCP (puerto 10000): petición JSON -> main.ejecutar -> buscar() -> respuesta JSON
-cliente.py               cliente TCP: parámetros clave=valor (sys.argv) -> petición JSON; lee la respuesta en bucle
+cliente.py               cliente TCP: pregunta con input() (como la L7) -> petición JSON; lee la respuesta en bucle
 main.py                  cargar_env() y ejecutar(ciudad, filtros): encadena las fases 1 y 2 (sin input())
 adquisicion/             cada módulo es independiente (sus URLs y cabeceras) y se puede probar solo: python adquisicion/<x>.py
   conciertosclub.py      obtener(ciudad) -> list[dict]   (requests + BeautifulSoup, microdatos schema.org)
@@ -57,7 +58,7 @@ Decisiones: fecha de Conciertos.club sacada del número POSIX de la url cuando l
 pip install -r requirements.txt      # requests, beautifulsoup4, pandas
 cp .env.example .env                  # rellenar TICKETMASTER_API_KEY y LASTFM_API_KEY
 python servidor.py                    # terminal 1 (desde la carpeta del proyecto)
-python cliente.py genero=rock precio_max=20   # terminal 2; sin parámetros = Valencia, todos los filtros
+python cliente.py                     # terminal 2; pregunta servidor, ciudad, filtros y búsqueda (Enter = por defecto)
 python main.py                        # el flujo sin sockets (Valencia, todos los filtros)
 python adquisicion/conciertosclub.py  # probar un módulo solo (los de API necesitan el .env cargado)
 ```
@@ -68,7 +69,7 @@ La primera ejecución para una ciudad tarda ~15 min (MusicBrainz: 1 petición/s 
 
 - **Usar las herramientas vistas en clase** y decir de qué práctica o tema sale cada una (tabla de la sección 1b de `PLAN.md`): `requests` (`params`, `headers`, `timeout`, `raise_for_status`), BeautifulSoup (`find_all`, `select`, `get_text`), `json`/`csv`, `re`, `datetime`, pandas, distancias Levenshtein y Jaccard (UD3) para los duplicados, y OpenRefine para explorar los géneros. Nada de librerías exóticas si hay una opción vista en clase. Selenium no hace falta: Conciertos.club sirve el HTML completo.
   - Antes de añadir una herramienta, comprobar si sale en `material_clase/` (grep en los `.txt`) y avisar si no sale. Robots.txt (`urllib.robotparser`) se quitó por esto.
-  - Aceptadas aunque no salen en clase (justificarlas en el documento): `unicodedata` (quitar tildes), `pathlib` (rutas) y `sys.argv` (parámetros del cliente).
+  - Aceptadas aunque no salen en clase (justificarlas en el documento): `unicodedata` (quitar tildes) y `pathlib` (rutas). `sys.argv` se descartó: en clase el cliente pregunta con `input()`.
 - **Marcar el código generado con IA:** `# INICIO BLOQUE GENERADO CON IA (<modelo concreto>, Anthropic) — revisado por el grupo` … `# FIN BLOQUE GENERADO CON IA`. Es obligatorio por la rúbrica (−10 si falta), y cada miembro tiene que poder defender su parte.
 - **Claves:** solo en `.env`, que nunca se sube. `main.cargar_env()` las pasa a variables de entorno y cada módulo las lee con `os.getenv(...)`. No escribir claves en el código ni en los crudos, y **no imprimir el error completo de `requests`** en peticiones con clave (incluye la URL con la clave).
 - **Cortesía HTTP:** User-Agent identificativo, `timeout`, pausas (Ticketmaster 0,25 s; MusicBrainz 1,1 s + reintento si responde 503). Las consultas de artistas pasan por la caché `data/raw/cache_artistas.json`.

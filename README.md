@@ -17,24 +17,22 @@ cp .env.example .env      # y rellenar TICKETMASTER_API_KEY y LASTFM_API_KEY
 Dos terminales abiertas en la carpeta del proyecto:
 
 ```bash
-python servidor.py                               # terminal 1: escucha en el puerto 10000
-python cliente.py genero=rock precio_max=20      # terminal 2: manda la búsqueda y muestra la respuesta
+python servidor.py      # terminal 1: escucha en el puerto 10000
+python cliente.py       # terminal 2: pregunta la búsqueda, la manda al servidor y muestra la respuesta
 ```
 
-El cliente no pregunta nada: los parámetros se escriben como `clave=valor` y viajan al servidor en un mensaje JSON.
-Con cada petición el servidor ejecuta el flujo completo (scraping + APIs + limpieza) y responde con los conciertos que cumplen la búsqueda.
+El cliente pregunta con `input()` (como el cliente de la práctica L7); con Enter se salta cada pregunta:
 
-| Parámetro | Ejemplo | Para qué |
-|---|---|---|
-| `ciudad` | `ciudad=Valencia` (por defecto) | ciudad que se descarga |
-| `filtros` | `filtros=pasados,municipios` · `todos` (por defecto) · `ninguno` | filtros de limpieza: pasados, municipios, vip, repetidos, entre_fuentes |
-| `genero` | `genero=jazz` | texto en los tags de Last.fm del artista |
-| `precio_max` | `precio_max=20` | precio máximo (entrada más barata) |
-| `fecha` | `fecha=2026-12-12` o `fecha=2026-12` | día o mes |
-| `artista` | `artista=melendi` | texto en el nombre del artista |
-| `servidor` | `servidor=192.168.1.20` | IP del servidor (por defecto `localhost`) |
+- **Servidor:** Enter = `localhost`, o la IP del ordenador donde está el servidor.
+- **Ciudad:** Enter = Valencia.
+- **Filtros de limpieza:** se enseñan todos con lo que hace cada uno. Enter = todos, `ninguno`, o nombres separados por comas (`pasados`, `municipios`, `vip`, `repetidos`, `entre_fuentes`). Después escribe cuáles se van a aplicar.
+- **Búsqueda:** género (texto en los tags de Last.fm), precio máximo en €, día o mes (`2026-12-12` o `2026-12`) y artista.
+
+Las respuestas viajan al servidor en un mensaje JSON. Con cada petición el servidor ejecuta el flujo completo (scraping + APIs + limpieza) y responde con los conciertos que cumplen la búsqueda.
 
 La primera petición para una ciudad tarda unos 15 minutos (MusicBrainz solo permite 1 petición por segundo); los datos de los artistas se guardan en una caché y las siguientes tardan unos segundos.
+
+**Last.fm:** desde diciembre de 2026 la API responde con el error 33 («Pro Required») a nuestra clave. El proyecto funciona con los artistas que ya están en `data/raw/cache_artistas.json`; los nuevos se quedan sin tags, oyentes ni MBID. No quitéis la clave del `.env`: sin ella tampoco se lee la caché.
 
 La tabla limpia queda en `data/processed/eventos_limpios.csv` y la última respuesta del servidor en `data/processed/respuesta_cliente.json`.
 Para probar el flujo sin sockets: `python main.py` (Valencia con todos los filtros).
@@ -43,7 +41,7 @@ Para probar el flujo sin sockets: `python main.py` (Valencia con todos los filtr
 
 ```
 servidor.py        servidor TCP: recibe la búsqueda (JSON), ejecuta el flujo y responde con los conciertos
-cliente.py         cliente TCP: manda los parámetros clave=valor y muestra la respuesta
+cliente.py         cliente TCP: pregunta la búsqueda (input), la manda en JSON y muestra la respuesta
 main.py            ejecutar(ciudad, filtros): encadena las fases 1 y 2 (lo llama el servidor)
 adquisicion/       fase 1: Conciertos.club (scraping), Ticketmaster, Last.fm + MusicBrainz
 limpieza/          fase 2: limpieza y normalización

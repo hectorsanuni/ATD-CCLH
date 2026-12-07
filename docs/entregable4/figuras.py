@@ -41,7 +41,7 @@ def figura_flujo(ruta):
     ax.set_xlim(0, 120); ax.set_ylim(0, 66); ax.axis("off")
 
     # Cliente y red
-    caja(ax, 1, 34, 22, 26, "cliente.py", "El usuario escribe:\npython cliente.py\n  genero=rock\n  precio_max=20\n\nVe los conciertos\ny se guardan en\nrespuesta_cliente.json",
+    caja(ax, 1, 34, 22, 26, "cliente.py", "python cliente.py\npregunta con input():\nciudad, filtros,\ngénero=rock,\nprecio máximo=20…\n\nVe los conciertos\ny se guardan en\nrespuesta_cliente.json",
          "#EAF5EC", VERDE)
     ax.add_patch(FancyBboxPatch((26, 34), 14, 26, boxstyle="round,pad=0.3,rounding_size=1.5", fc="#FFF6EE", ec=NARANJA, lw=1, ls="--"))
     ax.text(33, 58.5, "Red (TCP)", ha="center", va="top", fontsize=9.5, weight="bold", color=NARANJA)
@@ -168,11 +168,22 @@ if __name__ == "__main__":
     figura_consola(CAP / "ejecucion_servidor.png", ["PS C:\\...\\ATD-CCLH> python servidor.py"] + servidor[:fin + 1],
                    "Terminal 1 · servidor")
     figura_consola(CAP / "ejecucion_cliente.png",
-                   ["PS C:\\...\\ATD-CCLH> python cliente.py genero=rock precio_max=20"] + leer("salida_cliente_rock.txt"),
+                   ["PS C:\\...\\ATD-CCLH> python cliente.py"] + leer("salida_cliente_rock.txt"),
                    "Terminal 2 · cliente")
-    errores = (["PS C:\\...\\ATD-CCLH> python cliente.py filtros=pasados,festivos"] + leer("salida_cliente_error.txt")[:3]
-               + ["", "PS C:\\...\\ATD-CCLH> python cliente.py genero=rock      (con el servidor apagado)"]
-               + leer("salida_cliente_sinservidor.txt"))
+    # Versión corta para las transparencias: lo que contesta el usuario y el resultado
+    rock = leer("salida_cliente_rock.txt")
+    inicio = next(k for k, l in enumerate(rock) if "cumplen la búsqueda" in l)
+    figura_consola(CAP / "ejecucion_cliente_corta.png",
+                   ["PS C:\\...\\ATD-CCLH> python cliente.py"]
+                   + [l for l in rock if l.startswith("  Género") or l.startswith("  Precio")] + ["  (Enter al resto)", ""]
+                   + rock[inicio:inicio + 10], "Terminal 2 · cliente")
+    # Errores: solo las líneas que importan de cada ejecución (el resto de preguntas se contestaron con Enter)
+    error = leer("salida_cliente_error.txt")
+    sin_servidor = leer("salida_cliente_sinservidor.txt")
+    errores = (["PS C:\\...\\ATD-CCLH> python cliente.py"]
+               + [l for l in error if l.startswith("¿Cuáles") or l.startswith("Se aplicarán") or "ha respondido" in l]
+               + ["", "PS C:\\...\\ATD-CCLH> python cliente.py        (con el servidor apagado)"]
+               + [l for l in sin_servidor if l.startswith("  Género") or l.startswith("No hay ningún")])
     figura_consola(CAP / "cliente_errores.png", errores, "Terminal 2 · cliente: errores controlados")
     figura_filtros(CAP / "filtros.png", pd.read_csv(RAIZ / "data/processed/informe_filtros.csv"))
     print("Figuras generadas en", CAP)

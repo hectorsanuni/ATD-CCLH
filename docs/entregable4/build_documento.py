@@ -10,6 +10,7 @@ Uso (desde la carpeta del proyecto):
   pwsh docs/entregable4/exportar_pdf.ps1          (Word actualiza los índices y exporta a PDF)
 """
 # INICIO BLOQUE GENERADO CON IA (Claude Opus 5.5, Anthropic) — revisado por el grupo
+import json
 import re
 from pathlib import Path
 
@@ -31,6 +32,10 @@ N_CC = int(re.search(r"Conciertos\.club: (\d+) eventos", servidor).group(1))
 N_TM = int(re.search(r"Ticketmaster: (\d+) eventos", servidor).group(1))
 N_ART = int(re.search(r"Last\.fm \+ MusicBrainz: (\d+) artistas", servidor).group(1))
 N_UNIDA = int(re.search(r"Tabla unida: (\d+)", servidor).group(1))
+N_FALLOS = int(re.search(r"(\d+) fallos", servidor).group(1))
+cache = json.loads((RAIZ / "data/raw/cache_artistas.json").read_text(encoding="utf-8"))
+N_CACHE = len(cache)
+N_CACHE_TAGS = sum(1 for a in cache.values() if a["tags"])
 
 
 def encontrados(fichero):
@@ -164,8 +169,9 @@ P("En las entregas anteriores dejamos hecha la adquisición de las cuatro fuente
   "quería aplicar. En esta entrega el proyecto pasa a funcionar con un modelo cliente/servidor sobre sockets TCP:")
 B(" se queda escuchando en el puerto 10000. Cuando le llega una petición, ejecuta el flujo completo (scraping, APIs y "
   "limpieza) con los parámetros que trae, busca los conciertos que encajan y los devuelve.", "El servidor (servidor.py)")
-B(" ya no pregunta nada. Los parámetros se escriben al lanzarlo (por ejemplo genero=rock precio_max=20), viajan al "
-  "servidor dentro de la petición y el cliente muestra y guarda la respuesta.", "El cliente (cliente.py)")
+B(" hace las preguntas con input(), como el cliente de la práctica L7: ciudad, filtros de limpieza, género, precio "
+  "máximo, fecha y artista. Las respuestas ya no se usan dentro del programa, sino que viajan al servidor como "
+  "parámetros de la petición. El cliente muestra y guarda la respuesta.", "El cliente (cliente.py)")
 tabla(["Fuente", "Cómo se obtiene", "Qué aporta"],
       [["Conciertos.club", "Web scraping (requests + BeautifulSoup)", "Conciertos de salas pequeñas y medianas, con precio"],
        ["Ticketmaster", "API REST Discovery (JSON, con clave)", "Conciertos de gran formato"],
@@ -177,8 +183,8 @@ H2("2.1. Flujo de los datos")
 P("La figura 1 resume el recorrido de los datos desde que el usuario lanza una búsqueda hasta que ve el resultado. "
   "Todo lo que está dentro del recuadro azul se ejecuta en el servidor:")
 figura(CAP / "flujo_datos.png", 16.5, "Flujo de los datos en ConcertFinder: del cliente a las fuentes y vuelta")
-B(" el usuario lanza cliente.py con los parámetros de su búsqueda. El cliente los convierte en un mensaje JSON y lo manda "
-  "al servidor por un socket TCP.", "1. Petición →")
+B(" el usuario lanza cliente.py y responde a sus preguntas. El cliente convierte las respuestas en un mensaje JSON y "
+  "lo manda al servidor por un socket TCP.", "1. Petición →")
 B(" el servidor lee la ciudad y los filtros de limpieza que se piden y llama a main.ejecutar(ciudad, filtros).",
   "2. Servidor →")
 B(" el scraper descarga la agenda de la ciudad de Conciertos.club y el cliente de Ticketmaster pide sus eventos. Las "
@@ -216,9 +222,9 @@ tabla(["Campo", "Tipo", "Obligatorio", "Para qué sirve"],
        ["fecha", "texto", "no", "Un día (2026-12-12) o un mes entero (2026-12)"],
        ["artista", "texto", "no", "Texto que tiene que aparecer en el nombre del artista"]],
       [2.4, 1.8, 2.6, 9.2], "Campos de la petición (cliente → servidor)", letra=9)
-P("Ejemplo real de petición, tal como la manda el cliente con python cliente.py genero=rock precio_max=20:")
+P("Ejemplo real de petición, cuando el usuario contesta «rock» al género, «20» al precio máximo y Enter al resto:")
 codigo('{"ciudad": "Valencia", "filtros": ["pasados", "municipios", "vip", "repetidos", "entre_fuentes"],\n'
-       ' "precio_max": 20.0, "genero": "rock"}')
+       ' "genero": "rock", "precio_max": 20.0}')
 P("Y la respuesta (recortada a un concierto):")
 codigo('{"estado": "OK", "ciudad": "Valencia",\n'
        ' "informe": [{"filtro": "Quitar conciertos ya pasados", "antes": 206, "despues": 206}, ...],\n'
@@ -259,14 +265,30 @@ B(" la ciudad termina en una url y en el nombre de los ficheros de data/raw/, as
   "y guiones (expresión regular). Así nadie puede mandar una ciudad como '../../fichero'.", "Ciudad validada:")
 
 H2("3.4. El cliente")
-P("En las entregas anteriores el programa preguntaba con input() la ciudad y, después, cinco veces «¿aplicar este "
-  "filtro? (s/n)». Lo hemos cambiado: el cliente ya no pregunta nada y los parámetros se escriben al lanzarlo, como "
-  "clave=valor. El cliente los lee de sys.argv y los mete en la petición. Algunos ejemplos:")
-codigo('''python cliente.py                                      (Valencia, todos los filtros, sin búsqueda)
-python cliente.py genero=rock precio_max=20
-python cliente.py fecha=2026-12-12 filtros=pasados,municipios
-python cliente.py artista=melendi filtros=ninguno
-python cliente.py servidor=192.168.1.20 genero=jazz     (servidor en otro ordenador)''')
+P("En las entregas anteriores main.py preguntaba la ciudad y, después, cinco veces «¿aplicar este filtro? (s/n)», y "
+  "usaba las respuestas en el mismo programa. Ahora las preguntas las hace el cliente, igual que el cliente de la L7 lee "
+  "el número con input() y lo manda al servidor. Las respuestas no se usan en el cliente: se meten en la petición y "
+  "viajan al servidor. Con Enter se salta cada pregunta. Los filtros se preguntan en una sola línea, pero antes se "
+  "enseñan todos con lo que hace cada uno, para que el usuario vea qué se va a aplicar aunque deje los de por defecto:")
+codigo('''Servidor (Enter = localhost, o la IP del ordenador del servidor):
+Ciudad (Enter = Valencia):
+
+Filtros de limpieza (por defecto se aplican todos):
+  pasados        Quitar conciertos ya pasados
+  municipios     Quitar conciertos de otros municipios
+  vip            Quitar entradas VIP de Ticketmaster
+  repetidos      Quitar repetidos dentro de cada fuente
+  entre_fuentes  Quitar los de Ticketmaster que ya están en Conciertos.club
+¿Cuáles aplicar? (Enter = todos, 'ninguno' o nombres separados por comas):
+Se aplicarán: pasados, municipios, vip, repetidos, entre_fuentes
+
+Búsqueda (Enter para no filtrar por ese campo):
+  Género, en los tags de Last.fm (ej. rock, indie, jazz): rock
+  Precio máximo en € (ej. 20): 20
+  Día o mes (ej. 2026-12-12 o 2026-12):
+  Artista (ej. melendi):''')
+P("Si el precio no es un número, el cliente avisa y no lo manda (try/except ValueError). La comprobación de los "
+  "nombres de los filtros la hace el servidor, que es quien los conoce (ver 4.4).")
 P("La parte de comunicación del cliente es la de las transparencias de UD5, con una diferencia importante: la "
   "respuesta no cabe en un solo recv(4096), así que se lee en un bucle hasta que el servidor cierra la conexión:")
 codigo('''socket_cliente = socket(AF_INET, SOCK_STREAM)
@@ -295,10 +317,10 @@ H1("4. Funcionamiento del proyecto")
 H2("4.1. Cómo se usa")
 P("Se necesitan dos terminales abiertas en la carpeta del proyecto (o dos ordenadores, indicando la IP del servidor):")
 codigo('''Terminal 1:   python servidor.py
-Terminal 2:   python cliente.py genero=rock precio_max=20''')
+Terminal 2:   python cliente.py          (y se contestan las preguntas)''')
 P("El usuario solo trata con el cliente. Todo lo demás lo encadena el servidor en cada petición, como muestra la tabla:")
 tabla(["Módulo", "Qué hace", "Recibe", "Devuelve"],
-      [["cliente.py", "Lee los parámetros, manda la petición y muestra la respuesta", "parámetros clave=valor", "pantalla + respuesta_cliente.json"],
+      [["cliente.py", "Pregunta los parámetros, manda la petición y muestra la respuesta", "lo que escribe el usuario (input)", "pantalla + respuesta_cliente.json"],
        ["servidor.py", "Espera peticiones, ejecuta el flujo y aplica la búsqueda", "petición JSON (socket)", "respuesta JSON (socket)"],
        ["main.py", "ejecutar(): llama a los módulos de las fases 1 y 2 en orden", "ciudad y filtros", "tabla limpia + informe"],
        ["adquisicion/conciertosclub.py", "Descarga la agenda y lee los microdatos de cada concierto", "ciudad", "lista de conciertos"],
@@ -309,8 +331,9 @@ tabla(["Módulo", "Qué hace", "Recibe", "Devuelve"],
 
 H2("4.2. Ejecución real")
 P(f"Las figuras 3 y 4 son la salida real de una petición hecha el 07/12/2026. El servidor descarga {N_CC} conciertos de "
-  f"Conciertos.club y {N_TM} de Ticketmaster, completa los datos de {N_ART} artistas (no hizo falta consultar ninguno de nuevo "
-  f"porque estaban en la caché, por eso tarda unos 13 segundos), une las fuentes en {N_UNIDA} filas y, tras los filtros, se queda con {N_FINAL}. De esos, "
+  f"Conciertos.club y {N_TM} de Ticketmaster y completa los datos de {N_ART} artistas: {N_ART - N_FALLOS} se leen de la "
+  f"caché, por eso tarda unos 13 segundos, y {N_FALLOS} artistas nuevos se quedan sin datos porque Last.fm ya no acepta "
+  f"nuestra clave (sección 7). Une las fuentes en {N_UNIDA} filas y, tras los filtros, se queda con {N_FINAL}. De esos, "
   f"{encontrados('salida_cliente_rock.txt')} son de rock y cuestan 20 € o menos, que es lo que recibe el cliente.")
 figura(CAP / "ejecucion_servidor.png", 16, "Terminal 1: el servidor recibe la petición y ejecuta las fases 1 y 2")
 figura(CAP / "ejecucion_cliente.png", 16, "Terminal 2: el cliente manda la búsqueda y muestra la respuesta")
@@ -318,11 +341,11 @@ figura(CAP / "ejecucion_cliente.png", 16, "Terminal 2: el cliente manda la búsq
 H2("4.3. Búsquedas de ejemplo")
 P("Para comprobar que los parámetros llegan de verdad al servidor y cambian el resultado, hicimos varias peticiones "
   "seguidas sin reiniciar el servidor:")
-tabla(["Parámetros del cliente", "Conciertos limpios", "Encontrados", "Qué se comprueba"],
-      [["(ninguno)", N_FINAL, encontrados("salida_cliente_defecto.txt"), "Valores por defecto: Valencia y todos los filtros"],
-       ["genero=rock precio_max=20", N_FINAL, encontrados("salida_cliente_rock.txt"), "Búsqueda por tags de Last.fm y precio"],
-       ["fecha=2026-12-12", N_FINAL, encontrados("salida_cliente_fecha.txt"), "Búsqueda por día"],
-       ["fecha=2026-12-12 filtros=ninguno", N_UNIDA, encontrados("salida_cliente_sinfiltros.txt"),
+tabla(["Respuestas en el cliente", "Conciertos limpios", "Encontrados", "Qué se comprueba"],
+      [["Enter a todo", N_FINAL, encontrados("salida_cliente_defecto.txt"), "Valores por defecto: Valencia y todos los filtros"],
+       ["género: rock · precio: 20", N_FINAL, encontrados("salida_cliente_rock.txt"), "Búsqueda por tags de Last.fm y precio"],
+       ["fecha: 2026-12-12", N_FINAL, encontrados("salida_cliente_fecha.txt"), "Búsqueda por día"],
+       ["filtros: ninguno · fecha: 2026-12-12", N_UNIDA, encontrados("salida_cliente_sinfiltros.txt"),
         "Sin limpiar salen 2 conciertos más ese día (FURIOSA PAT y 31 Fam) que la limpieza quita"]],
       [5, 2.6, 2.2, 6.2], "Peticiones de prueba y número de conciertos devueltos", letra=8.5)
 
@@ -331,7 +354,8 @@ P("También probamos qué pasa cuando algo va mal. En todos los casos el servido
   "peticiones; la figura 5 muestra dos de ellos desde el cliente.")
 tabla(["Situación", "Qué pasa"],
       [["El cliente se lanza con el servidor apagado", "connect() lanza ConnectionRefusedError y el cliente avisa de que hay que lanzar el servidor"],
-       ["Filtro que no existe (filtros=pasados,festivos)", "El servidor responde con los nombres de filtro posibles"],
+       ["Filtro que no existe (se contesta «pasados, festivos»)", "El servidor responde con los nombres de filtro posibles"],
+       ["Precio que no es un número («veinte»)", "El cliente avisa y manda la petición sin precio máximo"],
        ["Mensaje que no es JSON (probado con un socket a mano)", "ERROR (JSONDecodeError); el servidor sigue funcionando"],
        ["Bytes que no son UTF-8", "ERROR (UnicodeDecodeError); el servidor sigue funcionando"],
        ["Ciudad con caracteres raros ('../../etc')", "ERROR: ciudad no válida"],
@@ -350,7 +374,7 @@ B(" de Conciertos.club se leen los microdatos schema.org de cada concierto (<met
 B(" unir() pasa las dos fuentes a una tabla con las mismas columnas (fecha AAAA-MM-DD, hora HH:MM, municipio, precio "
   "mínimo y máximo en euros) y les añade los tags de Last.fm, los oyentes y el MBID. La fecha real de los conciertos con "
   "varias fechas se saca del número POSIX del final de la url.", "Normalización:")
-B(" cinco filtros opcionales que ahora elige el cliente con el parámetro filtros. Cada uno anota cuántas filas había "
+B(" cinco filtros opcionales que ahora se eligen en el cliente y viajan en el campo filtros. Cada uno anota cuántas filas había "
   "antes y después (tabla 7 y figura 6).", "Filtros:")
 tabla(["Filtro (nombre en la petición)", "Antes", "Después"],
       [[f"{f} ({n})", a, d] for (f, a, d), n in zip(informe[["filtro", "antes", "despues"]].values.tolist(),
@@ -372,9 +396,8 @@ B(" el servidor ejecuta el flujo entero en cada petición, así que los datos si
   "unos 13 s con la caché llena.", "Datos frescos en cada petición:")
 B(" el servidor atiende las peticiones de una en una, como el de la práctica. Si llegan dos a la vez, la segunda espera "
   "a que termine la primera.", "Un cliente cada vez:")
-B(" leer los parámetros de sys.argv no aparece en el material de clase. Lo usamos porque es la forma más sencilla de "
-  "pasar parámetros sin preguntar por teclado, y cada argumento se trata igual que las líneas del .env (split('=')).",
-  "sys.argv:")
+B(" las preguntas al usuario salen del flujo (main.py) y pasan al cliente, como en las prácticas L7 y UD5: el cliente "
+  "pregunta y manda lo que se contesta; el servidor solo recibe parámetros.", "Las preguntas, en el cliente:")
 
 H2("6.1. Herramientas y de dónde salen")
 tabla(["Herramienta", "Para qué", "Dónde se vio"],
@@ -382,8 +405,8 @@ tabla(["Herramienta", "Para qué", "Dónde se vio"],
        ["settimeout()", "No bloquear el servidor", "L7 (cliente ping UDP)"],
        ["json (dumps, loads)", "Mensajes de la petición y la respuesta", "L4"],
        ["requests, BeautifulSoup", "APIs y scraping (fase 1)", "UD2, L2–L4"],
-       ["pandas, re, unicodedata", "Limpieza (fase 2) y búsqueda", "UD3, L6"],
-       ["sys.argv", "Parámetros del cliente", "No se ha visto en clase (ver arriba)"]],
+       ["input()", "Preguntas del cliente", "L7 y UD5 (cliente UDP/TCP)"],
+       ["pandas, re, unicodedata", "Limpieza (fase 2) y búsqueda", "UD3, L6"]],
       [4.6, 5.4, 6], "Herramientas usadas en esta entrega", letra=9)
 
 # ------------------------------------------------------------------ 7. Estado
@@ -391,6 +414,12 @@ H1("7. Estado y mejoras posibles")
 B(" adquisición, limpieza y cliente/servidor con sockets, ejecutados como un único flujo que empieza en el cliente.", "Hecho:")
 B(" atender varios clientes a la vez (un hilo por conexión); que el servidor guarde la última tabla limpia y solo "
   "vuelva a descargar si han pasado unas horas; añadir un panel con gráficas de los resultados.", "Mejoras posibles:")
+B(" al preparar esta entrega, Last.fm ha dejado de aceptar nuestra clave: ahora responde con el error 33 («Pro Required»), "
+  "porque exige que el dueño de la clave tenga una suscripción de pago. El proyecto sigue funcionando con la caché "
+  f"(data/raw/cache_artistas.json, {N_CACHE} artistas guardados, {N_CACHE_TAGS} con tags), que cubre los artistas de "
+  f"Valencia. Los artistas nuevos (hoy, {N_FALLOS}) se quedan sin oyentes, tags ni MBID: el código pasa al siguiente "
+  "artista en cuanto falla Last.fm y no llega a consultar MusicBrainz. No hay que quitar la clave del .env: sin "
+  "clave, el módulo no lee tampoco la caché.", "Last.fm:")
 B(" los conciertos del ciclo 'Candlelight' tienen como artista el nombre del ciclo; muchos artistas pequeños no tienen "
   "tags en Last.fm, y por eso no salen en las búsquedas por género.", "Límites conocidos:")
 
@@ -398,7 +427,7 @@ B(" los conciertos del ciclo 'Candlelight' tienen como artista el nombre del cic
 H1("8. Uso de IA")
 P("Hemos usado Claude Opus 5.5 (Anthropic), a través de Claude Code, en estas tareas:")
 B(" adaptar main.py para que reciba la ciudad y los filtros como parámetros en lugar de preguntarlos, y escribir "
-  "servidor.py y cliente.py a partir de la estructura de la práctica L8.", "Código:")
+  "servidor.py (a partir del servidor de la práctica L8) y cliente.py (a partir del cliente de la L7 y de UD5).", "Código:")
 B(" revisar los casos de error del servidor (bytes no UTF-8, cliente que no manda nada, ciudad con caracteres raros) y "
   "probar las peticiones de la sección 4.", "Pruebas:")
 B(" generar las figuras y redactar este documento y las transparencias a partir de los datos reales de la ejecución.",

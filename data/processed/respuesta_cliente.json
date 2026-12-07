@@ -2477,6 +2477,21 @@
     },
     {
       "fuente": "ticketmaster",
+      "artista": "Andre Rieu",
+      "titulo": "André Rieu",
+      "fecha": "2028-01-21",
+      "hora": "20:00",
+      "sala": "Roig Arena",
+      "ciudad": "Valencia",
+      "precio_min": null,
+      "precio_max": null,
+      "url": "https://www.ticketmaster.es/event/andre-rieu-entradas/573111889",
+      "tags_lastfm": "Classical, instrumental, andre rieu, folk, beautiful",
+      "oyentes": 318451.0,
+      "mbid": "0eaa4a38-6bc3-46aa-91be-563f1fa86e16"
+    },
+    {
+      "fuente": "ticketmaster",
       "artista": "MONO",
       "titulo": "MONO",
       "fecha": "2027-02-07",
@@ -2504,21 +2519,6 @@
       "tags_lastfm": "ska, jazz, funk, australian, alternative",
       "oyentes": 530617.0,
       "mbid": "a530492f-8806-4bd7-9c14-80c237eb92fe"
-    },
-    {
-      "fuente": "ticketmaster",
-      "artista": "Andre Rieu",
-      "titulo": "André Rieu",
-      "fecha": "2028-01-21",
-      "hora": "20:00",
-      "sala": "Roig Arena",
-      "ciudad": "Valencia",
-      "precio_min": null,
-      "precio_max": null,
-      "url": "https://www.ticketmaster.es/event/andre-rieu-entradas/573111889",
-      "tags_lastfm": "Classical, instrumental, andre rieu, folk, beautiful",
-      "oyentes": 318451.0,
-      "mbid": "0eaa4a38-6bc3-46aa-91be-563f1fa86e16"
     },
     {
       "fuente": "ticketmaster",

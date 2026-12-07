@@ -256,20 +256,20 @@ for i, (campo, antes, despues) in enumerate(ejemplos):
     texto(s, x + 0.2, 6.15, 3.5, 0.5, [[("→ ", {"color": VERDE}), (despues, {})]], size=20, bold=True)
 
 # ---------- 7. Cliente/servidor ----------
-s = nueva(7, "Novedad del Proyecto IV · cliente/servidor", "Ya no se pregunta por teclado: los parámetros viajan en la petición")
+s = nueva(7, "Novedad del Proyecto IV · cliente/servidor", "Las preguntas pasan al cliente y las respuestas viajan al servidor")
 caja(s, 0.6, 1.7, 5.6, 3.1, relleno=FONDO_NARANJA)
 texto(s, 0.85, 1.85, 5.1, 0.45, "Antes (Proyecto III)", size=20, color=NARANJA, bold=True)
 texto(s, 0.85, 2.4, 5.1, 0.4, "python main.py", size=15, fuente=MONO)
 texto(s, 0.85, 2.9, 5.2, 1.8, ["¿Ciudad? Valencia",
                                "¿Quitar pasados? (s/n)",
                                "… 5 preguntas, una por filtro",
-                               "Todo en el mismo programa"], size=16, espacio=4)
+                               "Y se usaban en el mismo programa"], size=16, espacio=4)
 flecha(s, 6.35, 2.95, 0.6, 0.55, color=AZUL)
 caja(s, 7.1, 1.7, 5.6, 3.1, relleno=FONDO_VERDE)
 texto(s, 7.35, 1.85, 5.1, 0.45, "Ahora (Proyecto IV)", size=20, color=VERDE, bold=True)
-texto(s, 7.35, 2.4, 5.2, 0.8, "python cliente.py ciudad=Valencia\n  genero=rock precio_max=20", size=14, fuente=MONO)
-texto(s, 7.35, 3.3, 5.2, 1.5, ["Una petición JSON por TCP (puerto 10000)",
-                               "El servidor puede estar en otro ordenador: servidor=192.168.1.20",
+texto(s, 7.35, 2.4, 5.2, 0.8, "python cliente.py\nCiudad · filtros (se ven todos) · género…", size=14, fuente=MONO)
+texto(s, 7.35, 3.3, 5.2, 1.5, ["Como el cliente de la L7: input() y enviar",
+                               "Las respuestas viajan en una petición JSON por TCP (puerto 10000)",
                                "Responde solo lo que se ha pedido"], size=16, espacio=4)
 caja(s, 0.6, 5.05, 12.1, 1.75, relleno=FONDO_AZUL)
 texto(s, 0.9, 5.2, 4.0, 0.5, "¿Por qué TCP y no UDP?", size=20, color=AZUL, bold=True)
@@ -329,9 +329,9 @@ for i, (cod, desc) in enumerate(notas):
 # ---------- 10. Demo ----------
 s = nueva(10, "Demo", "Una búsqueda real: rock por 20 € o menos → 8 conciertos")
 imagen(s, CAPTURAS / "ejecucion_servidor.png", 0.6, 1.6, 8.1, 2.6)
-imagen(s, CAPTURAS / "ejecucion_cliente.png", 0.6, 4.3, 8.1, 2.6)
+imagen(s, CAPTURAS / "ejecucion_cliente_corta.png", 0.6, 4.3, 8.1, 2.6)
 pasos_demo = [("1", "Terminal 1 · servidor", "python servidor.py\nRecibe la petición, ejecuta las dos fases y envía 8 conciertos", AZUL, 1.75),
-              ("2", "Terminal 2 · cliente", "python cliente.py genero=rock precio_max=20\nMuestra los 8 conciertos y guarda respuesta_cliente.json", VERDE, 4.45)]
+              ("2", "Terminal 2 · cliente", "python cliente.py\nContesta rock y 20 €; recibe y muestra los 8 conciertos", VERDE, 4.45)]
 for n, cab, desc, col, y in pasos_demo:
     circulo(s, 9.0, y, 0.55, n, relleno=col, size=16)
     texto(s, 9.7, y + 0.03, 3.0, 0.5, cab, size=17, color=col, bold=True)
@@ -370,15 +370,15 @@ for i, (num, cab, sub) in enumerate(kpis):
     texto(s, x + 0.2, 2.75, 2.5, 0.4, cab, size=17, bold=True)
     texto(s, x + 0.2, 3.15, 2.55, 0.55, sub, size=13, color=GRIS)
 texto(s, 0.6, 4.05, 12, 0.4, "BÚSQUEDAS DE EJEMPLO DESDE EL CLIENTE", size=13, color=NARANJA, bold=True)
-filas = [("python cliente.py", "178", "sin parámetros: todos los conciertos limpios"),
-         ("genero=rock precio_max=20", "8", "rock en los tags de Last.fm y desde 20 € o menos"),
-         ("fecha=2026-12-12", "10", "solo ese día"),
-         ("fecha=2026-12-12 filtros=ninguno", "12", "sin limpiar: 2 más que la limpieza quita")]
+filas = [("Enter a todo", "178", "valores por defecto: todos los conciertos limpios"),
+         ("género: rock · precio: 20", "8", "rock en los tags de Last.fm y desde 20 € o menos"),
+         ("fecha: 2026-12-12", "10", "solo ese día"),
+         ("filtros: ninguno · fecha: 2026-12-12", "12", "sin limpiar: 2 más que la limpieza quita")]
 tabla = s.shapes.add_table(len(filas) + 1, 3, Inches(0.6), Inches(4.5), Inches(12.1), Inches(2.3)).table
 tabla.columns[0].width = Inches(5.0)
 tabla.columns[1].width = Inches(1.6)
 tabla.columns[2].width = Inches(5.5)
-for j, cab in enumerate(["Parámetros", "Conciertos", "Qué muestra"]):
+for j, cab in enumerate(["Respuestas en el cliente", "Conciertos", "Qué muestra"]):
     tabla.cell(0, j).text = cab
 for i, fila in enumerate(filas, start=1):
     for j, valor in enumerate(fila):
@@ -407,7 +407,7 @@ columnas = [("Decisiones", VERDE, FONDO_VERDE, [
     "Atiende a un cliente cada vez",
     "Primera vez en una ciudad: ~15 min por MusicBrainz",
     "'Candlelight' aparece como artista (es el nombre del ciclo)",
-    "53 % de conciertos sin género"]),
+    "Last.fm ahora exige cuenta Pro: solo usamos la caché (198 artistas)"]),
     ("Mejoras", AZUL, FONDO_AZUL, [
     "Hilos para atender varios clientes a la vez",
     "Guardar el resultado y no repetir el scraping en cada petición",

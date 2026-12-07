@@ -1,23 +1,11 @@
 """Cliente TCP de ConcertFinder (Proyecto IV).
 
-No pregunta nada: los parámetros se escriben al lanzarlo, como clave=valor, y viajan al servidor.
-Antes hay que tener el servidor en marcha en otra terminal (python servidor.py).
+Uso (con el servidor ya en marcha en otra terminal: python servidor.py):   python cliente.py
 
-  python cliente.py                                         Valencia, todos los filtros, sin búsqueda
-  python cliente.py ciudad=Valencia genero=rock precio_max=20
-  python cliente.py fecha=2026-12-12 filtros=pasados,municipios
-  python cliente.py artista=melendi filtros=ninguno
-  python cliente.py servidor=192.168.1.20 genero=jazz       servidor en otro ordenador (por defecto, localhost)
-
-Parámetros posibles:
-  ciudad      ciudad de la que se buscan conciertos (por defecto Valencia)
-  filtros     filtros de limpieza separados por comas, 'todos' (por defecto) o 'ninguno':
-              pasados, municipios, vip, repetidos, entre_fuentes
-  genero      texto que debe aparecer en los tags de Last.fm del artista (rock, indie, jazz…)
-  precio_max  precio máximo en euros (se compara con la entrada más barata)
-  fecha       día (2026-12-12) o mes (2026-12)
-  artista     texto que debe aparecer en el nombre del artista
-  servidor    nombre o IP del ordenador donde está el servidor
+Igual que el cliente de la práctica L7, pregunta los datos por teclado con input() y los manda al
+servidor. Aquí los datos son los parámetros de la búsqueda (ciudad, filtros de limpieza, género,
+precio máximo, fecha y artista); con Enter se salta cada pregunta. Viajan en UN mensaje JSON por
+un socket TCP y el servidor responde con los conciertos que cumplen la búsqueda.
 """
 # INICIO BLOQUE GENERADO CON IA (Claude Opus 5.5, Anthropic) — revisado por el grupo
 import json
@@ -26,39 +14,60 @@ import sys
 from socket import *
 
 PUERTO = 10000
-TODOS_LOS_FILTROS = ["pasados", "municipios", "vip", "repetidos", "entre_fuentes"]
 MOSTRAR = 25   # conciertos que se escriben por pantalla (todos se guardan en el fichero)
 
-
-def leer_parametros():
-    """['ciudad=Valencia', 'genero=rock']  ->  {'ciudad': 'Valencia', 'genero': 'rock'}"""
-    parametros = {}
-    for argumento in sys.argv[1:]:
-        if "=" not in argumento:
-            print(f"Aviso: se ignora '{argumento}' (el formato es clave=valor)")
-            continue
-        clave, valor = argumento.split("=", 1)
-        parametros[clave.strip().lower()] = valor.strip()
-    return parametros
+# Filtros de limpieza que entiende el servidor: (nombre en la petición, qué hace)
+FILTROS = [
+    ("pasados", "Quitar conciertos ya pasados"),
+    ("municipios", "Quitar conciertos de otros municipios"),
+    ("vip", "Quitar entradas VIP de Ticketmaster"),
+    ("repetidos", "Quitar repetidos dentro de cada fuente"),
+    ("entre_fuentes", "Quitar los de Ticketmaster que ya están en Conciertos.club"),
+]
 
 
-def crear_peticion(parametros):
-    """Pasa los parámetros escritos por el usuario al mensaje que entiende el servidor."""
-    peticion = {"ciudad": parametros.get("ciudad", "Valencia")}
+def pedir_filtros():
+    """Enseña los filtros que hay, pregunta cuáles aplicar y escribe los que se van a pedir."""
+    print("\nFiltros de limpieza (por defecto se aplican todos):")
+    for nombre, descripcion in FILTROS:
+        print(f"  {nombre:14s} {descripcion}")
+    respuesta = input("¿Cuáles aplicar? (Enter = todos, 'ninguno' o nombres separados por comas): ").strip().lower()
 
-    filtros = parametros.get("filtros", "todos")
-    if filtros == "todos":
-        peticion["filtros"] = TODOS_LOS_FILTROS
-    elif filtros == "ninguno":
-        peticion["filtros"] = []
+    if respuesta == "":
+        filtros = [nombre for nombre, descripcion in FILTROS]
+    elif respuesta == "ninguno":
+        filtros = []
     else:
-        peticion["filtros"] = filtros.split(",")
+        filtros = [f.strip() for f in respuesta.split(",")]
 
-    if "precio_max" in parametros:
-        peticion["precio_max"] = float(parametros["precio_max"].replace(",", "."))
-    for clave in ("genero", "fecha", "artista"):
-        if clave in parametros:
-            peticion[clave] = parametros[clave]
+    print("Se aplicarán:", ", ".join(filtros) if filtros else "ninguno")
+    return filtros
+
+
+def pedir_peticion():
+    """Pregunta los parámetros de la búsqueda y los guarda en el diccionario que se manda al servidor."""
+    peticion = {"ciudad": input("Ciudad (Enter = Valencia): ").strip() or "Valencia"}
+    peticion["filtros"] = pedir_filtros()
+
+    print("\nBúsqueda (Enter para no filtrar por ese campo):")
+    genero = input("  Género, en los tags de Last.fm (ej. rock, indie, jazz): ").strip()
+    if genero:
+        peticion["genero"] = genero
+
+    precio = input("  Precio máximo en € (ej. 20): ").strip()
+    if precio:
+        try:
+            peticion["precio_max"] = float(precio.replace(",", "."))
+        except ValueError:
+            print("  Precio no válido: no se filtrará por precio")
+
+    fecha = input("  Día o mes (ej. 2026-12-12 o 2026-12): ").strip()
+    if fecha:
+        peticion["fecha"] = fecha
+
+    artista = input("  Artista (ej. melendi): ").strip()
+    if artista:
+        peticion["artista"] = artista
     return peticion
 
 
@@ -109,11 +118,11 @@ def mostrar(respuesta):
 
 
 sys.stdout.reconfigure(encoding="utf-8")
-parametros = leer_parametros()
-servidor = parametros.pop("servidor", "localhost")
-peticion = crear_peticion(parametros)
+print("=== ConcertFinder: búsqueda de conciertos ===")
+servidor = input("Servidor (Enter = localhost, o la IP del ordenador del servidor): ").strip() or "localhost"
+peticion = pedir_peticion()
 
-print(f"Enviando a {servidor}:{PUERTO} -> {json.dumps(peticion, ensure_ascii=False)}")
+print(f"\nEnviando a {servidor}:{PUERTO} -> {json.dumps(peticion, ensure_ascii=False)}")
 print("Esperando la respuesta (el servidor descarga y limpia los datos: puede tardar un par de minutos)...")
 try:
     respuesta = enviar(peticion, servidor)
