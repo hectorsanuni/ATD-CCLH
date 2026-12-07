@@ -141,6 +141,30 @@ h2 em { font-style: normal; color: var(--pink); }
 .imgcard { background: #fff; border-radius: 22px; padding: 22px; display: grid; place-items: center; }
 .imgcard img { max-width: 100%; max-height: 100%; }
 .step { display: grid; grid-template-columns: 58px 1fr; gap: 22px; align-items: center; font-size: 28px; }
+/* === MAPA ANIMADO (diapositiva 2): el JS cambia la clase p0 → p1 → p2 → p3 en bucle === */
+#s2 .pin { fill: var(--pink); transform: scale(0); transform-box: fill-box; transform-origin: 50% 100%;
+           transition: transform .5s var(--ease) calc(var(--i) * 110ms), opacity .5s ease, fill .4s ease; }
+#s2.p1 .pin, #s2.p2 .pin, #s2.p3 .pin { transform: scale(1); }
+#s2.p2 .bad, #s2.p3 .bad { fill: #6b6478; opacity: 0; transition: fill .3s ease, opacity .6s ease .8s; }
+#s2.p3 .pin:not(.hit) { opacity: .22; }
+#s2.p3 .hit { fill: var(--teal); transform: scale(1.3); }
+#s2.p2 .pin.bad:not(.hit), #s2.p3 .pin.bad:not(.hit) { opacity: 0; }
+#s2 .lab { opacity: 0; transition: opacity .5s ease; }
+#s2.p3 .lab { opacity: 1; transition-delay: .5s; }
+#s2 .st { opacity: .3; transition: opacity .4s ease, transform .4s var(--ease); }
+#s2.p1 .st1, #s2.p2 .st2, #s2.p3 .st3 { opacity: 1; transform: translateX(-14px); }
+#s2 .cap span { display: none; }
+#s2.p1 .c1, #s2.p2 .c2, #s2.p3 .c3 { display: inline; }
+@media print {
+    #s2 .pin { transform: scale(1) !important; transition: none !important; }
+    #s2 .bad { opacity: 0 !important; }
+    #s2 .pin:not(.hit) { opacity: .22 !important; }
+    #s2 .hit { fill: var(--teal) !important; transform: scale(1.3) !important; }
+    #s2 .lab { opacity: 1 !important; }
+    #s2 .pin.bad:not(.hit) { opacity: 0 !important; }
+    #s2 .st { opacity: 1 !important; transform: none !important; }
+    #s2 .cap span { display: none !important; } #s2 .cap .c3 { display: inline !important; }
+}
 /* Navegación: barra de progreso fuera del escenario */
 .progress { position: fixed; left: 0; bottom: 0; height: 4px; background: var(--pink); z-index: 1000; transition: width 0.4s var(--ease); }
 </style>
@@ -167,18 +191,40 @@ h2 em { font-style: normal; color: var(--pink); }
     </div>
     <div class="members r d2">Héctor Sánchez Gómez · Candela Aparisi Franch · Candela Bonastre Godoy · Laura Monroig Morales</div>
 </section>
-<!-- ========== 2 · LA IDEA ========== -->
-<section class="slide alt" aria-label="La idea">
+<!-- ========== 2 · LA IDEA (mapa animado: adquirir → limpiar → consultar) ========== -->
+<section class="slide alt p3" id="s2" aria-label="La idea">
     <div class="kick r">02 · La idea</div>
     <h2 class="r d1">Pides conciertos, <em>el servidor los busca</em></h2>
-    <div class="body" style="display:grid;grid-template-columns:1fr 90px 1fr 90px 1fr;align-items:center">
-        <div class="tk r d1" style="text-align:center;padding:50px 30px"><div class="ic teal" style="margin:0 auto"><img src="iconos/descargar.png" alt=""></div><div style="font-family:var(--font-display);font-weight:900;font-size:64px;text-transform:uppercase;margin-top:24px">Adquirir</div><div style="font-size:28px">web + 3 APIs</div></div>
-        <div class="arrow r d2" style="text-align:center">→</div>
-        <div class="tk r d2" style="text-align:center;padding:50px 30px"><div class="ic ink" style="margin:0 auto"><img src="iconos/filtro.png" alt=""></div><div style="font-family:var(--font-display);font-weight:900;font-size:64px;text-transform:uppercase;margin-top:24px">Limpiar</div><div style="font-size:28px">una tabla común</div></div>
-        <div class="arrow r d3" style="text-align:center">→</div>
-        <div class="tk pinkbg r d3" style="text-align:center;padding:50px 30px"><div class="ic ink" style="margin:0 auto"><img src="iconos/buscar.png" alt=""></div><div style="font-family:var(--font-display);font-weight:900;font-size:64px;text-transform:uppercase;margin-top:24px">Consultar</div><div style="font-size:28px">cliente ⇄ servidor TCP</div></div>
+    <div class="body" style="display:grid;grid-template-columns:1080px 1fr;gap:50px">
+        <div class="dk r d1" style="padding:0;overflow:hidden;position:relative">
+            <svg viewBox="0 0 1000 560" width="1080" height="605" aria-label="Mapa de Valencia con conciertos">
+                <rect x="860" y="0" width="140" height="560" fill="#0d3b3a" opacity=".55"/>
+                <path d="M860 0 Q845 140 870 280 T860 560" fill="none" stroke="#3fd4c4" stroke-width="2" opacity=".5"/>
+                <g stroke="#ffffff" stroke-opacity=".07" stroke-width="2">
+                    <line x1="0" y1="120" x2="860" y2="120"/><line x1="0" y1="200" x2="860" y2="200"/><line x1="0" y1="280" x2="860" y2="280"/>
+                    <line x1="0" y1="360" x2="860" y2="360"/><line x1="0" y1="440" x2="860" y2="440"/>
+                    <line x1="200" y1="0" x2="200" y2="560"/><line x1="320" y1="0" x2="320" y2="560"/><line x1="440" y1="0" x2="440" y2="560"/>
+                    <line x1="560" y1="0" x2="560" y2="560"/><line x1="680" y1="0" x2="680" y2="560"/><line x1="100" y1="0" x2="760" y2="560"/>
+                </g>
+                <ellipse cx="465" cy="285" rx="245" ry="180" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="5"/>
+                <path d="M0 150 C180 140 260 120 360 150 S560 120 650 170 S800 250 860 260" fill="none" stroke="#3fd4c4" stroke-opacity=".28" stroke-width="22" stroke-linecap="round"/>
+                <text x="30" y="40" font-family="JetBrains Mono" font-size="20" font-weight="700" letter-spacing="4" fill="#b9b2c6">VALÈNCIA</text>
+                <text x="895" y="40" font-family="JetBrains Mono" font-size="16" letter-spacing="2" fill="#3fd4c4" opacity=".8">MAR</text>
+                <g transform="translate(380 190)"><g class="pin" style="--i:0"><path d="M0 0 C-15 -19 -15 -36 0 -36 C15 -36 15 -19 0 0Z"/><circle cy="-23" r="5.5" fill="#0b0a10"/></g></g><g transform="translate(450 230)"><g class="pin hit" style="--i:1"><path d="M0 0 C-15 -19 -15 -36 0 -36 C15 -36 15 -19 0 0Z"/><circle cy="-23" r="5.5" fill="#0b0a10"/></g></g><g transform="translate(520 170)"><g class="pin" style="--i:2"><path d="M0 0 C-15 -19 -15 -36 0 -36 C15 -36 15 -19 0 0Z"/><circle cy="-23" r="5.5" fill="#0b0a10"/></g></g><g transform="translate(575 255)"><g class="pin hit" style="--i:3"><path d="M0 0 C-15 -19 -15 -36 0 -36 C15 -36 15 -19 0 0Z"/><circle cy="-23" r="5.5" fill="#0b0a10"/></g></g><g transform="translate(410 300)"><g class="pin" style="--i:4"><path d="M0 0 C-15 -19 -15 -36 0 -36 C15 -36 15 -19 0 0Z"/><circle cy="-23" r="5.5" fill="#0b0a10"/></g></g><g transform="translate(485 345)"><g class="pin" style="--i:5"><path d="M0 0 C-15 -19 -15 -36 0 -36 C15 -36 15 -19 0 0Z"/><circle cy="-23" r="5.5" fill="#0b0a10"/></g></g><g transform="translate(610 335)"><g class="pin" style="--i:6"><path d="M0 0 C-15 -19 -15 -36 0 -36 C15 -36 15 -19 0 0Z"/><circle cy="-23" r="5.5" fill="#0b0a10"/></g></g><g transform="translate(345 255)"><g class="pin hit" style="--i:7"><path d="M0 0 C-15 -19 -15 -36 0 -36 C15 -36 15 -19 0 0Z"/><circle cy="-23" r="5.5" fill="#0b0a10"/></g></g><g transform="translate(545 395)"><g class="pin" style="--i:8"><path d="M0 0 C-15 -19 -15 -36 0 -36 C15 -36 15 -19 0 0Z"/><circle cy="-23" r="5.5" fill="#0b0a10"/></g></g><g transform="translate(425 410)"><g class="pin" style="--i:9"><path d="M0 0 C-15 -19 -15 -36 0 -36 C15 -36 15 -19 0 0Z"/><circle cy="-23" r="5.5" fill="#0b0a10"/></g></g><g transform="translate(630 205)"><g class="pin" style="--i:10"><path d="M0 0 C-15 -19 -15 -36 0 -36 C15 -36 15 -19 0 0Z"/><circle cy="-23" r="5.5" fill="#0b0a10"/></g></g><g transform="translate(300 335)"><g class="pin" style="--i:11"><path d="M0 0 C-15 -19 -15 -36 0 -36 C15 -36 15 -19 0 0Z"/><circle cy="-23" r="5.5" fill="#0b0a10"/></g></g><g transform="translate(462 238)"><g class="pin bad" style="--i:12"><path d="M0 0 C-15 -19 -15 -36 0 -36 C15 -36 15 -19 0 0Z"/><circle cy="-23" r="5.5" fill="#0b0a10"/></g></g><g transform="translate(532 178)"><g class="pin bad" style="--i:13"><path d="M0 0 C-15 -19 -15 -36 0 -36 C15 -36 15 -19 0 0Z"/><circle cy="-23" r="5.5" fill="#0b0a10"/></g></g><g transform="translate(120 500)"><g class="pin bad" style="--i:14"><path d="M0 0 C-15 -19 -15 -36 0 -36 C15 -36 15 -19 0 0Z"/><circle cy="-23" r="5.5" fill="#0b0a10"/></g></g><g transform="translate(790 520)"><g class="pin bad" style="--i:15"><path d="M0 0 C-15 -19 -15 -36 0 -36 C15 -36 15 -19 0 0Z"/><circle cy="-23" r="5.5" fill="#0b0a10"/></g></g>
+                <g class="lab" transform="translate(330 160)"><rect width="212" height="34" rx="8" fill="#f4efe4"/><text x="10" y="23" font-family="JetBrains Mono" font-size="19" font-weight="700" fill="#0b0a10">Radio Kaos · 12 €</text></g><g class="lab" transform="translate(602 236)"><rect width="154" height="34" rx="8" fill="#f4efe4"/><text x="10" y="23" font-family="JetBrains Mono" font-size="19" font-weight="700" fill="#0b0a10">Claim · 20 €</text></g><g class="lab" transform="translate(110 268)"><rect width="269" height="34" rx="8" fill="#f4efe4"/><text x="10" y="23" font-family="JetBrains Mono" font-size="19" font-weight="700" fill="#0b0a10">Little Barrie · 17,6 €</text></g>
+            </svg>
+            <div class="cap mono" style="position:absolute;left:30px;bottom:22px;font-size:24px">
+                <span class="c1">176 + 30 conciertos llegan de las fuentes</span>
+                <span class="c2">fuera repetidos y otros municipios: 206 → 178</span>
+                <span class="c3">rock · ≤ 20 € → <b class="teal">8 conciertos</b></span>
+            </div>
+        </div>
+        <div style="display:flex;flex-direction:column;justify-content:center;gap:26px">
+            <div class="tk st st1" style="display:flex;gap:26px;align-items:center"><div class="ic teal"><img src="iconos/descargar.png" alt=""></div><div><div style="font-family:var(--font-display);font-weight:900;font-size:52px;text-transform:uppercase">Adquirir</div><div style="font-size:26px">web + 3 APIs</div></div></div>
+            <div class="tk st st2" style="display:flex;gap:26px;align-items:center"><div class="ic ink"><img src="iconos/filtro.png" alt=""></div><div><div style="font-family:var(--font-display);font-weight:900;font-size:52px;text-transform:uppercase">Limpiar</div><div style="font-size:26px">una tabla común</div></div></div>
+            <div class="tk pinkbg st st3" style="display:flex;gap:26px;align-items:center"><div class="ic ink"><img src="iconos/buscar.png" alt=""></div><div><div style="font-family:var(--font-display);font-weight:900;font-size:52px;text-transform:uppercase">Consultar</div><div style="font-size:26px">cliente ⇄ servidor TCP</div></div></div>
+        </div>
     </div>
-    <div class="r d4 muted" style="position:absolute;left:110px;bottom:130px;font-size:28px"><span class="pink">Proyectos II y III:</span> adquirir y limpiar &nbsp;·&nbsp; <span class="pink">Proyecto IV:</span> consultar por sockets</div>
     <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>02 / 10</span></div>
 </section>
 
@@ -453,6 +499,22 @@ class SlidePresentation {
         history.replaceState(null, '', `#${this.current + 1}`);
     }
 }
+/* Bucle del mapa de la diapositiva 2: aparecer (adquirir) → quitar (limpiar) → resaltar (consultar) */
+(() => {
+    const s2 = document.getElementById('s2');
+    const fases = [['p1', 3200], ['p2', 2600], ['p3', 4200], ['p0', 700]];
+    let k = 3;
+    const paso = () => {
+        k = (k + 1) % fases.length;
+        s2.classList.remove('p0', 'p1', 'p2', 'p3');
+        s2.classList.add(fases[k][0]);
+        setTimeout(paso, fases[k][1]);
+    };
+    const fija = new URLSearchParams(location.search).get('fase');   // ?fase=p2 congela una fase (para revisar)
+    if (fija) { s2.classList.replace('p3', fija); return; }
+    s2.classList.replace('p3', 'p0');
+    setTimeout(paso, 300);
+})();
 new SlidePresentation();
 </script>
 <!-- FIN BLOQUE GENERADO CON IA -->
