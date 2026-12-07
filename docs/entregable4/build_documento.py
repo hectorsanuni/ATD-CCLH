@@ -117,8 +117,8 @@ def H2(t): doc.add_heading(t, 2)
 def P(t): return doc.add_paragraph(t)
 
 
-def B(t, negrita=None):
-    p = doc.add_paragraph(style="List Bullet")
+def B(t, negrita=None, estilo="List Bullet"):
+    p = doc.add_paragraph(style=estilo)
     if negrita:
         p.add_run(negrita).bold = True
     p.add_run(t)
@@ -216,26 +216,16 @@ codigo('{"ciudad": "Valencia", "filtros": ["pasados", "municipios", "vip", "repe
 P("Si algo va mal, el servidor contesta {\"estado\": \"ERROR\", \"mensaje\": \"...\"} y el cliente enseña el mensaje.")
 
 H2("3.2. Servidor y cliente")
-P("El servidor crea el socket, lo enlaza al puerto 10000, escucha y atiende las peticiones en un bucle: acepta la "
-  "conexión, lee la petición, la responde y cierra la conexión.")
-P("La función responder() es la que une los sockets con el resto del proyecto: llama a main.ejecutar(ciudad, filtros), "
-  "que es el flujo de las entregas anteriores, y después buscar() se queda con los conciertos que cumplen la búsqueda. "
-  "Si una petición falla, el servidor contesta con un error y sigue funcionando; solo manda el tipo de error, porque el "
-  "texto completo de requests incluye la url con la clave de la API.")
-P("El cliente pregunta con input(): servidor, ciudad, los cinco filtros uno a uno (s/n) y "
-  "los cuatro campos de búsqueda. Con Enter se deja el valor por defecto. Las respuestas no se usan en el cliente: van "
-  "en la petición. Como la respuesta no cabe en un solo recv(4096), el cliente lee en un bucle hasta que el servidor "
-  "cierra la conexión (recv() devuelve b''):")
-codigo('''socket_cliente = socket(AF_INET, SOCK_STREAM)
-socket_cliente.connect((servidor, PUERTO))
-socket_cliente.sendall(json.dumps(peticion, ensure_ascii=False).encode("utf-8"))
-trozos = []
-while True:
-    trozo = socket_cliente.recv(4096)
-    if not trozo:              # el servidor ha cerrado: ya ha llegado toda la respuesta
-        break
-    trozos.append(trozo)
-socket_cliente.close()''')
+P("Cada petición sigue siempre los mismos pasos:")
+B(" se pone a escuchar en el puerto 10000 y espera a que alguien se conecte.", "El servidor", estilo="List Number")
+B(" pregunta al usuario la ciudad, los filtros y lo que quiere buscar, se conecta al servidor y le manda todo "
+  "en un mensaje JSON.", "El cliente", estilo="List Number")
+B(" lee el mensaje y ejecuta el flujo de las entregas anteriores (descargar y limpiar los conciertos). Después se "
+  "queda solo con los que cumplen la búsqueda.", "El servidor", estilo="List Number")
+B(" manda la respuesta en otro mensaje JSON y cierra la conexión. Si algo ha fallado, contesta con un error y "
+  "sigue esperando la siguiente petición.", "El servidor", estilo="List Number")
+B(" va leyendo la respuesta a trozos hasta que el servidor cierra (es demasiado grande para leerla de una vez) y "
+  "enseña los conciertos.", "El cliente", estilo="List Number")
 P("La figura 2 muestra en orden las llamadas de cada programa durante una petición.")
 figura(CAP / "secuencia_sockets.png", 13.5, "Secuencia de llamadas de socket en una petición")
 
