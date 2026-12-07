@@ -138,6 +138,9 @@ h2 em { font-style: normal; color: var(--pink); }
 .barcode { margin-top: 40px; height: 90px; background: repeating-linear-gradient(90deg, var(--ink) 0 4px, transparent 4px 9px, var(--ink) 9px 11px, transparent 11px 17px); }
 .members { position: absolute; left: 150px; bottom: 120px; font-size: 28px; color: var(--muted); }
 
+.imgcard { background: #fff; border-radius: 22px; padding: 22px; display: grid; place-items: center; }
+.imgcard img { max-width: 100%; max-height: 100%; }
+.step { display: grid; grid-template-columns: 58px 1fr; gap: 22px; align-items: center; font-size: 28px; }
 /* Navegación: barra de progreso fuera del escenario */
 .progress { position: fixed; left: 0; bottom: 0; height: 4px; background: var(--pink); z-index: 1000; transition: width 0.4s var(--ease); }
 </style>
@@ -164,185 +167,56 @@ h2 em { font-style: normal; color: var(--pink); }
     </div>
     <div class="members r d2">Héctor Sánchez Gómez · Candela Aparisi Franch · Candela Bonastre Godoy · Laura Monroig Morales</div>
 </section>
-
-<!-- ========== 2 · PROBLEMA E IDEA ========== -->
-<section class="slide alt" aria-label="El problema y la idea">
-    <div class="kick r">02 · El problema y la idea</div>
-    <h2 class="r d1">Muchas webs de conciertos → <em>una consulta</em></h2>
-    <div class="body" style="display:grid;grid-template-columns:760px 140px 1fr;align-items:center">
-        <div class="dk r d2" style="height:100%">
-            <div class="label muted">Hoy: buscar web a web</div>
-            <div style="display:flex;flex-direction:column;gap:30px;margin-top:34px">
-                <div style="display:flex;gap:26px;align-items:center"><div class="ic sm soft"><img src="iconos/web.png" alt=""></div><div style="font-size:30px">Cada web con su formato: HTML, JSON…</div></div>
-                <div style="display:flex;gap:26px;align-items:center"><div class="ic sm soft"><img src="iconos/tabla.png" alt=""></div><div style="font-size:30px">Precios, fechas y ciudades escritos de formas distintas</div></div>
-                <div style="display:flex;gap:26px;align-items:center"><div class="ic sm soft"><img src="iconos/copia.png" alt=""></div><div style="font-size:30px">El mismo concierto, repetido en varias webs</div></div>
-                <div style="display:flex;gap:26px;align-items:center"><div class="ic sm soft"><img src="iconos/musica.png" alt=""></div><div style="font-size:30px">No dicen el género del artista ni lo conocido que es</div></div>
-            </div>
-        </div>
+<!-- ========== 2 · LA IDEA ========== -->
+<section class="slide alt" aria-label="La idea">
+    <div class="kick r">02 · La idea</div>
+    <h2 class="r d1">Pides conciertos, <em>el servidor los busca</em></h2>
+    <div class="body" style="display:grid;grid-template-columns:1fr 90px 1fr 90px 1fr;align-items:center">
+        <div class="tk r d1" style="text-align:center;padding:50px 30px"><div class="ic teal" style="margin:0 auto"><img src="iconos/descargar.png" alt=""></div><div style="font-family:var(--font-display);font-weight:900;font-size:64px;text-transform:uppercase;margin-top:24px">Adquirir</div><div style="font-size:28px">web + 3 APIs</div></div>
+        <div class="arrow r d2" style="text-align:center">→</div>
+        <div class="tk r d2" style="text-align:center;padding:50px 30px"><div class="ic ink" style="margin:0 auto"><img src="iconos/filtro.png" alt=""></div><div style="font-family:var(--font-display);font-weight:900;font-size:64px;text-transform:uppercase;margin-top:24px">Limpiar</div><div style="font-size:28px">una tabla común</div></div>
         <div class="arrow r d3" style="text-align:center">→</div>
-        <div style="display:flex;flex-direction:column;gap:26px">
-            <div class="tk r d2" style="display:flex;gap:30px;align-items:center"><div class="ic teal"><img src="iconos/descargar.png" alt=""></div><div><div style="font-family:var(--font-display);font-weight:900;font-size:48px;text-transform:uppercase">Adquirir</div><div style="font-size:27px">4 fuentes: scraping y APIs REST</div></div></div>
-            <div class="tk r d3" style="display:flex;gap:30px;align-items:center"><div class="ic ink"><img src="iconos/filtro.png" alt=""></div><div><div style="font-family:var(--font-display);font-weight:900;font-size:48px;text-transform:uppercase">Limpiar</div><div style="font-size:27px">Un formato común y 5 filtros opcionales</div></div></div>
-            <div class="tk pinkbg r d4" style="display:flex;gap:30px;align-items:center"><div class="ic ink"><img src="iconos/buscar.png" alt=""></div><div><div style="font-family:var(--font-display);font-weight:900;font-size:48px;text-transform:uppercase">Consultar</div><div style="font-size:27px">Cliente/servidor TCP: pides y recibes solo lo que buscas</div></div></div>
-        </div>
+        <div class="tk pinkbg r d3" style="text-align:center;padding:50px 30px"><div class="ic ink" style="margin:0 auto"><img src="iconos/buscar.png" alt=""></div><div style="font-family:var(--font-display);font-weight:900;font-size:64px;text-transform:uppercase;margin-top:24px">Consultar</div><div style="font-size:28px">cliente ⇄ servidor TCP</div></div>
     </div>
-    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>02 / 14</span></div>
+    <div class="r d4 muted" style="position:absolute;left:110px;bottom:130px;font-size:28px"><span class="pink">Proyectos II y III:</span> adquirir y limpiar &nbsp;·&nbsp; <span class="pink">Proyecto IV:</span> consultar por sockets</div>
+    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>02 / 09</span></div>
 </section>
 
-<!-- ========== 3 · FUENTES ========== -->
-<section class="slide" aria-label="Fuentes de datos">
-    <div class="kick r">03 · Fuentes de datos</div>
-    <h2 class="r d1">Cuatro fuentes, <em>tres formas</em> de leerlas</h2>
-    <div class="body" style="display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:40px 1fr;gap:20px 34px">
-        <div class="label teal r" style="grid-column:span 2">Conciertos</div>
-        <div class="label pink r" style="grid-column:span 2">Datos de los artistas</div>
-        <div class="tk r d1"><div class="ic teal"><img src="iconos/web.png" alt=""></div>
-            <div style="font-family:var(--font-display);font-weight:900;font-size:50px;text-transform:uppercase;margin-top:22px">Conciertos.club</div>
-            <div class="chip" style="color:#1d8f86;margin-top:8px">WEB SCRAPING · HTML</div>
-            <div class="label" style="color:var(--ink-muted);font-size:17px;margin-top:28px">Cómo</div><div style="font-size:25px">requests + BeautifulSoup, microdatos schema.org</div>
-            <div class="label" style="color:var(--ink-muted);font-size:17px;margin-top:22px">Qué aporta</div><div style="font-size:26px;font-weight:700">Artista, fecha, sala, ciudad, estilo y precio</div></div>
-        <div class="tk r d2"><div class="ic teal"><img src="iconos/ticket.png" alt=""></div>
-            <div style="font-family:var(--font-display);font-weight:900;font-size:50px;text-transform:uppercase;margin-top:22px">Ticketmaster</div>
-            <div class="chip" style="color:#1d8f86;margin-top:8px">API REST · JSON</div>
-            <div class="label" style="color:var(--ink-muted);font-size:17px;margin-top:28px">Cómo</div><div style="font-size:25px">Discovery API, paginación y locale=*</div>
-            <div class="label" style="color:var(--ink-muted);font-size:17px;margin-top:22px">Qué aporta</div><div style="font-size:26px;font-weight:700">Conciertos con precio mínimo y máximo y género</div></div>
-        <div class="tk r d3"><div class="ic"><img src="iconos/cascos.png" alt=""></div>
-            <div style="font-family:var(--font-display);font-weight:900;font-size:50px;text-transform:uppercase;margin-top:22px">Last.fm</div>
-            <div class="chip" style="color:#d42a62;margin-top:8px">API REST · JSON</div>
-            <div class="label" style="color:var(--ink-muted);font-size:17px;margin-top:28px">Cómo</div><div style="font-size:25px">artist.getInfo, con caché</div>
-            <div class="label" style="color:var(--ink-muted);font-size:17px;margin-top:22px">Qué aporta</div><div style="font-size:26px;font-weight:700">Oyentes y tags del artista (su género)</div></div>
-        <div class="tk r d4"><div class="ic"><img src="iconos/huella.png" alt=""></div>
-            <div style="font-family:var(--font-display);font-weight:900;font-size:50px;text-transform:uppercase;margin-top:22px">MusicBrainz</div>
-            <div class="chip" style="color:#d42a62;margin-top:8px">API REST · JSON</div>
-            <div class="label" style="color:var(--ink-muted);font-size:17px;margin-top:28px">Cómo</div><div style="font-size:25px">1 petición por segundo, con caché</div>
-            <div class="label" style="color:var(--ink-muted);font-size:17px;margin-top:22px">Qué aporta</div><div style="font-size:26px;font-weight:700">MBID: un identificador único del artista</div></div>
-    </div>
-    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>03 / 14</span></div>
-</section>
-
-<!-- ========== 4 · ARQUITECTURA Y FLUJO ========== -->
-<section class="slide alt" aria-label="Arquitectura y flujo de datos">
-    <div class="kick r">04 · Arquitectura y flujo de datos</div>
-    <h2 class="r d1">El cliente pide, <em>el servidor hace el resto</em></h2>
-    <div class="body" style="display:grid;grid-template-columns:400px 230px 1fr;align-items:stretch">
-        <div class="dk r d2" style="border:2px solid var(--pink);display:flex;flex-direction:column;gap:22px">
-            <div style="display:flex;gap:20px;align-items:center"><div class="ic sm"><img src="iconos/portatil.png" alt=""></div><div class="mono" style="font-size:30px;font-weight:700">cliente.py</div></div>
-            <div style="font-size:26px">input(): ciudad, 5 filtros (s/n), género, precio, fecha y artista</div>
-            <div style="font-size:26px" class="muted">Enseña el informe y los conciertos y los guarda en un .json</div>
-        </div>
-        <svg class="r d3" viewBox="0 0 230 680" width="230" height="680" aria-hidden="true">
-            <defs>
-                <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff3d7f"/></marker>
-                <marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3fd4c4"/></marker>
-            </defs>
-            <text x="115" y="170" fill="#ff3d7f" font-family="JetBrains Mono" font-size="21" font-weight="700" text-anchor="middle">petición JSON</text>
-            <line x1="15" y1="195" x2="215" y2="195" stroke="#ff3d7f" stroke-width="5" marker-end="url(#ap)"/>
-            <text x="115" y="335" fill="#b9b2c6" font-family="JetBrains Mono" font-size="21" text-anchor="middle">TCP</text>
-            <text x="115" y="365" fill="#b9b2c6" font-family="JetBrains Mono" font-size="21" text-anchor="middle">puerto 10000</text>
-            <line x1="215" y1="500" x2="15" y2="500" stroke="#3fd4c4" stroke-width="5" marker-end="url(#at)"/>
-            <text x="115" y="545" fill="#3fd4c4" font-family="JetBrains Mono" font-size="21" font-weight="700" text-anchor="middle">respuesta JSON</text>
-        </svg>
-        <div class="dk r d2" style="border:2px solid var(--teal);display:flex;flex-direction:column;gap:26px">
-            <div style="display:flex;gap:20px;align-items:center;justify-content:space-between">
-                <div style="display:flex;gap:20px;align-items:center"><div class="ic sm teal"><img src="iconos/servidor.png" alt=""></div><div class="mono" style="font-size:30px;font-weight:700">servidor.py</div></div>
-                <div class="mono teal" style="font-size:22px">main.ejecutar(ciudad, filtros)</div>
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr 40px 1fr;align-items:stretch;flex:1">
-                <div class="tk" style="padding:26px 24px"><div style="font-family:var(--font-display);font-weight:900;font-size:36px;text-transform:uppercase">responder()</div><div style="font-size:22px;margin-top:10px">lee la ciudad y los filtros y los valida</div></div>
-                <div class="pink" style="font-size:40px;font-weight:700;align-self:center;text-align:center">›</div>
-                <div class="tk" style="padding:26px 24px"><div style="font-family:var(--font-display);font-weight:900;font-size:36px;text-transform:uppercase">Fase 1<br>Adquisición</div><div style="font-size:22px;margin-top:10px">Conciertos.club, Ticketmaster, Last.fm + MusicBrainz</div></div>
-                <div class="pink" style="font-size:40px;font-weight:700;align-self:center;text-align:center">›</div>
-                <div class="tk" style="padding:26px 24px"><div style="font-family:var(--font-display);font-weight:900;font-size:36px;text-transform:uppercase">Fase 2<br>Limpieza</div><div style="font-size:22px;margin-top:10px">una tabla común y los filtros pedidos</div></div>
-                <div class="pink" style="font-size:40px;font-weight:700;align-self:center;text-align:center">›</div>
-                <div class="tk pinkbg" style="padding:26px 24px"><div style="font-family:var(--font-display);font-weight:900;font-size:36px;text-transform:uppercase">buscar()</div><div style="font-size:22px;margin-top:10px">género, precio máximo, fecha y artista</div></div>
-            </div>
-            <div style="display:flex;gap:40px;font-size:22px" class="muted">
-                <span>las claves de API nunca salen del servidor</span><span>caché de artistas en data/raw · CSV limpio en data/processed</span>
-            </div>
+<!-- ========== 3 · DE DONDE VENIMOS (DIAGRAMA DEL PROYECTO III) ========== -->
+<section class="slide" aria-label="Fases 1 y 2">
+    <div class="kick r">03 · Lo que ya teníamos · Proyecto III</div>
+    <h2 class="r d1">Fase 1 adquiere, <em>fase 2 limpia</em></h2>
+    <div class="body" style="display:grid;grid-template-columns:1290px 1fr;gap:40px">
+        <div class="imgcard r d1"><img src="capturas/flujo_datos_e3.png" alt="Flujo de datos del Proyecto III"></div>
+        <div class="r d2" style="display:flex;flex-direction:column;justify-content:center;gap:40px">
+            <div class="step"><div class="n">1</div><div>Cada fuente, su módulo</div></div>
+            <div class="step"><div class="n">2</div><div>limpiar.py une todo en una tabla</div></div>
+            <div class="step"><div class="n">3</div><div>Antes lo lanzaba <span class="mono pink">main.py</span>; ahora, el servidor</div></div>
         </div>
     </div>
-    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>04 / 14</span></div>
+    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>03 / 09</span></div>
 </section>
 
-<!-- ========== 5 · FASE 1 ========== -->
-<section class="slide" aria-label="Fase 1: adquisición">
-    <div class="kick r">05 · Fase 1 · Adquisición</div>
-    <h2 class="r d1"><em>206</em> conciertos y <em>147</em> artistas</h2>
-    <div class="body" style="display:flex;flex-direction:column;gap:34px">
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:34px">
-            <div class="tk r d1"><div style="font-family:var(--font-display);font-weight:900;font-size:150px;line-height:.9;color:#1d8f86">176</div><div style="font-size:30px;font-weight:700">eventos de Conciertos.club</div><div style="font-size:24px;color:var(--ink-muted)">web scraping</div></div>
-            <div class="tk r d2"><div style="font-family:var(--font-display);font-weight:900;font-size:150px;line-height:.9;color:#1d8f86">30</div><div style="font-size:30px;font-weight:700">eventos de Ticketmaster</div><div style="font-size:24px;color:var(--ink-muted)">API REST</div></div>
-            <div class="tk pinkbg r d3"><div style="font-family:var(--font-display);font-weight:900;font-size:150px;line-height:.9">147</div><div style="font-size:30px;font-weight:700">artistas enriquecidos</div><div style="font-size:24px">Last.fm + MusicBrainz, con caché</div></div>
-        </div>
-        <div class="label pink r d3">Tres problemas que resolvimos</div>
-        <div style="display:flex;flex-direction:column;gap:16px">
-            <div class="dk r d3" style="display:grid;grid-template-columns:58px 620px 60px 1fr;gap:26px;align-items:center;padding:18px 30px"><div class="n">1</div><b style="font-size:28px">La web no tiene API</b><span class="pink" style="font-size:36px">→</span><span class="muted" style="font-size:26px">Leemos los microdatos schema.org del HTML (itemprop)</span></div>
-            <div class="dk r d4" style="display:grid;grid-template-columns:58px 620px 60px 1fr;gap:26px;align-items:center;padding:18px 30px"><div class="n">2</div><b style="font-size:28px">Ticketmaster solo daba 11 de 30</b><span class="pink" style="font-size:36px">→</span><span class="muted" style="font-size:26px">Sin locale=* solo salen los eventos publicados en inglés</span></div>
-            <div class="dk r d4" style="display:grid;grid-template-columns:58px 620px 60px 1fr;gap:26px;align-items:center;padding:18px 30px"><div class="n">3</div><b style="font-size:28px">MusicBrainz: 1 petición/s y errores 503</b><span class="pink" style="font-size:36px">→</span><span class="muted" style="font-size:26px">Pausa de 1,1 s, reintento y caché: de ~15 min a ~13 s</span></div>
+<!-- ========== 4 · CÓMO FUNCIONA AHORA (DIAGRAMA DEL PROYECTO IV) ========== -->
+<section class="slide alt" aria-label="Cómo funciona una petición">
+    <div class="kick r">04 · Cómo funciona · Proyecto IV</div>
+    <h2 class="r d1">Una petición, <em>de principio a fin</em></h2>
+    <div class="body" style="display:grid;grid-template-columns:1230px 1fr;gap:40px">
+        <div class="imgcard r d1"><img src="capturas/flujo_datos.png" alt="Flujo de una petición entre cliente y servidor"></div>
+        <div class="r d2" style="display:flex;flex-direction:column;justify-content:center;gap:26px">
+            <div class="step"><div class="n">1</div><div>El cliente pregunta y envía un JSON</div></div>
+            <div class="step"><div class="n">2</div><div>Fase 1: descarga las fuentes</div></div>
+            <div class="step"><div class="n">3</div><div>Fase 2: limpia con los filtros pedidos</div></div>
+            <div class="step"><div class="n">4</div><div><span class="mono">buscar()</span> filtra la búsqueda</div></div>
+            <div class="step"><div class="n">5</div><div>Responde con otro JSON</div></div>
         </div>
     </div>
-    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>05 / 14</span></div>
+    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>04 / 09</span></div>
 </section>
 
-<!-- ========== 6 · FASE 2 ========== -->
-<section class="slide alt" aria-label="Fase 2: limpieza">
-    <div class="kick r">06 · Fase 2 · Limpieza</div>
-    <h2 class="r d1">Una tabla común y 5 filtros: <em>de 206 a 178</em></h2>
-    <div class="body" style="display:grid;grid-template-columns:420px 1fr;grid-template-rows:1fr auto;gap:34px">
-        <div class="tk pinkbg r d1" style="text-align:center;display:flex;flex-direction:column;justify-content:center">
-            <div style="font-family:var(--font-display);font-weight:900;font-size:100px;line-height:.9;opacity:.6">206</div>
-            <div style="font-size:50px;line-height:1">↓</div>
-            <div style="font-family:var(--font-display);font-weight:900;font-size:170px;line-height:.9">178</div>
-            <div style="font-size:28px;font-weight:700">conciertos limpios</div>
-        </div>
-        <div class="dk r d2">
-            <div class="label muted">Conciertos que quita cada filtro</div>
-            <div style="display:grid;grid-template-columns:380px 1fr;gap:18px 26px;align-items:center;margin-top:26px;font-size:26px">
-                <span>Ya pasados</span><div style="display:flex;align-items:center;gap:14px"><div style="width:6px;height:34px;background:var(--pink);border-radius:4px"></div><b>0</b></div>
-                <span>Otros municipios</span><div style="display:flex;align-items:center;gap:14px"><div style="width:700px;height:34px;background:var(--pink);border-radius:6px"></div><b>14</b></div>
-                <span>Entradas VIP</span><div style="display:flex;align-items:center;gap:14px"><div style="width:150px;height:34px;background:var(--pink);border-radius:6px"></div><b>3</b></div>
-                <span>Repetidos en una fuente</span><div style="display:flex;align-items:center;gap:14px"><div style="width:150px;height:34px;background:var(--pink);border-radius:6px"></div><b>3</b></div>
-                <span>Repetidos entre fuentes</span><div style="display:flex;align-items:center;gap:14px"><div style="width:400px;height:34px;background:var(--pink);border-radius:6px"></div><b>8</b></div>
-            </div>
-        </div>
-        <div style="grid-column:span 2;display:grid;grid-template-columns:repeat(3,1fr);gap:34px">
-            <div class="dk r d3" style="display:flex;gap:24px;align-items:center;padding:24px 30px"><div class="ic sm teal"><img src="iconos/euro.png" alt=""></div><div><div class="label teal" style="font-size:18px">Precio</div><div class="mono muted" style="font-size:22px">'18/23€'</div><div style="font-size:32px;font-weight:700">→ 18 – 23 €</div></div></div>
-            <div class="dk r d3" style="display:flex;gap:24px;align-items:center;padding:24px 30px"><div class="ic sm teal"><img src="iconos/calendario.png" alt=""></div><div><div class="label teal" style="font-size:18px">Fecha (POSIX en la url)</div><div class="mono muted" style="font-size:20px">…/melendi/1797192000</div><div style="font-size:32px;font-weight:700">→ 2026-12-13 · 21:00</div></div></div>
-            <div class="dk r d4" style="display:flex;gap:24px;align-items:center;padding:24px 30px"><div class="ic sm teal"><img src="iconos/mapa.png" alt=""></div><div><div class="label teal" style="font-size:18px">Ciudad</div><div class="mono muted" style="font-size:22px">'Gandía, Valencia'</div><div style="font-size:32px;font-weight:700">→ Gandía</div></div></div>
-        </div>
-    </div>
-    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>06 / 14</span></div>
-</section>
-
-<!-- ========== 7 · CLIENTE/SERVIDOR ========== -->
-<section class="slide" aria-label="Cliente/servidor">
-    <div class="kick r">07 · Novedad del Proyecto IV</div>
-    <h2 class="r d1">Las preguntas <em>viajan al servidor</em></h2>
-    <div class="body" style="display:grid;grid-template-columns:1fr 140px 1fr;grid-template-rows:1fr auto;gap:34px 0">
-        <div class="dk r d1" style="opacity:.85">
-            <div style="font-family:var(--font-display);font-weight:900;font-size:50px;text-transform:uppercase" class="muted">Antes · Proyecto III</div>
-            <div class="mono muted" style="font-size:24px;margin-top:10px">$ python main.py</div>
-            <div class="muted" style="font-size:28px;line-height:1.55;margin-top:18px">¿Ciudad? Valencia<br>¿Quitar pasados? (s/n)<br>… una pregunta por filtro<br>y todo pasaba en el mismo programa</div>
-        </div>
-        <div class="arrow r d2" style="align-self:center;text-align:center">→</div>
-        <div class="tk r d2">
-            <div style="font-family:var(--font-display);font-weight:900;font-size:50px;text-transform:uppercase">Ahora · Proyecto IV</div>
-            <div class="mono" style="font-size:24px;margin-top:10px;color:#d42a62">$ python cliente.py</div>
-            <div style="font-size:28px;line-height:1.45;margin-top:18px">Pregunta con input() y muestra la respuesta<br><br>Las respuestas viajan en una petición JSON por TCP (puerto 10000)<br><br>El servidor responde solo lo que se ha pedido</div>
-        </div>
-        <div class="dk r d3" style="grid-column:span 3;display:grid;grid-template-columns:84px 420px 58px 1fr 58px 1fr;gap:26px;align-items:center">
-            <div class="ic"><img src="iconos/cable.png" alt=""></div>
-            <div><div style="font-family:var(--font-display);font-weight:900;font-size:44px;text-transform:uppercase">¿Por qué TCP?</div><div class="muted" style="font-size:22px">con UDP habría que partir la respuesta</div></div>
-            <div class="n">1</div><div style="font-size:26px">Entrega fiable y en orden: no se pierde ni se desordena ningún trozo</div>
-            <div class="n">2</div><div style="font-size:26px">La respuesta ocupa decenas de KB: no cabe en un datagrama de 2048 bytes</div>
-        </div>
-    </div>
-    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>07 / 14</span></div>
-</section>
-
-<!-- ========== 8 · PROTOCOLO ========== -->
+<!-- ========== 5 · PROTOCOLO ========== -->
 <section class="slide alt" aria-label="Protocolo de mensajes">
-    <div class="kick r">08 · Protocolo de mensajes</div>
+    <div class="kick r">05 · Protocolo de mensajes</div>
     <h2 class="r d1">Un JSON de ida <em>y otro de vuelta</em></h2>
     <div class="body" style="display:grid;grid-template-columns:1fr 120px 1.15fr;grid-template-rows:1fr auto;gap:34px 0">
         <div class="term r d1"><div class="bar"><i style="background:var(--pink)"></i>petición · cliente → servidor</div>
@@ -367,18 +241,17 @@ h2 em { font-style: normal; color: var(--pink); }
 }</pre></div>
         <div class="dk r d3" style="grid-column:span 3;display:flex;gap:30px;align-items:center">
             <div class="ic"><img src="iconos/json.png" alt=""></div>
-            <div style="font-size:28px;line-height:1.6"><b class="pink">Parámetros opcionales:</b> <span class="mono">ciudad · filtros · genero · precio_max · fecha · artista</span><br>
-            <b class="pink">Si algo falla:</b> <span class="mono">{"estado": "ERROR", "mensaje": "Ciudad no válida: …"}</span></div>
+            <div style="font-size:28px"><b class="pink">Si algo falla:</b> <span class="mono">{"estado": "ERROR", "mensaje": "…"}</span></div>
         </div>
     </div>
-    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>08 / 14</span></div>
+    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>05 / 09</span></div>
 </section>
 
-<!-- ========== 9 · SOCKETS ========== -->
+<!-- ========== 6 · SOCKETS ========== -->
 <section class="slide" aria-label="Cómo hablan los sockets">
-    <div class="kick r">09 · Cómo hablan los sockets</div>
+    <div class="kick r">06 · Cómo hablan los sockets</div>
     <h2 class="r d1">Conectar, pedir, <em>responder y cerrar</em></h2>
-    <div class="body" style="display:grid;grid-template-columns:1160px 1fr;gap:40px">
+    <div class="body" style="display:flex;justify-content:center">
         <svg class="r d2" viewBox="0 0 1160 690" width="1160" height="690" font-family="JetBrains Mono" aria-label="Secuencia de llamadas entre cliente y servidor">
             <defs>
                 <marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b9b2c6"/></marker>
@@ -410,20 +283,13 @@ h2 em { font-style: normal; color: var(--pink); }
             <text x="820" y="605" font-size="21" fill="#b9b2c6">close()</text>
             <text x="245" y="645" font-size="21" fill="#b9b2c6" text-anchor="end">b'' → close()</text>
         </svg>
-        <div style="display:flex;flex-direction:column;gap:16px">
-            <div class="dk r d2" style="padding:20px 26px"><div class="mono pink" style="font-size:22px;font-weight:700">socket(AF_INET, SOCK_STREAM)</div><div class="muted" style="font-size:23px">crea un socket TCP</div></div>
-            <div class="dk r d2" style="padding:20px 26px"><div class="mono pink" style="font-size:22px;font-weight:700">bind(('', 10000)) + listen()</div><div class="muted" style="font-size:23px">el servidor espera en el puerto 10000</div></div>
-            <div class="dk r d3" style="padding:20px 26px"><div class="mono pink" style="font-size:22px;font-weight:700">sendall()</div><div class="muted" style="font-size:23px">manda la respuesta entera</div></div>
-            <div class="dk r d3" style="padding:20px 26px"><div class="mono pink" style="font-size:22px;font-weight:700">recv(4096) en bucle</div><div class="muted" style="font-size:23px">el cliente lee hasta que el servidor cierra</div></div>
-            <div class="dk r d4" style="padding:20px 26px"><div class="mono pink" style="font-size:22px;font-weight:700">settimeout(10)</div><div class="muted" style="font-size:23px">si el cliente no manda nada, se le corta</div></div>
-        </div>
     </div>
-    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>09 / 14</span></div>
+    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>06 / 09</span></div>
 </section>
 
-<!-- ========== 10 · DEMO ========== -->
+<!-- ========== 7 · DEMO ========== -->
 <section class="slide alt" aria-label="Demo">
-    <div class="kick r">10 · Demo</div>
+    <div class="kick r">07 · Demo</div>
     <h2 class="r d1">Rock por 20 € o menos → <em>8 conciertos</em></h2>
     <div class="body" style="display:grid;grid-template-columns:1.6fr 1fr;gap:40px">
         <div class="term r d1"><div class="bar"><i style="background:var(--pink)"></i><i style="background:var(--gold)"></i><i style="background:var(--teal)"></i>&nbsp;terminal 2 · python cliente.py</div>
@@ -456,12 +322,12 @@ Last.fm + MusicBrainz: 147
             <div class="tk pinkbg r d3" style="display:flex;gap:26px;align-items:center;padding:26px 34px"><div class="ic ink"><img src="iconos/reloj.png" alt=""></div><div style="font-size:28px"><b>~13 s por petición</b><br>con la caché de artistas llena</div></div>
         </div>
     </div>
-    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>10 / 14</span></div>
+    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>07 / 09</span></div>
 </section>
 
-<!-- ========== 11 · ROBUSTEZ ========== -->
+<!-- ========== 8 · ROBUSTEZ ========== -->
 <section class="slide" aria-label="Robustez">
-    <div class="kick r">11 · Robustez</div>
+    <div class="kick r">08 · Robustez</div>
     <h2 class="r d1">Una petición mala <em>no tumba el servidor</em></h2>
     <div class="body" style="display:flex;flex-direction:column;gap:28px">
         <div class="term r d1"><div class="bar"><i style="background:var(--pink)"></i><i style="background:var(--gold)"></i><i style="background:var(--teal)"></i>&nbsp;terminal 2 · python cliente.py</div>
@@ -469,68 +335,19 @@ Last.fm + MusicBrainz: 147
 <span class="k">El servidor ha respondido con un error: Ciudad no válida: solo letras, espacios y guiones</span>
 <span class="muted">(sin servidor)</span> <span class="y">No hay ningún servidor escuchando en localhost:10000. Lanza antes: python servidor.py</span></pre></div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px 30px">
-            <div class="dk r d2" style="display:flex;gap:24px;align-items:center;padding:24px 28px"><div class="ic sm"><img src="iconos/json.png" alt=""></div><div><b style="font-size:27px">JSON inválido</b><div class="muted" style="font-size:23px">responde ERROR y sigue</div></div></div>
-            <div class="dk r d2" style="display:flex;gap:24px;align-items:center;padding:24px 28px"><div class="ic sm"><img src="iconos/filtro.png" alt=""></div><div><b style="font-size:27px">Filtro que no existe</b><div class="muted" style="font-size:23px">devuelve los filtros válidos</div></div></div>
-            <div class="dk r d3" style="display:flex;gap:24px;align-items:center;padding:24px 28px"><div class="ic sm"><img src="iconos/mapa.png" alt=""></div><div><b style="font-size:27px">Ciudad no válida</b><div class="muted" style="font-size:23px">solo letras: nada de '../fichero'</div></div></div>
-            <div class="dk r d3" style="display:flex;gap:24px;align-items:center;padding:24px 28px"><div class="ic sm"><img src="iconos/reloj.png" alt=""></div><div><b style="font-size:27px">Cliente mudo</b><div class="muted" style="font-size:23px">se le corta a los 10 s</div></div></div>
-            <div class="dk r d4" style="display:flex;gap:24px;align-items:center;padding:24px 28px"><div class="ic sm"><img src="iconos/aviso.png" alt=""></div><div><b style="font-size:27px">Falla una fuente</b><div class="muted" style="font-size:23px">error controlado; sigue</div></div></div>
-            <div class="dk r d4" style="display:flex;gap:24px;align-items:center;padding:24px 28px"><div class="ic sm teal"><img src="iconos/desenchufado.png" alt=""></div><div><b style="font-size:27px">No hay servidor</b><div class="muted" style="font-size:23px">el cliente avisa y sale</div></div></div>
+            <div class="dk r d2" style="display:flex;gap:24px;align-items:center;padding:24px 28px"><div class="ic sm"><img src="iconos/json.png" alt=""></div><div><b style="font-size:27px">JSON inválido</b></div></div>
+            <div class="dk r d2" style="display:flex;gap:24px;align-items:center;padding:24px 28px"><div class="ic sm"><img src="iconos/filtro.png" alt=""></div><div><b style="font-size:27px">Filtro que no existe</b></div></div>
+            <div class="dk r d3" style="display:flex;gap:24px;align-items:center;padding:24px 28px"><div class="ic sm"><img src="iconos/mapa.png" alt=""></div><div><b style="font-size:27px">Ciudad no válida</b></div></div>
+            <div class="dk r d3" style="display:flex;gap:24px;align-items:center;padding:24px 28px"><div class="ic sm"><img src="iconos/reloj.png" alt=""></div><div><b style="font-size:27px">Cliente mudo</b></div></div>
+            <div class="dk r d4" style="display:flex;gap:24px;align-items:center;padding:24px 28px"><div class="ic sm"><img src="iconos/aviso.png" alt=""></div><div><b style="font-size:27px">Falla una fuente</b></div></div>
+            <div class="dk r d4" style="display:flex;gap:24px;align-items:center;padding:24px 28px"><div class="ic sm teal"><img src="iconos/desenchufado.png" alt=""></div><div><b style="font-size:27px">No hay servidor</b></div></div>
         </div>
         <div class="r d4" style="display:flex;gap:20px;align-items:center;font-size:27px"><div class="ic sm teal"><img src="iconos/escudo.png" alt=""></div><div><b class="teal">Seguridad:</b> las claves de API nunca salen del servidor; al cliente solo le llega el tipo de error.</div></div>
     </div>
-    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>11 / 14</span></div>
+    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>08 / 09</span></div>
 </section>
 
-<!-- ========== 12 · RESULTADOS ========== -->
-<section class="slide alt" aria-label="Resultados">
-    <div class="kick r">12 · Resultados</div>
-    <h2 class="r d1"><em>178 conciertos</em> listos para consultar</h2>
-    <div class="body" style="display:flex;flex-direction:column;gap:34px">
-        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:30px">
-            <div class="tk pinkbg r d1"><div style="font-family:var(--font-display);font-weight:900;font-size:110px;line-height:.9">178</div><div style="font-size:27px;font-weight:700">conciertos</div><div style="font-size:21px">159 Conciertos.club · 19 Ticketmaster</div></div>
-            <div class="tk r d2"><div style="font-family:var(--font-display);font-weight:900;font-size:110px;line-height:.9">76 %</div><div style="font-size:27px;font-weight:700">con precio</div><div style="font-size:21px;color:var(--ink-muted)">135 conciertos · mediana 20 €</div></div>
-            <div class="tk r d3"><div style="font-family:var(--font-display);font-weight:900;font-size:110px;line-height:.9">47 %</div><div style="font-size:27px;font-weight:700">con género (Last.fm)</div><div style="font-size:21px;color:var(--ink-muted)">84 conciertos con tags</div></div>
-            <div class="tk r d4"><div style="font-family:var(--font-display);font-weight:900;font-size:110px;line-height:.9">23</div><div style="font-size:27px;font-weight:700">salas</div><div style="font-size:21px;color:var(--ink-muted)">133 artistas · 85 con MBID</div></div>
-        </div>
-        <div class="r d3">
-            <div style="display:grid;grid-template-columns:640px 200px 1fr;padding:0 30px 12px" class="label muted"><span>Respuestas en el cliente</span><span style="text-align:center">Conciertos</span><span>Qué muestra</span></div>
-            <div style="display:flex;flex-direction:column;gap:10px;font-size:26px">
-                <div class="dk" style="display:grid;grid-template-columns:640px 200px 1fr;padding:14px 30px;align-items:center"><span class="mono">Enter a todo</span><b class="pink" style="text-align:center;font-size:34px">178</b><span class="muted">por defecto: todos los conciertos limpios</span></div>
-                <div class="dk" style="display:grid;grid-template-columns:640px 200px 1fr;padding:14px 30px;align-items:center"><span class="mono">género: rock · precio: 20</span><b class="pink" style="text-align:center;font-size:34px">8</b><span class="muted">rock en Last.fm y por 20 € o menos</span></div>
-                <div class="dk" style="display:grid;grid-template-columns:640px 200px 1fr;padding:14px 30px;align-items:center"><span class="mono">fecha: 2026-12-12</span><b class="pink" style="text-align:center;font-size:34px">10</b><span class="muted">solo ese día</span></div>
-                <div class="dk" style="display:grid;grid-template-columns:640px 200px 1fr;padding:14px 30px;align-items:center"><span class="mono">filtros: n · fecha: 2026-12-12</span><b class="pink" style="text-align:center;font-size:34px">12</b><span class="muted">sin limpiar: 2 más que la limpieza quita</span></div>
-            </div>
-        </div>
-    </div>
-    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>12 / 14</span></div>
-</section>
-
-<!-- ========== 13 · DECISIONES, LÍMITES Y MEJORAS ========== -->
-<section class="slide" aria-label="Decisiones, límites y mejoras">
-    <div class="kick r">13 · Balance</div>
-    <h2 class="r d1">Decisiones, límites <em>y mejoras</em></h2>
-    <div class="body" style="display:grid;grid-template-columns:repeat(3,1fr);gap:34px">
-        <div class="dk r d1"><div style="display:flex;gap:22px;align-items:center"><div class="ic sm teal"><img src="iconos/balanza.png" alt=""></div><div style="font-family:var(--font-display);font-weight:900;font-size:48px;text-transform:uppercase" class="teal">Decisiones</div></div>
-            <ul style="list-style:none;margin-top:30px;display:flex;flex-direction:column;gap:24px;font-size:27px">
-                <li>· El servidor trabaja con la tabla de pandas de la limpieza</li>
-                <li>· TCP y un mensaje JSON por sentido</li>
-                <li>· Repetido entre fuentes: se queda el de Conciertos.club</li></ul></div>
-        <div class="dk r d2"><div style="display:flex;gap:22px;align-items:center"><div class="ic sm" style="background:var(--gold)"><img src="iconos/aviso.png" alt=""></div><div style="font-family:var(--font-display);font-weight:900;font-size:48px;text-transform:uppercase" class="y">Límites</div></div>
-            <ul style="list-style:none;margin-top:30px;display:flex;flex-direction:column;gap:24px;font-size:27px">
-                <li>· Atiende a un cliente cada vez</li>
-                <li>· Primera vez en una ciudad: ~15 min por MusicBrainz</li>
-                <li>· «Candlelight» sale como artista (es el nombre del ciclo)</li>
-                <li>· Last.fm ahora exige cuenta Pro: usamos la caché (198 artistas)</li></ul></div>
-        <div class="dk r d3"><div style="display:flex;gap:22px;align-items:center"><div class="ic sm"><img src="iconos/bombilla.png" alt=""></div><div style="font-family:var(--font-display);font-weight:900;font-size:48px;text-transform:uppercase" class="pink">Mejoras</div></div>
-            <ul style="list-style:none;margin-top:30px;display:flex;flex-direction:column;gap:24px;font-size:27px">
-                <li>· Hilos para atender a varios clientes a la vez</li>
-                <li>· Guardar el resultado y no repetir el scraping en cada petición</li>
-                <li>· Sacar el artista real del título en ciclos y festivales</li></ul></div>
-    </div>
-    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>13 / 14</span></div>
-</section>
-
-<!-- ========== 14 · CIERRE ========== -->
+<!-- ========== 9 · CIERRE ========== -->
 <section class="slide alt" aria-label="Preguntas">
     <div style="position:absolute;left:110px;top:150px;width:900px">
         <div class="kick r">Fin del concierto</div>
