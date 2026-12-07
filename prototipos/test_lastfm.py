@@ -1,3 +1,4 @@
+import os
 import requests
 
 
@@ -19,7 +20,7 @@ url = "http://ws.audioscrobbler.com/2.0/"
 parametros = {
     "method": "artist.getinfo",
     "artist": "Coldplay",   # Ejemplo de artista a buscar
-    "api_key": "6d03d988759ed820258b8ec1056b671e",
+    "api_key": os.getenv("LASTFM_API_KEY"),   # la clave va en el .env, nunca en el código
     "format": "json"
 }
 
