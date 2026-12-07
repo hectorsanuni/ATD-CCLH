@@ -1,0 +1,39 @@
+=== ConcertFinder: búsqueda de conciertos ===
+Servidor (Enter = localhost, o la IP del ordenador del servidor): 
+Ciudad (Enter = Valencia): 
+
+Filtros de limpieza:
+  ¿Quitar conciertos ya pasados? (s/n, Enter = s): 
+  ¿Quitar conciertos de otros municipios? (s/n, Enter = s): 
+  ¿Quitar entradas VIP de Ticketmaster? (s/n, Enter = s): 
+  ¿Quitar repetidos dentro de cada fuente? (s/n, Enter = s): 
+  ¿Quitar los de Ticketmaster que ya están en Conciertos.club? (s/n, Enter = s): 
+
+Búsqueda (Enter para no filtrar por ese campo):
+  Género, en los tags de Last.fm (ej. rock, indie, jazz): rock
+  Precio máximo en € (ej. 20): 20
+  Día o mes (ej. 2026-12-12 o 2026-12): 
+  Artista (ej. melendi): 
+
+Enviando a localhost:10000 -> {"ciudad": "Valencia", "filtros": ["pasados", "municipios", "vip", "repetidos", "entre_fuentes"], "genero": "rock", "precio_max": 20.0}
+Esperando la respuesta (el servidor descarga y limpia los datos: puede tardar un par de minutos)...
+
+Filtros de limpieza aplicados en el servidor (filas antes -> después):
+  Quitar conciertos ya pasados                                  206 ->  206
+  Quitar conciertos de otros municipios                         206 ->  192
+  Quitar entradas VIP de Ticketmaster                           192 ->  189
+  Quitar repetidos dentro de cada fuente                        189 ->  186
+  Quitar los de Ticketmaster que ya están en Conciertos.club    186 ->  178
+
+178 conciertos limpios en Valencia; 8 cumplen la búsqueda:
+
+  2026-12-08 21:00 | LITTLE BARRIE                | 16 Toneladas           | 17.6-20 €   | british, indie
+  2026-12-10 20:30 | Claim                        | Peter Rock Club        | 20 €        | hardcore, hardcore punk
+  2026-12-18 23:00 | Apartamentos Acapulco        | 16 Toneladas           | 15 €        | shoegaze, indie rock
+  2026-12-19 23:00 | Radio Kaos                   | Black Note Club        | 12 €        | rock, All
+  2026-12-28 21:30 | Guadalupe Plata              | 16 Toneladas           | 17.6-20 €   | blues rock, blues
+  2027-01-15 21:30 | Éxtasis                      | Loco Club              | 18 €        | pop rock, rock
+  2027-01-20 21:00 | Dynamite Shakers             | Loco Club              | 20-25 €     | female vocalists, french
+  2027-01-23 23:30 | Mamá Ladilla                 | 16 Toneladas           | 16.5-18 €   | rock, punk
+
+Respuesta completa guardada en data/processed/respuesta_cliente.json

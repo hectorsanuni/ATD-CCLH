@@ -2,7 +2,7 @@
 
 1. unir(): pasa las dos fuentes a UNA tabla de pandas con las mismas columnas y el mismo
    formato (fecha, hora, ciudad, precio) y le añade los datos de Last.fm y MusicBrainz.
-2. Filtros: cada uno quita un tipo de fila. El usuario elige cuáles aplicar, y se anota
+2. Filtros: cada uno quita un tipo de fila. El cliente elige cuáles aplicar, y se anota
    cuántas filas había antes y después de cada uno.
 3. guardar(): escribe el resultado en data/processed/.
 
@@ -139,14 +139,14 @@ def quitar_repetidos_entre_fuentes(df, ciudad):
     return df[~repetido_en_tm]
 
 
-# Lista de filtros en el orden en que se aplican: (descripción, función)
-FILTROS = [
-    ("Quitar conciertos ya pasados", quitar_pasados),
-    ("Quitar conciertos de otros municipios", quitar_otras_ciudades),
-    ("Quitar entradas VIP de Ticketmaster", quitar_vip),
-    ("Quitar repetidos dentro de cada fuente", quitar_repetidos),
-    ("Quitar los de Ticketmaster que ya están en Conciertos.club", quitar_repetidos_entre_fuentes),
-]
+# Filtros en el orden en que se aplican. La clave es el nombre corto que manda el cliente.
+FILTROS = {
+    "pasados": ("Quitar conciertos ya pasados", quitar_pasados),
+    "municipios": ("Quitar conciertos de otros municipios", quitar_otras_ciudades),
+    "vip": ("Quitar entradas VIP de Ticketmaster", quitar_vip),
+    "repetidos": ("Quitar repetidos dentro de cada fuente", quitar_repetidos),
+    "entre_fuentes": ("Quitar los de Ticketmaster que ya están en Conciertos.club", quitar_repetidos_entre_fuentes),
+}
 
 
 def aplicar_filtros(df, filtros_elegidos, ciudad):

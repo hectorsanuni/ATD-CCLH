@@ -1,0 +1,22 @@
+=== ConcertFinder: búsqueda de conciertos ===
+Servidor (Enter = localhost, o la IP del ordenador del servidor): 
+Ciudad (Enter = Valencia): ../../x
+
+Filtros de limpieza:
+  ¿Quitar conciertos ya pasados? (s/n, Enter = s): 
+  ¿Quitar conciertos de otros municipios? (s/n, Enter = s): 
+  ¿Quitar entradas VIP de Ticketmaster? (s/n, Enter = s): 
+  ¿Quitar repetidos dentro de cada fuente? (s/n, Enter = s): 
+  ¿Quitar los de Ticketmaster que ya están en Conciertos.club? (s/n, Enter = s): 
+
+Búsqueda (Enter para no filtrar por ese campo):
+  Género, en los tags de Last.fm (ej. rock, indie, jazz): 
+  Precio máximo en € (ej. 20): 
+  Día o mes (ej. 2026-12-12 o 2026-12): 
+  Artista (ej. melendi): 
+
+Enviando a localhost:10000 -> {"ciudad": "../../x", "filtros": ["pasados", "municipios", "vip", "repetidos", "entre_fuentes"]}
+Esperando la respuesta (el servidor descarga y limpia los datos: puede tardar un par de minutos)...
+El servidor ha respondido con un error: Ciudad no válida: solo letras, espacios y guiones
+
+Respuesta completa guardada en data/processed/respuesta_cliente.json

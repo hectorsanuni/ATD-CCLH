@@ -1,16 +1,20 @@
-"""ConcertFinder: punto de entrada único del proyecto (ATD, UPV 2026/27).
+"""ConcertFinder: el flujo completo del proyecto (ATD, UPV 2026/27).
 
-Uso (desde la carpeta del proyecto):   python main.py
+Desde el Proyecto IV, quien ejecuta este flujo es el SERVIDOR (servidor.py) cada vez que un
+cliente (cliente.py) le manda una petición. Ya no se pregunta nada por teclado: la ciudad y los
+filtros llegan como parámetros de la petición.
 
-El usuario elige la ciudad y el programa ejecuta en orden:
+ejecutar(ciudad, filtros) hace en orden:
   FASE 1 · Adquisición
     1. Conciertos.club       (web scraping)  -> conciertos de salas pequeñas
     2. Ticketmaster          (API REST)      -> conciertos grandes
     3. Last.fm + MusicBrainz (APIs REST)     -> datos de los artistas de 1 y 2
   FASE 2 · Limpieza y normalización
     4. Unir las dos fuentes en una tabla con el mismo formato
-    5. Filtros que el usuario elige aplicar (pasados, otros municipios, VIP, repetidos en cada fuente y entre fuentes)
+    5. Aplicar los filtros pedidos (pasados, otros municipios, VIP, repetidos en cada fuente y entre fuentes)
     6. Guardar en data/processed/
+
+Para probar el flujo sin sockets:   python main.py   (Valencia con todos los filtros)
 """
 # INICIO BLOQUE GENERADO CON IA (Claude Opus 5.5, Anthropic) — revisado por el grupo
 import os
@@ -33,13 +37,13 @@ def cargar_env():
                 os.environ[clave] = valor
 
 
-def main():
-    # La consola de Windows no usa UTF-8: así las tildes salen bien también al guardar la salida en un fichero
-    sys.stdout.reconfigure(encoding="utf-8")
-    cargar_env()
+def ejecutar(ciudad, filtros):
+    """Ejecuta las fases 1 y 2 para una ciudad.
 
-    ciudad = input("¿De qué ciudad quieres los conciertos? (Enter = Valencia): ").strip() or "Valencia"
-
+    filtros: lista con los nombres cortos de limpiar.FILTROS que hay que aplicar,
+             por ejemplo ["pasados", "municipios", "vip", "repetidos", "entre_fuentes"].
+    Devuelve (tabla limpia, informe de los filtros).
+    """
     print(f"\n===== FASE 1: ADQUISICIÓN ({ciudad}) =====")
     eventos_cc = conciertosclub.obtener(ciudad)
     eventos_tm = ticketmaster.obtener(ciudad)
@@ -55,11 +59,10 @@ def main():
     df = limpiar.unir(eventos_cc, eventos_tm, info_artistas)
     print(f"Tabla unida: {len(df)} conciertos")
 
-    # El usuario elige qué filtros aplicar
+    # Los filtros se aplican siempre en el orden de limpiar.FILTROS, aunque el cliente los mande en otro
     elegidos = []
-    for descripcion, filtro in limpiar.FILTROS:
-        respuesta = input(f"¿{descripcion}? (s/n, Enter = s): ").strip().lower()
-        if respuesta in ("", "s"):
+    for nombre, (descripcion, filtro) in limpiar.FILTROS.items():
+        if nombre in filtros:
             elegidos.append((descripcion, filtro))
 
     df, informe = limpiar.aplicar_filtros(df, elegidos, ciudad)
@@ -70,8 +73,12 @@ def main():
     print(f"\nResultado: {len(df)} conciertos · con precio: {df['precio_min'].notna().sum()}"
           f" · con tags de Last.fm: {df['tags_lastfm'].notna().sum()}")
     limpiar.guardar(df, informe)
+    return df, informe
 
 
 if __name__ == "__main__":
-    main()
+    # La consola de Windows no usa UTF-8: así las tildes salen bien también al guardar la salida en un fichero
+    sys.stdout.reconfigure(encoding="utf-8")
+    cargar_env()
+    ejecutar("Valencia", list(limpiar.FILTROS))
 # FIN BLOQUE GENERADO CON IA

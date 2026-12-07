@@ -1,0 +1,57 @@
+=== ConcertFinder: búsqueda de conciertos ===
+Servidor (Enter = localhost, o la IP del ordenador del servidor): 
+Ciudad (Enter = Valencia): 
+
+Filtros de limpieza:
+  ¿Quitar conciertos ya pasados? (s/n, Enter = s): 
+  ¿Quitar conciertos de otros municipios? (s/n, Enter = s): 
+  ¿Quitar entradas VIP de Ticketmaster? (s/n, Enter = s): 
+  ¿Quitar repetidos dentro de cada fuente? (s/n, Enter = s): 
+  ¿Quitar los de Ticketmaster que ya están en Conciertos.club? (s/n, Enter = s): 
+
+Búsqueda (Enter para no filtrar por ese campo):
+  Género, en los tags de Last.fm (ej. rock, indie, jazz): 
+  Precio máximo en € (ej. 20): 
+  Día o mes (ej. 2026-12-12 o 2026-12): 
+  Artista (ej. melendi): 
+
+Enviando a localhost:10000 -> {"ciudad": "Valencia", "filtros": ["pasados", "municipios", "vip", "repetidos", "entre_fuentes"]}
+Esperando la respuesta (el servidor descarga y limpia los datos: puede tardar un par de minutos)...
+
+Filtros de limpieza aplicados en el servidor (filas antes -> después):
+  Quitar conciertos ya pasados                                  206 ->  206
+  Quitar conciertos de otros municipios                         206 ->  192
+  Quitar entradas VIP de Ticketmaster                           192 ->  189
+  Quitar repetidos dentro de cada fuente                        189 ->  186
+  Quitar los de Ticketmaster que ya están en Conciertos.club    186 ->  178
+
+178 conciertos limpios en Valencia; 178 cumplen la búsqueda:
+
+  2026-12-07 21:00 | Bunbury                      | Roig Arena             | 60-88 €     | rock, Rock en Espanol
+  2026-12-08 21:00 | LITTLE BARRIE                | 16 Toneladas           | 17.6-20 €   | british, indie
+  2026-12-08 21:00 | Jay Wheeler                  | Roig Arena             | sin precio  | latin, puerto rico
+  2026-12-09 20:30 | NICK MITCHELL MAIATO         | Loco Club              | 20 €        | 
+  2026-12-09 21:30 | Mamas Gun                    | 16 Toneladas           | 23-27 €     | funk, soul
+  2026-12-09 23:00 | Jam Black                    | Black Note Club        | 5 €         | 
+  2026-12-10 20:00 | Jam Session Hot Jazz         | Black Note Club        | 5 €         | 
+  2026-12-10 20:30 | Claim                        | Peter Rock Club        | 20 €        | hardcore, hardcore punk
+  2026-12-10 21:00 | Alex Ubago                   | Roig Arena             | 35.2 €      | spanish, pop
+  2026-12-10 21:00 | Kitai                        | 16 Toneladas           | sin precio  | rock, indie pop
+  2026-12-11 21:00 | Hens                         | Roig Arena             | 27 €        | spanish, pop rock
+  2026-12-11 21:00 | Andrés Koi                   | Sala Jerusalem         | 25 €        | 
+  2026-12-11 21:00 | BIG DUCKTAIL'S PARTY WEEKEND | 16 Toneladas           | 57.5 €      | 
+  2026-12-11 21:00 | Love of lesbian              | Roig Arena             | sin precio  | indie, spanish indie pop
+  2026-12-11 22:30 | LOS TENSOS                   | Loco Club              | 10-14 €     | 
+  2026-12-12 12:00 | La Habitación Roja           | La Pérgola de La Marin | 19.8 €      | spanish indie pop, indie
+  2026-12-12 18:30 | Candlelight                  | Roig Arena Sala Audito | 22 €        | 
+  2026-12-12 20:30 | Candlelight                  | Roig Arena Sala Audito | 23 €        | 
+  2026-12-12 21:00 | Melendi                      | Roig Arena             | sin precio  | spanish, pop
+  2026-12-12 21:00 | BIG DUCKTAIL'S PARTY WEEKEND | 16 Toneladas           | 57.5 €      | 
+  2026-12-12 21:00 | Sofía Ellar                  | Roig Arena Sala Audito | 31 €        | 
+  2026-12-12 21:00 | Cariño                       | Sala Moon Valencia     | sin precio  | tontipop, pop
+  2026-12-12 21:30 | La Corredera                 | Sala Jerusalem         | 19.95 €     | 
+  2026-12-12 22:30 | MUJER FATAL                  | Loco Club              | 12-15 €     | Grunge, psychedelic
+  2026-12-12 23:00 | SOOL FUNKY MODE              | Black Note Club        | 12-15 €     | 
+  ... y 153 más
+
+Respuesta completa guardada en data/processed/respuesta_cliente.json
