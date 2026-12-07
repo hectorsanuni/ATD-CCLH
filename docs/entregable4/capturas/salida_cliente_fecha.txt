@@ -1,0 +1,24 @@
+Enviando a localhost:10000 -> {"ciudad": "Valencia", "filtros": ["pasados", "municipios", "vip", "repetidos", "entre_fuentes"], "fecha": "2026-12-12"}
+Esperando la respuesta (el servidor descarga y limpia los datos: puede tardar un par de minutos)...
+
+Filtros de limpieza aplicados en el servidor (filas antes -> después):
+  Quitar conciertos ya pasados                                  206 ->  206
+  Quitar conciertos de otros municipios                         206 ->  192
+  Quitar entradas VIP de Ticketmaster                           192 ->  189
+  Quitar repetidos dentro de cada fuente                        189 ->  186
+  Quitar los de Ticketmaster que ya están en Conciertos.club    186 ->  178
+
+178 conciertos limpios en Valencia; 10 cumplen la búsqueda:
+
+  2026-12-12 12:00 | La Habitación Roja           | La Pérgola de La Marin | 19.8 €      | spanish indie pop, indie
+  2026-12-12 18:30 | Candlelight                  | Roig Arena Sala Audito | 22 €        | 
+  2026-12-12 20:30 | Candlelight                  | Roig Arena Sala Audito | 23 €        | 
+  2026-12-12 21:00 | Melendi                      | Roig Arena             | sin precio  | spanish, pop
+  2026-12-12 21:00 | BIG DUCKTAIL'S PARTY WEEKEND | 16 Toneladas           | 57.5 €      | 
+  2026-12-12 21:00 | Sofía Ellar                  | Roig Arena Sala Audito | 31 €        | 
+  2026-12-12 21:00 | Cariño                       | Sala Moon Valencia     | sin precio  | tontipop, pop
+  2026-12-12 21:30 | La Corredera                 | Sala Jerusalem         | 19.95 €     | 
+  2026-12-12 22:30 | MUJER FATAL                  | Loco Club              | 12-15 €     | Grunge, psychedelic
+  2026-12-12 23:00 | SOOL FUNKY MODE              | Black Note Club        | 12-15 €     | 
+
+Respuesta completa guardada en data/processed/respuesta_cliente.json

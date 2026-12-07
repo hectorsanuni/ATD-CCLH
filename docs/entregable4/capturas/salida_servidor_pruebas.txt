@@ -1,0 +1,102 @@
+Servidor ConcertFinder escuchando en el puerto 10000 (Ctrl+C para pararlo)
+
+>>> Petición de 127.0.0.1:51405: {"ciudad": "Valencia", "filtros": ["pasados", "municipios", "vip", "repetidos", "entre_fuentes"], "precio_max": 20.0, "genero": "rock"}
+
+===== FASE 1: ADQUISICIÓN (Valencia) =====
+Conciertos.club: 176 eventos
+Ticketmaster: 30 eventos
+Last.fm + MusicBrainz: 147 artistas (0 consultados ahora, 16 fallos, el resto ya estaban en la caché)
+
+===== FASE 2: LIMPIEZA =====
+Tabla unida: 206 conciertos
+
+Filtros aplicados (filas antes -> después):
+  Quitar conciertos ya pasados                                  206 ->  206
+  Quitar conciertos de otros municipios                         206 ->  192
+  Quitar entradas VIP de Ticketmaster                           192 ->  189
+  Quitar repetidos dentro de cada fuente                        189 ->  186
+  Quitar los de Ticketmaster que ya están en Conciertos.club    186 ->  178
+
+Resultado: 178 conciertos · con precio: 135 · con tags de Last.fm: 84
+Guardado en data/processed/eventos_limpios.csv y data/processed/informe_filtros.csv
+<<< Respuesta enviada a 127.0.0.1: 8 conciertos
+
+>>> Petición de 127.0.0.1:51424: {"ciudad": "Valencia", "filtros": ["pasados", "festivos"]}
+<<< Respuesta enviada a 127.0.0.1: ERROR · Filtros desconocidos: ['festivos']. Los posibles son: ['pasados', 'municipios', 'vip', 'repetidos', 'entre_fuentes']
+
+>>> Petición de 127.0.0.1:51425: hola esto no es json
+<<< Respuesta enviada a 127.0.0.1: ERROR · El servidor no ha podido atender la petición (JSONDecodeError)
+
+>>> Petición de 127.0.0.1:51426: {"ciudad": "Valencia", "filtros": [], "fecha": "2026-12-12"}
+
+===== FASE 1: ADQUISICIÓN (Valencia) =====
+Conciertos.club: 176 eventos
+Ticketmaster: 30 eventos
+Last.fm + MusicBrainz: 147 artistas (0 consultados ahora, 16 fallos, el resto ya estaban en la caché)
+
+===== FASE 2: LIMPIEZA =====
+Tabla unida: 206 conciertos
+
+Filtros aplicados (filas antes -> después):
+
+Resultado: 206 conciertos · con precio: 149 · con tags de Last.fm: 100
+Guardado en data/processed/eventos_limpios.csv y data/processed/informe_filtros.csv
+<<< Respuesta enviada a 127.0.0.1: 12 conciertos
+
+>>> Petición de 127.0.0.1:51445: {"ciudad": "Valencia", "filtros": ["pasados", "municipios", "vip", "repetidos", "entre_fuentes"], "fecha": "2026-12-12"}
+
+===== FASE 1: ADQUISICIÓN (Valencia) =====
+Conciertos.club: 176 eventos
+Ticketmaster: 30 eventos
+Last.fm + MusicBrainz: 147 artistas (0 consultados ahora, 16 fallos, el resto ya estaban en la caché)
+
+===== FASE 2: LIMPIEZA =====
+Tabla unida: 206 conciertos
+
+Filtros aplicados (filas antes -> después):
+  Quitar conciertos ya pasados                                  206 ->  206
+  Quitar conciertos de otros municipios                         206 ->  192
+  Quitar entradas VIP de Ticketmaster                           192 ->  189
+  Quitar repetidos dentro de cada fuente                        189 ->  186
+  Quitar los de Ticketmaster que ya están en Conciertos.club    186 ->  178
+
+Resultado: 178 conciertos · con precio: 135 · con tags de Last.fm: 84
+Guardado en data/processed/eventos_limpios.csv y data/processed/informe_filtros.csv
+<<< Respuesta enviada a 127.0.0.1: 10 conciertos
+
+>>> Petición de 127.0.0.1:51466: {"ciudad": "Valencia", "filtros": [], "fecha": "2026-12-12"}
+
+===== FASE 1: ADQUISICIÓN (Valencia) =====
+Conciertos.club: 176 eventos
+Ticketmaster: 30 eventos
+Last.fm + MusicBrainz: 147 artistas (0 consultados ahora, 16 fallos, el resto ya estaban en la caché)
+
+===== FASE 2: LIMPIEZA =====
+Tabla unida: 206 conciertos
+
+Filtros aplicados (filas antes -> después):
+
+Resultado: 206 conciertos · con precio: 149 · con tags de Last.fm: 100
+Guardado en data/processed/eventos_limpios.csv y data/processed/informe_filtros.csv
+<<< Respuesta enviada a 127.0.0.1: 12 conciertos
+
+>>> Petición de 127.0.0.1:51506: {"ciudad": "Valencia", "filtros": ["pasados", "municipios", "vip", "repetidos", "entre_fuentes"]}
+
+===== FASE 1: ADQUISICIÓN (Valencia) =====
+Conciertos.club: 176 eventos
+Ticketmaster: 30 eventos
+Last.fm + MusicBrainz: 147 artistas (0 consultados ahora, 16 fallos, el resto ya estaban en la caché)
+
+===== FASE 2: LIMPIEZA =====
+Tabla unida: 206 conciertos
+
+Filtros aplicados (filas antes -> después):
+  Quitar conciertos ya pasados                                  206 ->  206
+  Quitar conciertos de otros municipios                         206 ->  192
+  Quitar entradas VIP de Ticketmaster                           192 ->  189
+  Quitar repetidos dentro de cada fuente                        189 ->  186
+  Quitar los de Ticketmaster que ya están en Conciertos.club    186 ->  178
+
+Resultado: 178 conciertos · con precio: 135 · con tags de Last.fm: 84
+Guardado en data/processed/eventos_limpios.csv y data/processed/informe_filtros.csv
+<<< Respuesta enviada a 127.0.0.1: 178 conciertos

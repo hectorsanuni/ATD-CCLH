@@ -1,0 +1,5 @@
+Enviando a localhost:10000 -> {"ciudad": "Valencia", "filtros": ["pasados", "festivos"]}
+Esperando la respuesta (el servidor descarga y limpia los datos: puede tardar un par de minutos)...
+El servidor ha respondido con un error: Filtros desconocidos: ['festivos']. Los posibles son: ['pasados', 'municipios', 'vip', 'repetidos', 'entre_fuentes']
+
+Respuesta completa guardada en data/processed/respuesta_cliente.json

@@ -1,0 +1,3 @@
+Enviando a localhost:10000 -> {"ciudad": "Valencia", "filtros": ["pasados", "municipios", "vip", "repetidos", "entre_fuentes"], "genero": "rock"}
+Esperando la respuesta (el servidor descarga y limpia los datos: puede tardar un par de minutos)...
+No hay ningún servidor escuchando en localhost:10000. Lanza antes: python servidor.py
