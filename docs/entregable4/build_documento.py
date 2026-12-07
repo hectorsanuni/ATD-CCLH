@@ -191,13 +191,13 @@ B(" se queda con los conciertos que cumplen la búsqueda y se los manda al clien
 
 # ------------------------------------------------------------------ 3. Sockets
 H1("3. Comunicación con sockets")
-P("Usamos sockets TCP, como en la práctica L8. Elegimos TCP y no UDP (L7) porque la respuesta con todos los conciertos "
+P("Usamos sockets TCP. Elegimos TCP y no UDP porque la respuesta con todos los conciertos "
   "ocupa decenas de KB: con UDP habría que partirla y controlar a mano los trozos perdidos o desordenados, mientras que "
   "TCP los entrega todos y en orden. Cada petición usa su propia conexión: el cliente se conecta, manda la petición, "
   "recibe la respuesta y la conexión se cierra.")
 
 H2("3.1. Protocolo de mensajes")
-P("Va un mensaje JSON en cada sentido, en UTF-8. Usamos JSON (visto en la L4) porque los parámetros son opcionales y "
+P("Va un mensaje JSON en cada sentido, en UTF-8. Usamos JSON porque los parámetros son opcionales y "
   "uno de ellos es una lista. La tabla 3 muestra los campos de la petición:")
 tabla(["Campo", "Si no se manda", "Para qué sirve"],
       [["ciudad", "Valencia", "Ciudad que se descarga de Conciertos.club y Ticketmaster"],
@@ -216,7 +216,7 @@ codigo('{"ciudad": "Valencia", "filtros": ["pasados", "municipios", "vip", "repe
 P("Si algo va mal, el servidor contesta {\"estado\": \"ERROR\", \"mensaje\": \"...\"} y el cliente enseña el mensaje.")
 
 H2("3.2. Servidor y cliente")
-P("El servidor sigue la estructura del servidor TCP de la L8: crea el socket, lo enlaza al puerto 10000, escucha y "
+P("El servidor crea el socket, lo enlaza al puerto 10000, escucha y "
   "atiende las peticiones en un bucle. Este es su bucle principal, algo simplificado:")
 codigo('''socket_servidor = socket(AF_INET, SOCK_STREAM)
 socket_servidor.bind(('', PUERTO))          # PUERTO = 10000
@@ -234,7 +234,7 @@ P("La función responder() es la que une los sockets con el resto del proyecto: 
   "que es el flujo de las entregas anteriores, y después buscar() se queda con los conciertos que cumplen la búsqueda. "
   "Si una petición falla, el servidor contesta con un error y sigue funcionando; solo manda el tipo de error, porque el "
   "texto completo de requests incluye la url con la clave de la API.")
-P("El cliente pregunta con input(), como el cliente de la L7: servidor, ciudad, los cinco filtros uno a uno (s/n) y "
+P("El cliente pregunta con input(): servidor, ciudad, los cinco filtros uno a uno (s/n) y "
   "los cuatro campos de búsqueda. Con Enter se deja el valor por defecto. Las respuestas no se usan en el cliente: van "
   "en la petición. Como la respuesta no cabe en un solo recv(4096), el cliente lee en un bucle hasta que el servidor "
   "cierra la conexión (recv() devuelve b''):")
@@ -292,28 +292,21 @@ H1("5. Fases anteriores, decisiones y estado")
 P(f"Las fases 1 y 2 están explicadas en el Entregable III y no han cambiado: solo ahora reciben la ciudad y los filtros "
   f"como parámetros. Los cinco filtros dejan {N_UNIDA} conciertos en {N_FINAL}; {N_PRECIO} ({pct(N_PRECIO, N_FINAL)}) "
   f"tienen precio y {N_TAGS} ({pct(N_TAGS, N_FINAL)}) tienen tags de Last.fm, que son los que se pueden buscar por género.")
-B(" el plan tenía una fase con SQLite, pero no se ha visto en clase y con unos 200 conciertos la tabla de pandas es "
-  "suficiente. Tampoco usamos Flask: la entrega pide sockets.", "Sin base de datos ni Flask:")
 B(" el servidor ejecuta el flujo entero en cada petición, así que los datos están siempre al día, y atiende las "
-  "peticiones de una en una, como el de la práctica.", "Una petición cada vez:")
+  "peticiones de una en una.", "Una petición cada vez:")
 B(" Last.fm ha empezado a responder a nuestra clave con el error 33 («Pro Required»). El proyecto sigue funcionando con "
   f"la caché de artistas ({N_CACHE} guardados); los artistas nuevos (hoy, {N_FALLOS}) se quedan sin datos.", "Last.fm:")
 B(" atender varios clientes a la vez con hilos y no repetir la descarga si los datos son recientes.", "Mejoras posibles:")
-B(" requests y BeautifulSoup (UD2, L2–L4), json (L4), pandas y re (UD3, L6), socket, input() y settimeout() "
-  "(UD5, L7, L8).", "Herramientas de clase:")
 
 # ------------------------------------------------------------------ 6. Uso de IA
 H1("6. Uso de IA")
-P("Hemos usado Claude Opus 5.5 (Anthropic), a través de Claude Code, para escribir servidor.py y cliente.py a partir "
-  "de las prácticas L7 y L8, adaptar main.py para que reciba parámetros, revisar los casos de error y preparar este "
-  "documento y las transparencias con los datos reales. El código generado está marcado entre los comentarios "
-  "# INICIO BLOQUE GENERADO CON IA y # FIN BLOQUE GENERADO CON IA, y el grupo lo ha revisado.")
+P("Hemos usado Claude Opus 5.5 (Anthropic) como apoyo durante el proyecto, tanto en el código como en la "
+  "documentación. Las partes de código en las que ha intervenido están marcadas con comentarios y el grupo las ha "
+  "revisado.")
 
 # ------------------------------------------------------------------ 7. Referencias
 H1("7. Referencias")
 for t in ["Repositorio del proyecto (público): https://github.com/hectorsanuni/ATD-CCLH",
-          "Material de ATD: prácticas L7 y L8 (programación de sockets) y tema UD5",
-          "Documentación de Python, módulo socket: https://docs.python.org/3/library/socket.html",
           "Conciertos.club (https://conciertos.club/valencia), Ticketmaster Discovery API, Last.fm API y MusicBrainz API"]:
     B(t)
 

@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<!-- INICIO BLOQUE GENERADO CON IA (Claude Opus 5.5, Anthropic) — revisado por el grupo
+     Transparencias del Proyecto IV (ConcertFinder) en HTML, hechas con la skill externa "frontend-slides"
+     (github.com/zarazhangrui/frontend-slides), estilo "entrada de concierto".
+     Abrir en el navegador. Flechas / espacio / rueda para pasar; también #3 en la URL para ir a la 3.
+     Iconos: Lucide (licencia ISC), en docs/entregable4/iconos/. -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ConcertFinder · Proyecto IV · ATD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=JetBrains+Mono:wght@400;700&family=Instrument+Sans:wght@400;600;700&display=swap">
+<style>
+/* ===========================================
+   TEMA: cambiar estas variables cambia todo el aspecto
+   =========================================== */
+:root {
+    --ink: #0b0a10;          /* fondo de sala */
+    --paper: #f4efe4;        /* papel de entrada */
+    --pink: #ff3d7f;         /* acento dominante */
+    --teal: #3fd4c4;         /* acento secundario */
+    --gold: #ffd479;         /* números en código */
+    --muted: #b9b2c6;
+    --ink-muted: #6b6478;
+    --line: rgba(255, 255, 255, 0.12);
+    --card: rgba(255, 255, 255, 0.05);
+    --font-display: 'Big Shoulders Display', sans-serif;
+    --font-body: 'Instrument Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --stage-bg: #050408;
+    --slide-bg: radial-gradient(ellipse 900px 700px at 25% 0%, #3a1450 0%, transparent 70%),
+                radial-gradient(ellipse 800px 600px at 90% 100%, #0d3b3a 0%, transparent 70%), #0b0a10;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ===========================================
+   FIXED 16:9 STAGE (viewport-base.css de la skill, completo)
+   =========================================== */
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--stage-bg, #000); }
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: var(--stage-bg, #000); }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: var(--slide-bg, #fff); }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; display: block; visibility: hidden; opacity: 0; pointer-events: none; background: var(--slide-bg, #fff); }
+.slide.active, .slide.visible { visibility: visible; opacity: 1; pointer-events: auto; z-index: 1; }
+img, video, canvas, svg { max-width: 100%; max-height: 100%; }
+.deck-controls { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 1000; }
+@media print {
+    html, body { width: 1920px; height: auto; overflow: visible; background: #fff; }
+    .deck-viewport { position: static; overflow: visible; background: #fff; }
+    .deck-stage { position: static; width: auto; height: auto; transform: none !important; background: none; }
+    .slide { position: relative; display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; width: 1920px; height: 1080px; break-after: page; page-break-after: always; }
+    .slide:last-child { break-after: auto; page-break-after: auto; }
+    .deck-controls { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+}
+
+/* ===========================================
+   IMPRESIÓN A PDF: una diapositiva por página, sin animaciones
+   =========================================== */
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .r { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .progress { display: none; }
+}
+
+/* ===========================================
+   ANIMACIONES: aparición escalonada al entrar en la diapositiva
+   =========================================== */
+.r { opacity: 0; transform: translateY(34px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+.slide.visible .r { opacity: 1; transform: none; }
+.d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; } .d3 { transition-delay: 0.3s; } .d4 { transition-delay: 0.4s; }
+
+/* ===========================================
+   ESTRUCTURA COMÚN DE LAS DIAPOSITIVAS
+   =========================================== */
+.slide { color: var(--paper); font-family: var(--font-body); padding: 84px 110px; }
+.slide.alt { --slide-bg: radial-gradient(ellipse 900px 700px at 80% 0%, #3a1450 0%, transparent 70%),
+                         radial-gradient(ellipse 800px 600px at 5% 100%, #0d3b3a 0%, transparent 70%), #0b0a10; }
+.kick { font-family: var(--font-mono); font-weight: 700; font-size: 24px; letter-spacing: 0.2em; color: var(--pink); text-transform: uppercase; }
+h2 { font-family: var(--font-display); font-weight: 900; font-size: 80px; line-height: 0.95; text-transform: uppercase; margin-top: 14px; letter-spacing: 0.01em; }
+h2 em { font-style: normal; color: var(--pink); }
+.body { position: absolute; left: 110px; right: 110px; top: 300px; bottom: 110px; }
+.foot { position: absolute; left: 110px; right: 110px; bottom: 44px; display: flex; justify-content: space-between;
+        font-family: var(--font-mono); font-size: 18px; letter-spacing: 0.15em; color: var(--muted); }
+.label { font-family: var(--font-mono); font-size: 20px; letter-spacing: 0.18em; font-weight: 700; text-transform: uppercase; }
+.muted { color: var(--muted); }
+.mono { font-family: var(--font-mono); }
+.pink { color: var(--pink); } .teal { color: var(--teal); }
+
+/* Tarjeta oscura */
+.dk { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 34px 38px; }
+/* Tarjeta "entrada": papel con muescas a los lados (el motivo de todo el deck) */
+.tk { background: var(--paper); color: var(--ink); border-radius: 22px; padding: 34px 40px;
+      -webkit-mask: radial-gradient(circle 18px at 0 50%, transparent 97%, #000) left / 51% 100% no-repeat,
+                    radial-gradient(circle 18px at 100% 50%, transparent 97%, #000) right / 51% 100% no-repeat;
+              mask: radial-gradient(circle 18px at 0 50%, transparent 97%, #000) left / 51% 100% no-repeat,
+                    radial-gradient(circle 18px at 100% 50%, transparent 97%, #000) right / 51% 100% no-repeat; }
+.tk.pinkbg { background: var(--pink); }
+/* Icono blanco en un círculo de color */
+.ic { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: var(--pink); flex: none; }
+.ic img { width: 46px; height: 46px; }
+.ic.teal { background: var(--teal); } .ic.ink { background: var(--ink); } .ic.soft { background: rgba(255,255,255,0.1); }
+.ic.sm { width: 64px; height: 64px; } .ic.sm img { width: 34px; height: 34px; }
+.n { width: 58px; height: 58px; border-radius: 50%; background: var(--pink); color: var(--ink); display: grid; place-items: center;
+     font-family: var(--font-display); font-weight: 900; font-size: 34px; flex: none; }
+.chip { display: inline-block; font-family: var(--font-mono); font-size: 18px; font-weight: 700; letter-spacing: 0.08em;
+        padding: 6px 14px; border-radius: 99px; border: 2px solid currentColor; }
+.arrow { font-family: var(--font-display); font-weight: 900; color: var(--pink); font-size: 90px; line-height: 1; }
+
+/* Terminal */
+.term { background: #07060b; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.term .bar { display: flex; align-items: center; gap: 12px; padding: 16px 22px; border-bottom: 1px solid var(--line);
+             font-family: var(--font-mono); font-size: 18px; color: var(--muted); }
+.term .bar i { width: 15px; height: 15px; border-radius: 50%; display: inline-block; }
+.term pre { font-family: var(--font-mono); font-size: 24px; line-height: 1.45; padding: 22px 28px; color: var(--paper); white-space: pre; }
+.k { color: var(--pink); } .s { color: var(--teal); } .num { color: var(--gold); } .y { color: var(--gold); }
+
+/* ===========================================
+   1 · PORTADA (la entrada)
+   =========================================== */
+.ticket { position: absolute; left: 150px; top: 190px; width: 1620px; height: 620px; display: flex; filter: drop-shadow(0 30px 60px rgba(0,0,0,.5)); }
+.ticket .main { flex: 1; background: var(--paper); color: var(--ink); border-radius: 28px 0 0 28px; padding: 60px 70px;
+    -webkit-mask: radial-gradient(circle 28px at 100% 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 28px at 100% 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+            mask: radial-gradient(circle 28px at 100% 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 28px at 100% 100%, transparent 98%, #000) bottom / 100% 51% no-repeat; }
+.ticket .stub { width: 420px; background: var(--pink); color: var(--ink); border-radius: 0 28px 28px 0; padding: 60px 50px; border-left: 6px dashed var(--ink);
+    -webkit-mask: radial-gradient(circle 28px at 0 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 28px at 0 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+            mask: radial-gradient(circle 28px at 0 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 28px at 0 100%, transparent 98%, #000) bottom / 100% 51% no-repeat; }
+.ticket .t { font-family: var(--font-display); font-weight: 900; font-size: 230px; line-height: 0.85; text-transform: uppercase; margin-top: 22px; }
+.ticket .sub { font-size: 38px; margin-top: 26px; font-weight: 600; }
+.ticket .row { display: flex; gap: 60px; margin-top: 40px; font-family: var(--font-mono); font-size: 22px; }
+.ticket .row b { display: block; font-size: 30px; }
+.ticket .big { font-family: var(--font-display); font-weight: 900; font-size: 150px; line-height: 0.9; }
+.ticket .stub p { font-family: var(--font-mono); font-size: 22px; margin-top: 16px; line-height: 1.5; }
+.barcode { margin-top: 40px; height: 90px; background: repeating-linear-gradient(90deg, var(--ink) 0 4px, transparent 4px 9px, var(--ink) 9px 11px, transparent 11px 17px); }
+.members { position: absolute; left: 150px; bottom: 120px; font-size: 28px; color: var(--muted); }
+
+/* Navegación: barra de progreso fuera del escenario */
+.progress { position: fixed; left: 0; bottom: 0; height: 4px; background: var(--pink); z-index: 1000; transition: width 0.4s var(--ease); }
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+<!-- ========== 1 · PORTADA ========== -->
+<section class="slide" aria-label="Portada">
+    <div class="ticket r">
+        <div class="main">
+            <div class="kick">Entrada · ATD · Proyecto IV</div>
+            <div class="t">ConcertFinder</div>
+            <div class="sub">Todos los conciertos de tu ciudad en una sola consulta</div>
+            <div class="row"><div>RECINTO<b>UPV · València</b></div><div>FECHA<b>07.12.2026</b></div><div>PUERTA<b>TCP :10000</b></div></div>
+        </div>
+        <div class="stub">
+            <div class="kick" style="color:var(--ink)">Conciertos</div>
+            <div class="big">178</div>
+            <p>limpios, de 4 fuentes,<br>servidos por un socket</p>
+            <div class="barcode"></div>
+        </div>
+    </div>
+    <div class="members r d2">Héctor Sánchez Gómez · Candela Aparisi Franch · Candela Bonastre Godoy · Laura Monroig Morales</div>
+</section>
+
+<!-- ========== 2 · PROBLEMA E IDEA ========== -->
+<section class="slide alt" aria-label="El problema y la idea">
+    <div class="kick r">02 · El problema y la idea</div>
+    <h2 class="r d1">Muchas webs de conciertos → <em>una consulta</em></h2>
+    <div class="body" style="display:grid;grid-template-columns:760px 140px 1fr;align-items:center">
+        <div class="dk r d2" style="height:100%">
+            <div class="label muted">Hoy: buscar web a web</div>
+            <div style="display:flex;flex-direction:column;gap:30px;margin-top:34px">
+                <div style="display:flex;gap:26px;align-items:center"><div class="ic sm soft"><img src="iconos/web.png" alt=""></div><div style="font-size:30px">Cada web con su formato: HTML, JSON…</div></div>
+                <div style="display:flex;gap:26px;align-items:center"><div class="ic sm soft"><img src="iconos/tabla.png" alt=""></div><div style="font-size:30px">Precios, fechas y ciudades escritos de formas distintas</div></div>
+                <div style="display:flex;gap:26px;align-items:center"><div class="ic sm soft"><img src="iconos/copia.png" alt=""></div><div style="font-size:30px">El mismo concierto, repetido en varias webs</div></div>
+                <div style="display:flex;gap:26px;align-items:center"><div class="ic sm soft"><img src="iconos/musica.png" alt=""></div><div style="font-size:30px">No dicen el género del artista ni lo conocido que es</div></div>
+            </div>
+        </div>
+        <div class="arrow r d3" style="text-align:center">→</div>
+        <div style="display:flex;flex-direction:column;gap:26px">
+            <div class="tk r d2" style="display:flex;gap:30px;align-items:center"><div class="ic teal"><img src="iconos/descargar.png" alt=""></div><div><div style="font-family:var(--font-display);font-weight:900;font-size:48px;text-transform:uppercase">Adquirir</div><div style="font-size:27px">4 fuentes: scraping y APIs REST</div></div></div>
+            <div class="tk r d3" style="display:flex;gap:30px;align-items:center"><div class="ic ink"><img src="iconos/filtro.png" alt=""></div><div><div style="font-family:var(--font-display);font-weight:900;font-size:48px;text-transform:uppercase">Limpiar</div><div style="font-size:27px">Un formato común y 5 filtros opcionales</div></div></div>
+            <div class="tk pinkbg r d4" style="display:flex;gap:30px;align-items:center"><div class="ic ink"><img src="iconos/buscar.png" alt=""></div><div><div style="font-family:var(--font-display);font-weight:900;font-size:48px;text-transform:uppercase">Consultar</div><div style="font-size:27px">Cliente/servidor TCP: pides y recibes solo lo que buscas</div></div></div>
+        </div>
+    </div>
+    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>02 / 14</span></div>
+</section>
+
+<!-- ========== 3 · FUENTES ========== -->
+<section class="slide" aria-label="Fuentes de datos">
+    <div class="kick r">03 · Fuentes de datos</div>
+    <h2 class="r d1">Cuatro fuentes, <em>tres formas</em> de leerlas</h2>
+    <div class="body" style="display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:40px 1fr;gap:20px 34px">
+        <div class="label teal r" style="grid-column:span 2">Conciertos</div>
+        <div class="label pink r" style="grid-column:span 2">Datos de los artistas</div>
+        <div class="tk r d1"><div class="ic teal"><img src="iconos/web.png" alt=""></div>
+            <div style="font-family:var(--font-display);font-weight:900;font-size:50px;text-transform:uppercase;margin-top:22px">Conciertos.club</div>
+            <div class="chip" style="color:#1d8f86;margin-top:8px">WEB SCRAPING · HTML</div>
+            <div class="label" style="color:var(--ink-muted);font-size:17px;margin-top:28px">Cómo</div><div style="font-size:25px">requests + BeautifulSoup, microdatos schema.org</div>
+            <div class="label" style="color:var(--ink-muted);font-size:17px;margin-top:22px">Qué aporta</div><div style="font-size:26px;font-weight:700">Artista, fecha, sala, ciudad, estilo y precio</div></div>
+        <div class="tk r d2"><div class="ic teal"><img src="iconos/ticket.png" alt=""></div>
+            <div style="font-family:var(--font-display);font-weight:900;font-size:50px;text-transform:uppercase;margin-top:22px">Ticketmaster</div>
+            <div class="chip" style="color:#1d8f86;margin-top:8px">API REST · JSON</div>
+            <div class="label" style="color:var(--ink-muted);font-size:17px;margin-top:28px">Cómo</div><div style="font-size:25px">Discovery API, paginación y locale=*</div>
+            <div class="label" style="color:var(--ink-muted);font-size:17px;margin-top:22px">Qué aporta</div><div style="font-size:26px;font-weight:700">Conciertos con precio mínimo y máximo y género</div></div>
+        <div class="tk r d3"><div class="ic"><img src="iconos/cascos.png" alt=""></div>
+            <div style="font-family:var(--font-display);font-weight:900;font-size:50px;text-transform:uppercase;margin-top:22px">Last.fm</div>
+            <div class="chip" style="color:#d42a62;margin-top:8px">API REST · JSON</div>
+            <div class="label" style="color:var(--ink-muted);font-size:17px;margin-top:28px">Cómo</div><div style="font-size:25px">artist.getInfo, con caché</div>
+            <div class="label" style="color:var(--ink-muted);font-size:17px;margin-top:22px">Qué aporta</div><div style="font-size:26px;font-weight:700">Oyentes y tags del artista (su género)</div></div>
+        <div class="tk r d4"><div class="ic"><img src="iconos/huella.png" alt=""></div>
+            <div style="font-family:var(--font-display);font-weight:900;font-size:50px;text-transform:uppercase;margin-top:22px">MusicBrainz</div>
+            <div class="chip" style="color:#d42a62;margin-top:8px">API REST · JSON</div>
+            <div class="label" style="color:var(--ink-muted);font-size:17px;margin-top:28px">Cómo</div><div style="font-size:25px">1 petición por segundo, con caché</div>
+            <div class="label" style="color:var(--ink-muted);font-size:17px;margin-top:22px">Qué aporta</div><div style="font-size:26px;font-weight:700">MBID: un identificador único del artista</div></div>
+    </div>
+    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>03 / 14</span></div>
+</section>
+
+<!-- ========== 4 · ARQUITECTURA Y FLUJO ========== -->
+<section class="slide alt" aria-label="Arquitectura y flujo de datos">
+    <div class="kick r">04 · Arquitectura y flujo de datos</div>
+    <h2 class="r d1">El cliente pide, <em>el servidor hace el resto</em></h2>
+    <div class="body" style="display:grid;grid-template-columns:400px 230px 1fr;align-items:stretch">
+        <div class="dk r d2" style="border:2px solid var(--pink);display:flex;flex-direction:column;gap:22px">
+            <div style="display:flex;gap:20px;align-items:center"><div class="ic sm"><img src="iconos/portatil.png" alt=""></div><div class="mono" style="font-size:30px;font-weight:700">cliente.py</div></div>
+            <div style="font-size:26px">input(): ciudad, 5 filtros (s/n), género, precio, fecha y artista</div>
+            <div style="font-size:26px" class="muted">Enseña el informe y los conciertos y los guarda en un .json</div>
+        </div>
+        <svg class="r d3" viewBox="0 0 230 680" width="230" height="680" aria-hidden="true">
+            <defs>
+                <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff3d7f"/></marker>
+                <marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3fd4c4"/></marker>
+            </defs>
+            <text x="115" y="170" fill="#ff3d7f" font-family="JetBrains Mono" font-size="21" font-weight="700" text-anchor="middle">petición JSON</text>
+            <line x1="15" y1="195" x2="215" y2="195" stroke="#ff3d7f" stroke-width="5" marker-end="url(#ap)"/>
+            <text x="115" y="335" fill="#b9b2c6" font-family="JetBrains Mono" font-size="21" text-anchor="middle">TCP</text>
+            <text x="115" y="365" fill="#b9b2c6" font-family="JetBrains Mono" font-size="21" text-anchor="middle">puerto 10000</text>
+            <line x1="215" y1="500" x2="15" y2="500" stroke="#3fd4c4" stroke-width="5" marker-end="url(#at)"/>
+            <text x="115" y="545" fill="#3fd4c4" font-family="JetBrains Mono" font-size="21" font-weight="700" text-anchor="middle">respuesta JSON</text>
+        </svg>
+        <div class="dk r d2" style="border:2px solid var(--teal);display:flex;flex-direction:column;gap:26px">
+            <div style="display:flex;gap:20px;align-items:center;justify-content:space-between">
+                <div style="display:flex;gap:20px;align-items:center"><div class="ic sm teal"><img src="iconos/servidor.png" alt=""></div><div class="mono" style="font-size:30px;font-weight:700">servidor.py</div></div>
+                <div class="mono teal" style="font-size:22px">main.ejecutar(ciudad, filtros)</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr 40px 1fr;align-items:stretch;flex:1">
+                <div class="tk" style="padding:26px 24px"><div style="font-family:var(--font-display);font-weight:900;font-size:36px;text-transform:uppercase">responder()</div><div style="font-size:22px;margin-top:10px">lee la ciudad y los filtros y los valida</div></div>
+                <div class="pink" style="font-size:40px;font-weight:700;align-self:center;text-align:center">›</div>
+                <div class="tk" style="padding:26px 24px"><div style="font-family:var(--font-display);font-weight:900;font-size:36px;text-transform:uppercase">Fase 1<br>Adquisición</div><div style="font-size:22px;margin-top:10px">Conciertos.club, Ticketmaster, Last.fm + MusicBrainz</div></div>
+                <div class="pink" style="font-size:40px;font-weight:700;align-self:center;text-align:center">›</div>
+                <div class="tk" style="padding:26px 24px"><div style="font-family:var(--font-display);font-weight:900;font-size:36px;text-transform:uppercase">Fase 2<br>Limpieza</div><div style="font-size:22px;margin-top:10px">una tabla común y los filtros pedidos</div></div>
+                <div class="pink" style="font-size:40px;font-weight:700;align-self:center;text-align:center">›</div>
+                <div class="tk pinkbg" style="padding:26px 24px"><div style="font-family:var(--font-display);font-weight:900;font-size:36px;text-transform:uppercase">buscar()</div><div style="font-size:22px;margin-top:10px">género, precio máximo, fecha y artista</div></div>
+            </div>
+            <div style="display:flex;gap:40px;font-size:22px" class="muted">
+                <span>las claves de API nunca salen del servidor</span><span>caché de artistas en data/raw · CSV limpio en data/processed</span>
+            </div>
+        </div>
+    </div>
+    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>04 / 14</span></div>
+</section>
+
+<!-- ========== 5 · FASE 1 ========== -->
+<section class="slide" aria-label="Fase 1: adquisición">
+    <div class="kick r">05 · Fase 1 · Adquisición</div>
+    <h2 class="r d1"><em>206</em> conciertos y <em>147</em> artistas</h2>
+    <div class="body" style="display:flex;flex-direction:column;gap:34px">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:34px">
+            <div class="tk r d1"><div style="font-family:var(--font-display);font-weight:900;font-size:150px;line-height:.9;color:#1d8f86">176</div><div style="font-size:30px;font-weight:700">eventos de Conciertos.club</div><div style="font-size:24px;color:var(--ink-muted)">web scraping</div></div>
+            <div class="tk r d2"><div style="font-family:var(--font-display);font-weight:900;font-size:150px;line-height:.9;color:#1d8f86">30</div><div style="font-size:30px;font-weight:700">eventos de Ticketmaster</div><div style="font-size:24px;color:var(--ink-muted)">API REST</div></div>
+            <div class="tk pinkbg r d3"><div style="font-family:var(--font-display);font-weight:900;font-size:150px;line-height:.9">147</div><div style="font-size:30px;font-weight:700">artistas enriquecidos</div><div style="font-size:24px">Last.fm + MusicBrainz, con caché</div></div>
+        </div>
+        <div class="label pink r d3">Tres problemas que resolvimos</div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="dk r d3" style="display:grid;grid-template-columns:58px 620px 60px 1fr;gap:26px;align-items:center;padding:18px 30px"><div class="n">1</div><b style="font-size:28px">La web no tiene API</b><span class="pink" style="font-size:36px">→</span><span class="muted" style="font-size:26px">Leemos los microdatos schema.org del HTML (itemprop)</span></div>
+            <div class="dk r d4" style="display:grid;grid-template-columns:58px 620px 60px 1fr;gap:26px;align-items:center;padding:18px 30px"><div class="n">2</div><b style="font-size:28px">Ticketmaster solo daba 11 de 30</b><span class="pink" style="font-size:36px">→</span><span class="muted" style="font-size:26px">Sin locale=* solo salen los eventos publicados en inglés</span></div>
+            <div class="dk r d4" style="display:grid;grid-template-columns:58px 620px 60px 1fr;gap:26px;align-items:center;padding:18px 30px"><div class="n">3</div><b style="font-size:28px">MusicBrainz: 1 petición/s y errores 503</b><span class="pink" style="font-size:36px">→</span><span class="muted" style="font-size:26px">Pausa de 1,1 s, reintento y caché: de ~15 min a ~13 s</span></div>
+        </div>
+    </div>
+    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>05 / 14</span></div>
+</section>
+
+<!-- ========== 6 · FASE 2 ========== -->
+<section class="slide alt" aria-label="Fase 2: limpieza">
+    <div class="kick r">06 · Fase 2 · Limpieza</div>
+    <h2 class="r d1">Una tabla común y 5 filtros: <em>de 206 a 178</em></h2>
+    <div class="body" style="display:grid;grid-template-columns:420px 1fr;grid-template-rows:1fr auto;gap:34px">
+        <div class="tk pinkbg r d1" style="text-align:center;display:flex;flex-direction:column;justify-content:center">
+            <div style="font-family:var(--font-display);font-weight:900;font-size:100px;line-height:.9;opacity:.6">206</div>
+            <div style="font-size:50px;line-height:1">↓</div>
+            <div style="font-family:var(--font-display);font-weight:900;font-size:170px;line-height:.9">178</div>
+            <div style="font-size:28px;font-weight:700">conciertos limpios</div>
+        </div>
+        <div class="dk r d2">
+            <div class="label muted">Conciertos que quita cada filtro</div>
+            <div style="display:grid;grid-template-columns:380px 1fr;gap:18px 26px;align-items:center;margin-top:26px;font-size:26px">
+                <span>Ya pasados</span><div style="display:flex;align-items:center;gap:14px"><div style="width:6px;height:34px;background:var(--pink);border-radius:4px"></div><b>0</b></div>
+                <span>Otros municipios</span><div style="display:flex;align-items:center;gap:14px"><div style="width:700px;height:34px;background:var(--pink);border-radius:6px"></div><b>14</b></div>
+                <span>Entradas VIP</span><div style="display:flex;align-items:center;gap:14px"><div style="width:150px;height:34px;background:var(--pink);border-radius:6px"></div><b>3</b></div>
+                <span>Repetidos en una fuente</span><div style="display:flex;align-items:center;gap:14px"><div style="width:150px;height:34px;background:var(--pink);border-radius:6px"></div><b>3</b></div>
+                <span>Repetidos entre fuentes</span><div style="display:flex;align-items:center;gap:14px"><div style="width:400px;height:34px;background:var(--pink);border-radius:6px"></div><b>8</b></div>
+            </div>
+        </div>
+        <div style="grid-column:span 2;display:grid;grid-template-columns:repeat(3,1fr);gap:34px">
+            <div class="dk r d3" style="display:flex;gap:24px;align-items:center;padding:24px 30px"><div class="ic sm teal"><img src="iconos/euro.png" alt=""></div><div><div class="label teal" style="font-size:18px">Precio</div><div class="mono muted" style="font-size:22px">'18/23€'</div><div style="font-size:32px;font-weight:700">→ 18 – 23 €</div></div></div>
+            <div class="dk r d3" style="display:flex;gap:24px;align-items:center;padding:24px 30px"><div class="ic sm teal"><img src="iconos/calendario.png" alt=""></div><div><div class="label teal" style="font-size:18px">Fecha (POSIX en la url)</div><div class="mono muted" style="font-size:20px">…/melendi/1797192000</div><div style="font-size:32px;font-weight:700">→ 2026-12-13 · 21:00</div></div></div>
+            <div class="dk r d4" style="display:flex;gap:24px;align-items:center;padding:24px 30px"><div class="ic sm teal"><img src="iconos/mapa.png" alt=""></div><div><div class="label teal" style="font-size:18px">Ciudad</div><div class="mono muted" style="font-size:22px">'Gandía, Valencia'</div><div style="font-size:32px;font-weight:700">→ Gandía</div></div></div>
+        </div>
+    </div>
+    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>06 / 14</span></div>
+</section>
+
+<!-- ========== 7 · CLIENTE/SERVIDOR ========== -->
+<section class="slide" aria-label="Cliente/servidor">
+    <div class="kick r">07 · Novedad del Proyecto IV</div>
+    <h2 class="r d1">Las preguntas <em>viajan al servidor</em></h2>
+    <div class="body" style="display:grid;grid-template-columns:1fr 140px 1fr;grid-template-rows:1fr auto;gap:34px 0">
+        <div class="dk r d1" style="opacity:.85">
+            <div style="font-family:var(--font-display);font-weight:900;font-size:50px;text-transform:uppercase" class="muted">Antes · Proyecto III</div>
+            <div class="mono muted" style="font-size:24px;margin-top:10px">$ python main.py</div>
+            <div class="muted" style="font-size:28px;line-height:1.55;margin-top:18px">¿Ciudad? Valencia<br>¿Quitar pasados? (s/n)<br>… una pregunta por filtro<br>y todo pasaba en el mismo programa</div>
+        </div>
+        <div class="arrow r d2" style="align-self:center;text-align:center">→</div>
+        <div class="tk r d2">
+            <div style="font-family:var(--font-display);font-weight:900;font-size:50px;text-transform:uppercase">Ahora · Proyecto IV</div>
+            <div class="mono" style="font-size:24px;margin-top:10px;color:#d42a62">$ python cliente.py</div>
+            <div style="font-size:28px;line-height:1.45;margin-top:18px">Pregunta con input() y muestra la respuesta<br><br>Las respuestas viajan en una petición JSON por TCP (puerto 10000)<br><br>El servidor responde solo lo que se ha pedido</div>
+        </div>
+        <div class="dk r d3" style="grid-column:span 3;display:grid;grid-template-columns:84px 420px 58px 1fr 58px 1fr;gap:26px;align-items:center">
+            <div class="ic"><img src="iconos/cable.png" alt=""></div>
+            <div><div style="font-family:var(--font-display);font-weight:900;font-size:44px;text-transform:uppercase">¿Por qué TCP?</div><div class="muted" style="font-size:22px">con UDP habría que partir la respuesta</div></div>
+            <div class="n">1</div><div style="font-size:26px">Entrega fiable y en orden: no se pierde ni se desordena ningún trozo</div>
+            <div class="n">2</div><div style="font-size:26px">La respuesta ocupa decenas de KB: no cabe en un datagrama de 2048 bytes</div>
+        </div>
+    </div>
+    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>07 / 14</span></div>
+</section>
+
+<!-- ========== 8 · PROTOCOLO ========== -->
+<section class="slide alt" aria-label="Protocolo de mensajes">
+    <div class="kick r">08 · Protocolo de mensajes</div>
+    <h2 class="r d1">Un JSON de ida <em>y otro de vuelta</em></h2>
+    <div class="body" style="display:grid;grid-template-columns:1fr 120px 1.15fr;grid-template-rows:1fr auto;gap:34px 0">
+        <div class="term r d1"><div class="bar"><i style="background:var(--pink)"></i>petición · cliente → servidor</div>
+<pre>{
+  <span class="k">"ciudad"</span>: <span class="s">"Valencia"</span>,
+  <span class="k">"filtros"</span>: [<span class="s">"pasados"</span>,
+      <span class="s">"municipios"</span>, <span class="s">"vip"</span>,
+      <span class="s">"repetidos"</span>, <span class="s">"entre_fuentes"</span>],
+  <span class="k">"genero"</span>: <span class="s">"rock"</span>,
+  <span class="k">"precio_max"</span>: <span class="num">20</span>
+}</pre></div>
+        <div class="arrow r d2" style="align-self:center;text-align:center">⇄</div>
+        <div class="term r d2"><div class="bar"><i style="background:var(--teal)"></i>respuesta · servidor → cliente</div>
+<pre>{
+  <span class="k">"estado"</span>: <span class="s">"OK"</span>,
+  <span class="k">"ciudad"</span>: <span class="s">"Valencia"</span>,
+  <span class="k">"informe"</span>: [{<span class="k">"filtro"</span>: <span class="s">"Quitar …"</span>,
+      <span class="k">"antes"</span>: <span class="num">206</span>, <span class="k">"despues"</span>: <span class="num">206</span>}, …],
+  <span class="k">"limpios"</span>: <span class="num">178</span>,
+  <span class="k">"conciertos"</span>: [{<span class="k">"artista"</span>: <span class="s">"Radio Kaos"</span>,
+      <span class="k">"sala"</span>: <span class="s">"Black Note Club"</span>, …}, …]
+}</pre></div>
+        <div class="dk r d3" style="grid-column:span 3;display:flex;gap:30px;align-items:center">
+            <div class="ic"><img src="iconos/json.png" alt=""></div>
+            <div style="font-size:28px;line-height:1.6"><b class="pink">Parámetros opcionales:</b> <span class="mono">ciudad · filtros · genero · precio_max · fecha · artista</span><br>
+            <b class="pink">Si algo falla:</b> <span class="mono">{"estado": "ERROR", "mensaje": "Ciudad no válida: …"}</span></div>
+        </div>
+    </div>
+    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>08 / 14</span></div>
+</section>
+
+<!-- ========== 9 · SOCKETS ========== -->
+<section class="slide" aria-label="Cómo hablan los sockets">
+    <div class="kick r">09 · Cómo hablan los sockets</div>
+    <h2 class="r d1">Conectar, pedir, <em>responder y cerrar</em></h2>
+    <div class="body" style="display:grid;grid-template-columns:1160px 1fr;gap:40px">
+        <svg class="r d2" viewBox="0 0 1160 690" width="1160" height="690" font-family="JetBrains Mono" aria-label="Secuencia de llamadas entre cliente y servidor">
+            <defs>
+                <marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b9b2c6"/></marker>
+                <marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff3d7f"/></marker>
+                <marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3fd4c4"/></marker>
+            </defs>
+            <rect x="140" y="0" width="240" height="56" rx="28" fill="#ff3d7f"/><text x="260" y="37" text-anchor="middle" font-size="26" font-weight="700" fill="#0b0a10">cliente.py</text>
+            <rect x="660" y="0" width="260" height="56" rx="28" fill="#3fd4c4"/><text x="790" y="37" text-anchor="middle" font-size="26" font-weight="700" fill="#0b0a10">servidor.py</text>
+            <line x1="260" y1="60" x2="260" y2="690" stroke="#3a3446" stroke-width="3" stroke-dasharray="10 8"/>
+            <line x1="790" y1="60" x2="790" y2="690" stroke="#3a3446" stroke-width="3" stroke-dasharray="10 8"/>
+            <text x="810" y="100" font-size="21" fill="#b9b2c6">socket() bind() listen()</text>
+            <text x="810" y="130" font-size="21" fill="#b9b2c6">accept(): espera…</text>
+            <text x="245" y="185" font-size="21" fill="#b9b2c6" text-anchor="end">socket() connect()</text>
+            <text x="525" y="168" font-size="21" fill="#b9b2c6" text-anchor="middle">conexión TCP al puerto 10000</text>
+            <line x1="265" y1="185" x2="782" y2="185" stroke="#b9b2c6" stroke-width="3.5" marker-end="url(#m1)"/>
+            <text x="245" y="275" font-size="21" fill="#ff3d7f" text-anchor="end">sendall(petición)</text>
+            <text x="525" y="258" font-size="21" fill="#ff3d7f" text-anchor="middle" font-weight="700">{"ciudad": …, "filtros": […]}</text>
+            <line x1="265" y1="275" x2="782" y2="275" stroke="#ff3d7f" stroke-width="3.5" marker-end="url(#m2)"/>
+            <rect x="778" y="295" width="24" height="140" rx="12" fill="#3fd4c4"/>
+            <text x="820" y="330" font-size="21" fill="#3fd4c4">recv(4096)</text>
+            <text x="820" y="365" font-size="21" fill="#3fd4c4">fases 1 y 2</text>
+            <text x="820" y="400" font-size="21" fill="#3fd4c4">+ buscar()</text>
+            <text x="820" y="485" font-size="21" fill="#b9b2c6">sendall(respuesta)</text>
+            <text x="525" y="463" font-size="21" fill="#3fd4c4" text-anchor="middle" font-weight="700">{"estado": "OK", "conciertos": […]}</text>
+            <line x1="782" y1="480" x2="268" y2="480" stroke="#3fd4c4" stroke-width="3.5" marker-end="url(#m3)"/>
+            <text x="245" y="525" font-size="21" fill="#b9b2c6" text-anchor="end">recv(4096) en bucle</text>
+            <text x="525" y="583" font-size="21" fill="#b9b2c6" text-anchor="middle">fin de la conexión</text>
+            <line x1="782" y1="600" x2="268" y2="600" stroke="#b9b2c6" stroke-width="3.5" marker-end="url(#m1)"/>
+            <text x="820" y="605" font-size="21" fill="#b9b2c6">close()</text>
+            <text x="245" y="645" font-size="21" fill="#b9b2c6" text-anchor="end">b'' → close()</text>
+        </svg>
+        <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="dk r d2" style="padding:20px 26px"><div class="mono pink" style="font-size:22px;font-weight:700">socket(AF_INET, SOCK_STREAM)</div><div class="muted" style="font-size:23px">crea un socket TCP</div></div>
+            <div class="dk r d2" style="padding:20px 26px"><div class="mono pink" style="font-size:22px;font-weight:700">bind(('', 10000)) + listen()</div><div class="muted" style="font-size:23px">el servidor espera en el puerto 10000</div></div>
+            <div class="dk r d3" style="padding:20px 26px"><div class="mono pink" style="font-size:22px;font-weight:700">sendall()</div><div class="muted" style="font-size:23px">manda la respuesta entera</div></div>
+            <div class="dk r d3" style="padding:20px 26px"><div class="mono pink" style="font-size:22px;font-weight:700">recv(4096) en bucle</div><div class="muted" style="font-size:23px">el cliente lee hasta que el servidor cierra</div></div>
+            <div class="dk r d4" style="padding:20px 26px"><div class="mono pink" style="font-size:22px;font-weight:700">settimeout(10)</div><div class="muted" style="font-size:23px">si el cliente no manda nada, se le corta</div></div>
+        </div>
+    </div>
+    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>09 / 14</span></div>
+</section>
+
+<!-- ========== 10 · DEMO ========== -->
+<section class="slide alt" aria-label="Demo">
+    <div class="kick r">10 · Demo</div>
+    <h2 class="r d1">Rock por 20 € o menos → <em>8 conciertos</em></h2>
+    <div class="body" style="display:grid;grid-template-columns:1.6fr 1fr;gap:40px">
+        <div class="term r d1"><div class="bar"><i style="background:var(--pink)"></i><i style="background:var(--gold)"></i><i style="background:var(--teal)"></i>&nbsp;terminal 2 · python cliente.py</div>
+<pre>Servidor (Enter = localhost):
+Ciudad (Enter = Valencia):
+  ¿Quitar conciertos ya pasados? (s/n):
+  … Enter a los 5 filtros
+  Género, en los tags de Last.fm: <span class="k">rock</span>
+  Precio máximo en €: <span class="k">20</span>
+
+178 conciertos limpios en Valencia; <span class="s">8 cumplen la búsqueda:</span>
+
+  2026-12-08 | LITTLE BARRIE         | 17.6-20 €
+  2026-12-10 | Claim                 | 20 €
+  2026-12-18 | Apartamentos Acapulco | 15 €
+  2026-12-19 | Radio Kaos            | 12 €
+  <span class="muted">… y 4 más (hasta enero de 2027)</span></pre></div>
+        <div style="display:flex;flex-direction:column;gap:30px">
+            <div class="term r d2" style="flex:1"><div class="bar"><i style="background:var(--pink)"></i><i style="background:var(--gold)"></i><i style="background:var(--teal)"></i>&nbsp;terminal 1 · servidor.py</div>
+<pre><span class="k">&gt;&gt;&gt; Petición de 127.0.0.1</span>
+
+<span class="y">FASE 1: ADQUISICIÓN</span>
+Conciertos.club: 176
+Ticketmaster: 30
+Last.fm + MusicBrainz: 147
+<span class="y">FASE 2: LIMPIEZA</span>
+206 -&gt; 178 conciertos
+
+<span class="s">&lt;&lt;&lt; Respuesta enviada: 8</span></pre></div>
+            <div class="tk pinkbg r d3" style="display:flex;gap:26px;align-items:center;padding:26px 34px"><div class="ic ink"><img src="iconos/reloj.png" alt=""></div><div style="font-size:28px"><b>~13 s por petición</b><br>con la caché de artistas llena</div></div>
+        </div>
+    </div>
+    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>10 / 14</span></div>
+</section>
+
+<!-- ========== 11 · ROBUSTEZ ========== -->
+<section class="slide" aria-label="Robustez">
+    <div class="kick r">11 · Robustez</div>
+    <h2 class="r d1">Una petición mala <em>no tumba el servidor</em></h2>
+    <div class="body" style="display:flex;flex-direction:column;gap:28px">
+        <div class="term r d1"><div class="bar"><i style="background:var(--pink)"></i><i style="background:var(--gold)"></i><i style="background:var(--teal)"></i>&nbsp;terminal 2 · python cliente.py</div>
+<pre>Ciudad (Enter = Valencia): <span class="k">../../x</span>
+<span class="k">El servidor ha respondido con un error: Ciudad no válida: solo letras, espacios y guiones</span>
+<span class="muted">(sin servidor)</span> <span class="y">No hay ningún servidor escuchando en localhost:10000. Lanza antes: python servidor.py</span></pre></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px 30px">
+            <div class="dk r d2" style="display:flex;gap:24px;align-items:center;padding:24px 28px"><div class="ic sm"><img src="iconos/json.png" alt=""></div><div><b style="font-size:27px">JSON inválido</b><div class="muted" style="font-size:23px">responde ERROR y sigue</div></div></div>
+            <div class="dk r d2" style="display:flex;gap:24px;align-items:center;padding:24px 28px"><div class="ic sm"><img src="iconos/filtro.png" alt=""></div><div><b style="font-size:27px">Filtro que no existe</b><div class="muted" style="font-size:23px">devuelve los filtros válidos</div></div></div>
+            <div class="dk r d3" style="display:flex;gap:24px;align-items:center;padding:24px 28px"><div class="ic sm"><img src="iconos/mapa.png" alt=""></div><div><b style="font-size:27px">Ciudad no válida</b><div class="muted" style="font-size:23px">solo letras: nada de '../fichero'</div></div></div>
+            <div class="dk r d3" style="display:flex;gap:24px;align-items:center;padding:24px 28px"><div class="ic sm"><img src="iconos/reloj.png" alt=""></div><div><b style="font-size:27px">Cliente mudo</b><div class="muted" style="font-size:23px">se le corta a los 10 s</div></div></div>
+            <div class="dk r d4" style="display:flex;gap:24px;align-items:center;padding:24px 28px"><div class="ic sm"><img src="iconos/aviso.png" alt=""></div><div><b style="font-size:27px">Falla una fuente</b><div class="muted" style="font-size:23px">error controlado; sigue</div></div></div>
+            <div class="dk r d4" style="display:flex;gap:24px;align-items:center;padding:24px 28px"><div class="ic sm teal"><img src="iconos/desenchufado.png" alt=""></div><div><b style="font-size:27px">No hay servidor</b><div class="muted" style="font-size:23px">el cliente avisa y sale</div></div></div>
+        </div>
+        <div class="r d4" style="display:flex;gap:20px;align-items:center;font-size:27px"><div class="ic sm teal"><img src="iconos/escudo.png" alt=""></div><div><b class="teal">Seguridad:</b> las claves de API nunca salen del servidor; al cliente solo le llega el tipo de error.</div></div>
+    </div>
+    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>11 / 14</span></div>
+</section>
+
+<!-- ========== 12 · RESULTADOS ========== -->
+<section class="slide alt" aria-label="Resultados">
+    <div class="kick r">12 · Resultados</div>
+    <h2 class="r d1"><em>178 conciertos</em> listos para consultar</h2>
+    <div class="body" style="display:flex;flex-direction:column;gap:34px">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:30px">
+            <div class="tk pinkbg r d1"><div style="font-family:var(--font-display);font-weight:900;font-size:110px;line-height:.9">178</div><div style="font-size:27px;font-weight:700">conciertos</div><div style="font-size:21px">159 Conciertos.club · 19 Ticketmaster</div></div>
+            <div class="tk r d2"><div style="font-family:var(--font-display);font-weight:900;font-size:110px;line-height:.9">76 %</div><div style="font-size:27px;font-weight:700">con precio</div><div style="font-size:21px;color:var(--ink-muted)">135 conciertos · mediana 20 €</div></div>
+            <div class="tk r d3"><div style="font-family:var(--font-display);font-weight:900;font-size:110px;line-height:.9">47 %</div><div style="font-size:27px;font-weight:700">con género (Last.fm)</div><div style="font-size:21px;color:var(--ink-muted)">84 conciertos con tags</div></div>
+            <div class="tk r d4"><div style="font-family:var(--font-display);font-weight:900;font-size:110px;line-height:.9">23</div><div style="font-size:27px;font-weight:700">salas</div><div style="font-size:21px;color:var(--ink-muted)">133 artistas · 85 con MBID</div></div>
+        </div>
+        <div class="r d3">
+            <div style="display:grid;grid-template-columns:640px 200px 1fr;padding:0 30px 12px" class="label muted"><span>Respuestas en el cliente</span><span style="text-align:center">Conciertos</span><span>Qué muestra</span></div>
+            <div style="display:flex;flex-direction:column;gap:10px;font-size:26px">
+                <div class="dk" style="display:grid;grid-template-columns:640px 200px 1fr;padding:14px 30px;align-items:center"><span class="mono">Enter a todo</span><b class="pink" style="text-align:center;font-size:34px">178</b><span class="muted">por defecto: todos los conciertos limpios</span></div>
+                <div class="dk" style="display:grid;grid-template-columns:640px 200px 1fr;padding:14px 30px;align-items:center"><span class="mono">género: rock · precio: 20</span><b class="pink" style="text-align:center;font-size:34px">8</b><span class="muted">rock en Last.fm y por 20 € o menos</span></div>
+                <div class="dk" style="display:grid;grid-template-columns:640px 200px 1fr;padding:14px 30px;align-items:center"><span class="mono">fecha: 2026-12-12</span><b class="pink" style="text-align:center;font-size:34px">10</b><span class="muted">solo ese día</span></div>
+                <div class="dk" style="display:grid;grid-template-columns:640px 200px 1fr;padding:14px 30px;align-items:center"><span class="mono">filtros: n · fecha: 2026-12-12</span><b class="pink" style="text-align:center;font-size:34px">12</b><span class="muted">sin limpiar: 2 más que la limpieza quita</span></div>
+            </div>
+        </div>
+    </div>
+    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>12 / 14</span></div>
+</section>
+
+<!-- ========== 13 · DECISIONES, LÍMITES Y MEJORAS ========== -->
+<section class="slide" aria-label="Decisiones, límites y mejoras">
+    <div class="kick r">13 · Balance</div>
+    <h2 class="r d1">Decisiones, límites <em>y mejoras</em></h2>
+    <div class="body" style="display:grid;grid-template-columns:repeat(3,1fr);gap:34px">
+        <div class="dk r d1"><div style="display:flex;gap:22px;align-items:center"><div class="ic sm teal"><img src="iconos/balanza.png" alt=""></div><div style="font-family:var(--font-display);font-weight:900;font-size:48px;text-transform:uppercase" class="teal">Decisiones</div></div>
+            <ul style="list-style:none;margin-top:30px;display:flex;flex-direction:column;gap:24px;font-size:27px">
+                <li>· El servidor trabaja con la tabla de pandas de la limpieza</li>
+                <li>· TCP y un mensaje JSON por sentido</li>
+                <li>· Repetido entre fuentes: se queda el de Conciertos.club</li></ul></div>
+        <div class="dk r d2"><div style="display:flex;gap:22px;align-items:center"><div class="ic sm" style="background:var(--gold)"><img src="iconos/aviso.png" alt=""></div><div style="font-family:var(--font-display);font-weight:900;font-size:48px;text-transform:uppercase" class="y">Límites</div></div>
+            <ul style="list-style:none;margin-top:30px;display:flex;flex-direction:column;gap:24px;font-size:27px">
+                <li>· Atiende a un cliente cada vez</li>
+                <li>· Primera vez en una ciudad: ~15 min por MusicBrainz</li>
+                <li>· «Candlelight» sale como artista (es el nombre del ciclo)</li>
+                <li>· Last.fm ahora exige cuenta Pro: usamos la caché (198 artistas)</li></ul></div>
+        <div class="dk r d3"><div style="display:flex;gap:22px;align-items:center"><div class="ic sm"><img src="iconos/bombilla.png" alt=""></div><div style="font-family:var(--font-display);font-weight:900;font-size:48px;text-transform:uppercase" class="pink">Mejoras</div></div>
+            <ul style="list-style:none;margin-top:30px;display:flex;flex-direction:column;gap:24px;font-size:27px">
+                <li>· Hilos para atender a varios clientes a la vez</li>
+                <li>· Guardar el resultado y no repetir el scraping en cada petición</li>
+                <li>· Sacar el artista real del título en ciclos y festivales</li></ul></div>
+    </div>
+    <div class="foot"><span>CONCERTFINDER · ATD 2026/27</span><span>13 / 14</span></div>
+</section>
+
+<!-- ========== 14 · CIERRE ========== -->
+<section class="slide alt" aria-label="Preguntas">
+    <div style="position:absolute;left:110px;top:150px;width:900px">
+        <div class="kick r">Fin del concierto</div>
+        <div class="r d1" style="font-family:var(--font-display);font-weight:900;font-size:160px;line-height:.9;text-transform:uppercase;margin-top:20px">¿Preguntas?</div>
+        <div class="r d2 muted" style="font-size:36px;margin-top:20px">Gracias por vuestra atención</div>
+        <div class="r d3" style="display:flex;gap:26px;align-items:center;margin-top:70px"><div class="ic"><img src="iconos/github.png" alt=""></div>
+            <div><div class="label muted">Repositorio público</div><div style="font-size:38px;font-weight:700">github.com/hectorsanuni/ATD-CCLH</div></div></div>
+        <div class="r d4 muted" style="font-size:28px;margin-top:60px;line-height:1.5">Héctor Sánchez Gómez · Candela Aparisi Franch<br>Candela Bonastre Godoy · Laura Monroig Morales</div>
+    </div>
+    <div class="tk r d2" style="position:absolute;right:110px;top:190px;width:640px;height:620px;padding:50px 54px">
+        <div style="display:flex;gap:24px;align-items:center"><div class="ic"><img src="iconos/ia.png" alt=""></div><div style="font-family:var(--font-display);font-weight:900;font-size:60px;text-transform:uppercase">Uso de IA</div></div>
+        <div style="font-size:38px;font-weight:700;margin-top:40px;color:#d42a62">Claude Opus 5.5 (Anthropic)</div>
+        <div style="font-size:28px;margin-top:26px;line-height:1.45">Apoyo en el código y en la documentación. Las partes de código en las que ha intervenido están marcadas y revisadas por el grupo.</div>
+        <div class="barcode" style="height:60px;margin-top:40px"></div>
+    </div>
+</section>
+
+</main>
+</div>
+<div class="progress" id="progress"></div>
+
+<script>
+/* ===========================================
+   CONTROLADOR: escala el escenario 1920×1080 y pasa de diapositiva
+   (flechas, espacio, AvPág/RePág, Inicio/Fin, rueda y deslizar; #n en la URL)
+   =========================================== */
+class SlidePresentation {
+    constructor() {
+        this.slides = document.querySelectorAll('.slide');
+        this.stage = document.getElementById('deckStage');
+        this.progress = document.getElementById('progress');
+        this.current = 0;
+        this.setupStageScale();
+        this.setupNav();
+        const n = parseInt(location.hash.slice(1), 10);
+        this.show(Number.isNaN(n) ? 0 : n - 1);
+    }
+    setupStageScale() {
+        const scale = () => {
+            const f = Math.min(innerWidth / 1920, innerHeight / 1080);
+            this.stage.style.transform = `translate(${(innerWidth - 1920 * f) / 2}px, ${(innerHeight - 1080 * f) / 2}px) scale(${f})`;
+        };
+        scale();
+        addEventListener('resize', scale);
+    }
+    setupNav() {
+        addEventListener('keydown', (e) => {
+            if (['ArrowRight', 'ArrowDown', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); this.show(this.current + 1); }
+            if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); this.show(this.current - 1); }
+            if (e.key === 'Home') this.show(0);
+            if (e.key === 'End') this.show(this.slides.length - 1);
+        });
+        let lock = false;
+        addEventListener('wheel', (e) => {
+            if (lock || Math.abs(e.deltaY) < 20) return;
+            lock = true; setTimeout(() => (lock = false), 700);
+            this.show(this.current + (e.deltaY > 0 ? 1 : -1));
+        }, { passive: true });
+        let x0 = null;
+        addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+        addEventListener('touchend', (e) => {
+            if (x0 === null) return;
+            const dx = e.changedTouches[0].clientX - x0;
+            if (Math.abs(dx) > 50) this.show(this.current + (dx < 0 ? 1 : -1));
+            x0 = null;
+        });
+        addEventListener('hashchange', () => {
+            const n = parseInt(location.hash.slice(1), 10);
+            if (!Number.isNaN(n)) this.show(n - 1);
+        });
+    }
+    show(i) {
+        this.current = Math.max(0, Math.min(i, this.slides.length - 1));
+        this.slides.forEach((s, k) => {
+            s.classList.toggle('active', k === this.current);
+            s.classList.toggle('visible', k === this.current);
+        });
+        this.progress.style.width = `${((this.current + 1) / this.slides.length) * 100}%`;
+        history.replaceState(null, '', `#${this.current + 1}`);
+    }
+}
+new SlidePresentation();
+</script>
+<!-- FIN BLOQUE GENERADO CON IA -->
+</body>
+</html>
